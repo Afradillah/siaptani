@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.4 · 28 Des 19.10';
+const APP_VER = 'v1.6 · 29 Des 09.00';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -423,6 +423,8 @@ const pjActive = (p) => { const s = pjStatus(p); return s === 'Diusulkan' || s =
 const activeForNik = (petId) => DB.pengajuan.filter((p) => p.petaniId === petId && pjActive(p)).sort((a, b) => (a.until < b.until ? 1 : -1))[0] || null;
 const unitPj = (uid) => DB.pengajuan.filter((p) => p.unitIds.includes(uid)).sort((a, b) => (a.tgl < b.tgl ? 1 : a.tgl > b.tgl ? -1 : b.id - a.id))[0] || null;
 const unitStatus = (uid) => { const p = unitPj(uid); if (!p) return 'Belum diajukan'; const s = pjStatus(p); return s === 'Ditolak' ? 'Belum diajukan' : s; };
+const unitPjs = (uid) => DB.pengajuan.filter((p) => p.unitIds.includes(uid) && pjActive(p));
+const unitApplicants = (uid, extra) => { const ids = []; unitPjs(uid).forEach((p) => { if (!ids.includes(p.petaniId)) ids.push(p.petaniId); }); if (extra && !ids.includes(extra)) ids.push(extra); return ids.map((i) => petById(i)).filter(Boolean); };
 const unitBusy = (uid) => DB.pengajuan.find((p) => p.unitIds.includes(uid) && pjActive(p)) || null;
 const bdCls = { Berlaku: 'b-v', Diusulkan: 'b-p', Berakhir: 'b-x', Ditolak: 'b-x', 'Belum diajukan': 'b-n' };
 const badge = (s) => '<span class="bd ' + (bdCls[s] || 'b-n') + '">' + esc(s) + '</span>';
@@ -650,9 +652,11 @@ function vAlat() {
     (j.k === 'pump' ? '<dt>Pipa</dt><dd>' + u.inci + ' inci' + (num(u.panjang) ? ', ' + fmt(num(u.panjang)) + ' m' : '') + (num(u.tinggi) ? ', naik ' + fmt(num(u.tinggi)) + ' m' : '') + '</dd><dt>Luas dialiri</dt><dd>' + fmt(num(u.luasP)) + ' ha</dd><dt>Sumber air</dt><dd>' + esc(u.sumber || '-') + '</dd>'
       : '<dt>Luas/bulan</dt><dd>' + fmt(num(u.luasBulan)) + ' ha' + (u.impl ? ' · ' + esc(u.impl) : '') + '</dd>') +
     (poktanOf(o) ? '<dt>Poktan Pemilik</dt><dd>' + esc(poktanOf(o)) + '</dd>' : '') + '<dt>' + (j.k === 'pump' ? 'Kelompok Dialiri' : 'Kelompok Dilayani') + '</dt><dd>' + kelDetail(u) + '</dd><dt>Koordinat alat</dt><dd>' + mapLink(u.gps) + '</dd><dt>Didata</dt><dd>' + tglId(u.tgl) + '</dd>' + (u.catatan ? '<dt>Catatan</dt><dd>' + esc(u.catatan) + '</dd>' : '') + '</dl></div>';
-  if (busy) h += alertBox('warn', 'Alat ini ada di pengajuan yang masih aktif sampai ' + tglId(busy.until) + '.');
+  const aps = unitApplicants(u.id);
+  if (aps.length) h += '<div class="card"><div class="t2">Diajukan oleh</div>' + unitPjs(u.id).map((p) => { const pe = petById(p.petaniId); return '<div class="sp" data-a="openPj" data-id="' + p.id + '" style="padding:6px 0"><div class="t1">' + esc(pe ? pe.nama : '-') + '</div><div class="t2">s.d. ' + tglId(p.until) + '</div></div>'; }).join('') + '</div>';
+  if (aps.length >= 2) h += alertBox('bad', 'Alat ini diajukan <b>' + aps.length + ' orang</b>: ' + esc(aps.map((x) => x.nama).join(', ')) + '. Satu alat seharusnya hanya diajukan satu orang. Periksa lagi datanya.');
   const ap = m || o;
-  h += '<div class="row"><button class="btn sun grow ' + (busy || !ap ? 'off' : '') + '" data-a="newPjFor" data-id="' + (ap ? ap.id : '') + '" data-u="' + u.id + '">' + ic('qr') + 'Ajukan barcode</button><button class="btn grow" data-a="editAlat" data-id="' + u.id + '">' + ic('edit') + 'Ubah</button></div>' +
+  h += '<div class="row"><button class="btn sun grow" data-a="newPjFor" data-id="' + (ap ? ap.id : '') + '" data-u="' + u.id + '">' + ic('qr') + 'Ajukan barcode</button><button class="btn grow" data-a="editAlat" data-id="' + u.id + '">' + ic('edit') + 'Ubah</button></div>' +
     '<button class="btn dan full" data-a="delAlat" data-id="' + u.id + '">' + ic('trash') + 'Hapus alat ini</button>';
   return h;
 }
@@ -672,7 +676,7 @@ const selectM = (path, opts, o) => { o = o || {}; const cur = String(getP(S, pat
 const capHtml = (path, label, stamp) => {
   const id = getP(S, path), w = 'capw-' + path.replace(/\./g, '-');
   return '<div class="fld" id="' + w + '"><label class="lbl">' + label + '</label><div class="cap ' + (id ? 'done' : '') + '">' + (id ? '<img data-foto="' + id + '" alt=""><span>Foto tersimpan</span>' : ic('cam') + '<span>Belum ada foto</span>') + '</div>' +
-    '<div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-a="foto" data-p="' + path + '" data-src="cam" data-st="' + (stamp ? 1 : 0) + '">' + ic('cam') + 'Kamera</button><button type="button" class="btn sm" data-a="foto" data-p="' + path + '" data-src="gal" data-st="' + (stamp ? 1 : 0) + '">' + ic('img') + 'Galeri</button></div></div>';
+    '<div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-a="foto" data-p="' + path + '" data-src="cam" data-st="' + (stamp ? 1 : 0) + '">' + ic('cam') + 'Kamera</button><button type="button" class="btn sm" data-a="foto" data-p="' + path + '" data-src="gal" data-st="' + (stamp ? 1 : 0) + '">' + ic('img') + 'Galeri</button>' + (id ? '<button type="button" class="btn sm dan" data-a="fotoDel" data-p="' + path + '" data-st="' + (stamp ? 1 : 0) + '">' + ic('trash') + 'Hapus</button>' : '') + '</div></div>';
 };
 const gpsFld = (path, label, msgId) => fld(label, '<div class="row" style="flex-wrap:nowrap"><div class="grow">' + inp(path, { l: 'live', ph: 'Lintang, bujur (contoh -3.9412, 120.0527)', im: 'text' }) + '</div><button type="button" class="btn" data-a="gps" data-p="' + path + '" aria-label="Ambil lokasi">' + ic('pin') + '</button></div><div id="' + msgId + '" style="margin-top:6px"></div>', 'Tekan tombol pin untuk ambil lokasi saat ini, atau ketik manual dari Google Maps.');
 const isUsaha = (o) => !!o && o.tipe === 'pengusaha';
@@ -803,39 +807,47 @@ function vPengajuan() {
     (L.length ? L.map(pjCard).join('') : empty('qr', 'Belum ada pengajuan', 'Tekan "Pengajuan baru" untuk mencatat alat yang diajukan barcode-nya.'));
 }
 const stepBar = (n) => '<div class="step">' + [1, 2, 3].map((i) => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '</div>';
-function wizList() {
+function warnApp(uid, extra) {
+  const ap = unitApplicants(uid, extra);
+  return ap.length >= 2 ? '<div class="t2" style="color:var(--red);font-weight:700">Alat ini diajukan ' + ap.length + ' orang: ' + esc(ap.map((x) => x.nama).join(', ')) + '</div>' : (ap.length === 1 && !extra ? '<div class="t2" style="color:var(--red);font-weight:700">Sudah diajukan atas nama ' + esc(ap[0].nama) + '</div>' : '');
+}
+function wizAlatList() {
   const q = S.q.wiz.trim().toLowerCase(), W = S.W;
-  const L = DB.petani.filter((p) => !q || (p.nama + ' ' + p.nik).toLowerCase().includes(q)).sort((a, b) => a.nama.localeCompare(b.nama));
-  if (!L.length) return empty('user', 'Petani tidak ditemukan', 'Tambah dulu lewat tombol + di bawah.');
+  const L = DB.units.filter((u) => {
+    const o = owner(u), m = mgr(u);
+    return !q || [u.merk, u.jenis, u.mesin, o && o.nama, m && m.nama, u.pengelolaNama].join(' ').toLowerCase().includes(q);
+  }).sort((x, y) => (W.sel.includes(y.id) - W.sel.includes(x.id)) || ((y.ownerId === W.pref || y.pengelolaId === W.pref) - (x.ownerId === W.pref || x.pengelolaId === W.pref)) || (x.merk || '').localeCompare(y.merk || ''));
+  if (!L.length) return empty('tractor', 'Alat tidak ditemukan', DB.units.length ? 'Coba kata kunci lain: merk, nomor mesin, atau nama pemilik.' : 'Data alat belum ada. Tambah dulu lewat menu Data.');
+  return L.map((u) => {
+    const on = W.sel.includes(u.id), o = owner(u), mm = mgr(u), oth = W.jenis && u.jenis !== W.jenis;
+    return '<div class="card tap pick ' + (on ? 'on' : '') + (oth ? ' dis' : '') + '" data-a="wizU" data-id="' + u.id + '"><span class="ck">' + (on ? ic('chk') : '') + '</span><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' +
+      '<div class="t2">Milik <b>' + esc(o ? o.nama : (u.pengelolaNama || '-')) + '</b>' + (mm && mm !== o ? ' · dikelola ' + esc(mm.nama) : '') + '</div>' + warnApp(u.id) + '</div></div>';
+  }).join('');
+}
+function wizPetList() {
+  const q = (S.q.wiz2 || '').trim().toLowerCase(), W = S.W;
+  const pri = [];
+  W.sel.map(unitById).filter(Boolean).forEach((u) => { [mgr(u), owner(u)].forEach((p) => { if (p && !pri.includes(p.id)) pri.push(p.id); }); });
+  const L = DB.petani.filter((p) => !q || (p.nama + ' ' + p.nik).toLowerCase().includes(q)).sort((a, b) => ((pri.includes(a.id) ? 0 : 1) - (pri.includes(b.id) ? 0 : 1)) || a.nama.localeCompare(b.nama));
+  if (!L.length) return empty('user', 'Petani tidak ditemukan', 'Tambah dulu lewat tombol di bawah.');
   return L.map((p) => {
-    const a = activeForNik(p.id), own = DB.units.filter((u) => u.ownerId === p.id).length, md = DB.units.filter((u) => u.pengelolaId === p.id).length;
-    const noNik = !p.nik;
-    return '<div class="card tap pick ' + (W.petaniId === p.id ? 'on' : '') + (a || noNik ? ' dis' : '') + '" data-a="wizPet" data-id="' + p.id + '"><div class="ava">' + esc(initials(p.nama)) + '</div><div class="grow"><div class="t1">' + esc(p.nama) + (isUsaha(p) ? ' <span class="t2">(Pengusaha)</span>' : '') + '</div><div class="t2">Desa ' + esc(p.desa) + ' · ' + own + ' alat' + (md ? ' · mengelola ' + md : '') + '</div>' +
-      (noNik ? '<div class="t2" style="color:var(--red);font-weight:700">Belum punya NIK. Ajukan lewat pengelolanya atau isi NIK dulu.</div>' : '') + (a ? '<div class="t2" style="color:var(--red);font-weight:700">NIK sudah diusulkan (' + esc(a.jenis) + ') sampai ' + tglId(a.until) + '</div>' : '') + '</div></div>';
+    const a = activeForNik(p.id), noNik = !p.nik;
+    return '<div class="card tap pick ' + (W.petaniId === p.id ? 'on' : '') + (a || noNik ? ' dis' : '') + '" data-a="wizPet" data-id="' + p.id + '"><div class="ava">' + esc(initials(p.nama)) + '</div><div class="grow"><div class="t1">' + esc(p.nama) + (isUsaha(p) ? ' <span class="t2">(Pengusaha)</span>' : '') + '</div><div class="t2">Desa ' + esc(p.desa) + (p.nik ? ' · NIK ' + esc(nikFmt(p.nik)) : '') + (pri.includes(p.id) ? ' · terkait alat' : '') + '</div>' +
+      (noNik ? '<div class="t2" style="color:var(--red);font-weight:700">Belum punya NIK. Isi NIK dulu atau pilih orang lain.</div>' : '') + (a ? '<div class="t2" style="color:var(--red);font-weight:700">NIK sudah diusulkan (' + esc(a.jenis) + ') sampai ' + tglId(a.until) + '</div>' : '') + '</div></div>';
   }).join('');
 }
 const wizUnits = (a, jenis) => DB.units.filter((u) => u.jenis === jenis && (u.ownerId === a || u.pengelolaId === a));
 function vWiz() {
   const W = S.W; let h = stepBar(W.step);
   if (W.step === 1) {
-    h += '<div class="h2">Siapa yang mengajukan?</div><div class="t2">Satu NIK hanya bisa diajukan sekali dalam sebulan untuk semua jenis alat. NIK yang masih aktif tidak bisa dipilih.</div>' + searchBox('qw', 'Cari nama atau NIK', 'qWiz', S.q.wiz) + '<div class="stack" id="wlist">' + wizList() + '</div>' +
-      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Petani belum ada? Tambah data</button></div><div class="abar"><button class="btn pri full ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div>';
+    h += '<div class="h2">Alat mana yang diajukan?</div><div class="t2">Pilih satu atau beberapa alat dengan jenis yang sama. Cari lewat merk, nomor mesin, atau nama pemilik.</div>' + searchBox('qw', 'Cari alat atau pemilik', 'qWiz', S.q.wiz) + '<div class="stack" id="wlist">' + wizAlatList() + '</div>' +
+      '<div class="abar"><button class="btn pri full ' + (W.sel.length ? '' : 'off') + '" data-a="wizNext">Lanjut (' + W.sel.length + ')</button></div>';
   } else if (W.step === 2) {
-    const a = petById(W.petaniId), av = JENIS.map((j) => ({ j, n: wizUnits(a.id, j.v).length }));
-    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + '</div></div></div><div class="h2">Jenis alat dan unitnya</div>' +
-      '<div class="wrapc">' + av.map((x) => '<button class="chip ' + (W.jenis === x.j.v ? 'on' : '') + (x.n ? '' : ' off') + '" data-a="wizJenis" data-v="' + x.j.v + '"' + (x.n ? '' : ' disabled style="opacity:.4"') + '>' + x.j.v + ' (' + x.n + ')</button>').join('') + '</div>';
-    if (W.jenis) {
-      const L = wizUnits(a.id, W.jenis);
-      h += '<div class="sp"><div class="t2">Pilih alat yang diajukan</div><button class="link" data-a="wizAll">Pilih semua</button></div>' + L.map((u) => {
-        const nl = false, b = unitBusy(u.id), on = W.sel.includes(u.id), o = owner(u), mm = mgr(u);
-        return '<div class="card tap pick ' + (on ? 'on' : '') + (b || nl ? ' dis' : '') + '" data-a="wizU" data-id="' + u.id + '"><span class="ck">' + (on ? ic('chk') : '') + '</span><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' +
-          '<div class="t2">' + (u.ownerId === a.id ? 'Milik sendiri' + (mm && mm.id !== a.id ? ', dikelola ' + esc(mm.nama) : '') : 'Milik ' + esc(o ? o.nama : '-') + ' · <b>kamu pengelolanya</b>') + '</div>' + (nl ? '<div class="t2" style="color:var(--red);font-weight:700">Luas belum diisi. Lengkapi dulu lewat Data alsintan.</div>' : '') + (b ? '<div class="t2" style="color:var(--red);font-weight:700">Sudah di pengajuan aktif sampai ' + tglId(b.until) + '</div>' : '') + '</div></div>';
-      }).join('');
-    } else h += '<div class="card t2">Pilih jenis alat dulu.</div>';
-    h += '<div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.sel.length ? '' : 'off') + '" data-a="wizNext">Lanjut (' + W.sel.length + ')</button></div></div>';
+    h += '<div class="h2">Diajukan atas nama siapa?</div><div class="t2">Satu NIK hanya bisa mengajukan sekali dalam sebulan. NIK yang masih aktif tidak bisa dipilih. Satu alat sebaiknya hanya diajukan satu orang.</div>' + searchBox('qw2', 'Cari nama atau NIK', 'qWiz2', S.q.wiz2 || '') + '<div class="stack" id="wlist">' + wizPetList() + '</div>' +
+      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Petani belum ada? Tambah data</button></div><div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div></div>';
   } else {
-    const a = petById(W.petaniId), s = DB.set;
-    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">' + esc(W.jenis) + ' · ' + W.sel.length + ' alat</div></div></div>' +
+    const a = petById(W.petaniId);
+    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + ' · ' + esc(W.jenis) + ' · ' + W.sel.length + ' alat</div></div></div>' +
       '<div class="stack" id="calcArea">' + wizCalc() + '</div><div class="alert info">' + ic('info') + '<div>Barcode berlaku satu bulan sejak terbit. Perpanjangan memakai suket kebutuhan yang ditandatangani PPL. Pengajuan akan tercatat sejak <b>' + tglId(todayISO()) + '</b> dengan perkiraan berlaku sampai <b>' + tglId(addDays(todayISO(), 30)) + '</b>.</div></div>' +
       '<div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow" data-a="wizSubmit">Ajukan barcode</button></div></div>';
   }
@@ -847,14 +859,15 @@ function assumpFields() {
 }
 function wizCalc() {
   const W = S.W;
-  const cards = W.sel.map(unitById).filter(Boolean).map((u) => '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div></div></div>').join('');
+  const cards = W.sel.map(unitById).filter(Boolean).map((u) => { const o = owner(u); return '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div><div class="t2">Milik ' + esc(o ? o.nama : (u.pengelolaNama || '-')) + '</div>' + warnApp(u.id, W.petaniId) + '</div></div>'; }).join('');
   return cards + '<div class="alert info">' + ic('info') + '<div>Jatah solar ditetapkan oleh dinas. Estimasi kebutuhan dihitung nanti di menu <b>Surat Perpanjangan</b>.</div></div>';
 }
-function startWiz(petaniId, jenis, sel) {
-  const a = petaniId ? petById(petaniId) : null;
-  if (a && activeForNik(a.id)) { toast('NIK ' + a.nama + ' masih aktif, tidak bisa diajukan lagi bulan ini.'); return; }
-  S.W = { step: petaniId ? 2 : 1, petaniId: petaniId || 0, jenis: jenis || '', sel: sel || [], total: 0 }; S.q.wiz = '';
-  if (petaniId && jenis && sel && sel.length) S.W.step = 3;
+function startWiz(petaniId, jenis, sel, step) {
+  const a = petaniId ? petById(petaniId) : null, ok = !!(a && a.nik && !activeForNik(a.id));
+  if (a && !ok && !(sel && sel.length)) { toast(a.nik ? 'NIK ' + a.nama + ' masih aktif, tidak bisa diajukan lagi bulan ini.' : a.nama + ' belum punya NIK.'); return; }
+  S.W = { step: step || 1, petaniId: ok ? a.id : 0, pref: petaniId || 0, jenis: jenis || '', sel: (sel || []).slice(), total: 0 }; S.q.wiz = ''; S.q.wiz2 = '';
+  if (S.W.step === 3 && !ok) S.W.step = 2;
+  if (S.W.step > 1 && !S.W.sel.length) S.W.step = 1;
   S.stack = S.stack.filter((x) => x.view !== 'wiz'); go('wiz');
 }
 function pjText(p) {
@@ -871,7 +884,7 @@ function vPj() {
   h += pjTimeline(p, st, d);
   if (st === 'Berlaku' && d <= 7 && d >= 0) h += alertBox('warn', 'Barcode berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Minta suket kebutuhan perpanjangan ke PPL.');
   h += '<div class="h3">Alat dalam pengajuan</div>' +
-    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + (u.ownerId !== p.petaniId ? '<div class="t2">Milik ' + esc(owner(u) ? owner(u).nama : '-') + '</div>' : '') + '</div></div>' : ''; }).join('');
+    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + '<div class="t2">Milik ' + esc(owner(u) ? owner(u).nama : '-') + '</div>' + (pjActive(p) ? warnApp(u.id).replace(/^<div class="t2" style="color:var\(--red\);font-weight:700">Sudah diajukan atas nama[^<]*<\/div>$/, '') : '') + '</div></div>' : ''; }).join('');
   h += '<div class="stack">';
   if (st === 'Diusulkan') h += '<button class="btn pri full" data-a="pjTerbit" data-id="' + p.id + '">' + ic('ok') + 'Barcode sudah terbit</button><button class="btn full" data-a="pjTolak" data-id="' + p.id + '">Pengajuan ditolak</button>';
   if (st === 'Berlaku') h += '<button class="btn full" data-a="pjTerbit" data-id="' + p.id + '">Ubah masa berlaku dan jatah</button>';
@@ -990,6 +1003,21 @@ async function ocrFill(f) {
   const tt = g.lat.toFixed(5) + ', ' + g.lng.toFixed(5); setP(S, 'F.u.gps', tt); const ge = document.querySelector('input[data-m="F.u.gps"]'); if (ge) ge.value = tt; updLive();
   toast('Koordinat terbaca dari tulisan di foto. Periksa lagi, boleh diubah.');
 }
+/* ===== bersihkan foto yang tidak dipakai lagi (di HP dan di cloud) ===== */
+async function flushFotoDel() {
+  const m = Sync.meta(); if (!m.del || !m.del.length || !cloudOn() || !Auth.s || !navigator.onLine) return;
+  for (const id of m.del.slice()) { try { await api('/rest/v1/fotos?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { data: '' }, headers: { Prefer: 'return=minimal' } }); m.del = m.del.filter((x) => x !== id); } catch (e) { break; } }
+}
+async function sweepFotos() {
+  if (!DB || S.F || S.PE || S.SF || S.SH || S.W || $('#ov')) return;
+  const all = JSON.stringify(Object.assign({}, DB, { sync: 0 })), m = Sync.meta(); let n = 0;
+  for (const id of await Store.keys('foto')) {
+    if (all.includes(id)) continue;
+    await Store.del('foto', id); fotoCache.delete(id); n++;
+    if (m.up && m.up[id]) { delete m.up[id]; (m.del = m.del || []).push(id); }
+  }
+  if (n) await saveNow(); await flushFotoDel();
+}
 function gpsNow(path) {
   if (!navigator.geolocation) return toast('Perangkat ini tidak mendukung GPS. Ketik koordinat manual.');
   toast('Mengambil lokasi...');
@@ -1062,7 +1090,7 @@ const A = {
   tab: (d) => { S.tab = d.v; rerender(); }, fDesa: (d) => { S.fDesa = d.v; rerender(); }, fJenis: (d) => { S.fJenis = d.v; rerender(); }, fStatus: (d) => { S.fStatus = d.v; rerender(); }, pfilter: (d) => { S.pf = d.v; rerender(); },
   openPetani: (d) => { if (d.id) go('petani', { id: Number(d.id) }); }, openAlat: (d) => go('alat', { id: Number(d.id) }), openPj: (d) => go('pj', { id: Number(d.id) }),
   addAlatFor: (d) => openForm({ ownerId: Number(d.id) }),
-  newPjFor: (d) => { const id = Number(d.id); if (d.u) startWiz(id, unitById(Number(d.u)).jenis, [Number(d.u)]); else startWiz(id); },
+  newPjFor: (d) => { const id = Number(d.id) || 0; if (d.u) startWiz(id, unitById(Number(d.u)).jenis, [Number(d.u)], 2); else startWiz(id); },
   editPetani: (d) => { const p = petById(Number(d.id)); S.PE = Object.assign({}, p); go('petaniEdit'); },
   editAlat: (d) => { const u = unitById(Number(d.id)); S.F = { mode: 'edit', uid: u.id, ownerNew: false, pf: { tipe: 'petani', poktanId: 0, nama: '', nik: '', hp: '', desa: '', dusun: '', ktp: '' }, u: JSON.parse(JSON.stringify(u)) }; S.F.u.kel = (u.kel || []).slice(); S.F.u.kelLuas = Object.assign({}, u.kelLuas || {}); S.F.u.pengelolaNama = u.pengelolaNama || ''; go('form'); },
   openFilter: (d) => { S.FLc = d && d.c === 'map' ? 'map' : 'alat'; S.FL = S.FLc === 'map' ? { j: S.mJenis || '', s: S.mStatus || '' } : { j: S.fJenis, s: S.fStatus }; filterSheet(); },
@@ -1074,6 +1102,7 @@ const A = {
   chip: (d, t) => { let v = d.v; if (d.n) v = Number(v); setP(S, d.m, v); if (d.r) return rerender(); t.parentNode.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === t)); updLive(); },
   mchip: (d, t) => { const k = S.F.u.kel, id = Number(d.v), i = k.indexOf(id); if (i >= 0) k.splice(i, 1); else k.push(id); t.classList.toggle('on', i < 0); const b = $('#kelSplit'); if (b) b.innerHTML = kelSplitBox(S.F.u); updLive(); },
   kelRata: () => { const u = S.F.u, k = u.kel, tot = kelTotal(u); if (!(tot > 0)) return toast('Isi luas area dulu.'); let rest = Math.round(tot * 100); k.forEach((id, i) => { const v = i === k.length - 1 ? rest : Math.floor(Math.round(tot * 100) / k.length); rest -= v; u.kelLuas[id] = String(v / 100); }); const b = $('#kelSplit'); if (b) b.innerHTML = kelSplitBox(u); updLive(); },
+  fotoDel: (d) => { const p = d.p; setP(S, p, ''); const w = $('#capw-' + p.replace(/\./g, '-')); if (w) w.outerHTML = capHtml(p, p.endsWith('fotoMesin') ? 'Foto nomor mesin' : p.endsWith('fotoAlat') ? 'Foto alat' : p.endsWith('ktp') ? 'Foto KTP (opsional)' : 'Foto', d.st === '1'); hydrate(); updLive(); toast('Foto dihapus. Simpan untuk menerapkan.'); },
   foto: (d) => { S.ft = { p: d.p, st: d.st === '1' }; const f = $('#file'); if (d.src === 'cam') f.setAttribute('capture', 'environment'); else f.removeAttribute('capture'); f.value = ''; f.click(); },
   gps: (d) => gpsNow(d.p), zoom: (d, t) => { if (!t.src) return; const l = document.createElement('div'); l.className = 'lb'; l.innerHTML = '<img src="' + t.src + '" alt="">'; l.onclick = () => l.remove(); document.body.appendChild(l); },
   saveForm: () => saveForm(false), saveMore: () => saveForm(true),
@@ -1088,15 +1117,13 @@ const A = {
   grpSave: () => { const s = S.SH; if (!s.nama.trim() || !s.desa.trim()) return toast('Isi desa dan nama poktan.'); if (s.id) Object.assign(grpById(s.id), { desa: s.desa.trim(), nama: s.nama.trim(), luas: s.luas }); else DB.groups.push({ id: nid(), desa: s.desa.trim(), nama: s.nama.trim(), luas: s.luas }); save(); closeSheet(); rerender(); },
   grpDel: async () => { const id = S.SH.id; if (DB.units.some((u) => (u.kel || []).includes(id))) return toast('Masih ada alat di poktan ini. Pindahkan dulu.'); DB.groups = DB.groups.filter((g) => g.id !== id); save(); closeSheet(); rerender(); },
   /* wizard */
-  wizPet: (d) => { S.W.petaniId = Number(d.id); S.W.jenis = ''; S.W.sel = []; document.querySelectorAll('#wlist .pick').forEach((e) => e.classList.toggle('on', e.dataset.id === d.id)); document.querySelector('[data-a="wizNext"]').classList.remove('off'); },
-  wizNext: () => { S.W.step++; if (S.W.step === 3) S.W.total = 0; render(true); },
+  wizPet: (d) => { const id = Number(d.id), p = petById(id); if (!p || !p.nik || activeForNik(id)) return; S.W.petaniId = id; document.querySelectorAll('#wlist .pick').forEach((e) => e.classList.toggle('on', e.dataset.id === d.id)); document.querySelector('[data-a="wizNext"]').classList.remove('off'); },
+  wizNext: () => { const W = S.W; if (W.step === 1) { if (!W.sel.length) return; const f = unitById(W.sel[0]); W.jenis = f.jenis; if (!W.petaniId) { const c = []; W.sel.map(unitById).forEach((u) => { [mgr(u), owner(u)].forEach((p) => { if (p) c.push(p); }); }); const e = c.find((p) => p.nik && !activeForNik(p.id)); if (e) W.petaniId = e.id; } S.q.wiz2 = ''; } else if (W.step === 2 && !W.petaniId) return; W.step++; render(true); },
   wizPrev: () => { if (S.W.step === 1) return A.back(); S.W.step--; render(true); },
-  wizJenis: (d) => { S.W.jenis = d.v; S.W.sel = wizUnits(S.W.petaniId, d.v).filter((u) => !unitBusy(u.id)).map((u) => u.id); rerender(); },
-  wizU: (d) => { const id = Number(d.id), s = S.W.sel, i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); rerender(); },
-  wizAll: () => { S.W.sel = wizUnits(S.W.petaniId, S.W.jenis).filter((u) => !unitBusy(u.id)).map((u) => u.id); rerender(); },
+  wizU: (d) => { const id = Number(d.id), u = unitById(id), W = S.W, s = W.sel, i = s.indexOf(id); if (!u) return; if (i < 0 && W.jenis && u.jenis !== W.jenis) return toast('Satu pengajuan hanya untuk satu jenis alat.'); if (i >= 0) s.splice(i, 1); else s.push(id); W.jenis = s.length ? unitById(s[0]).jenis : ''; rerender(); },
   newOwnerFromWiz: () => { S.stack = S.stack.filter((x) => x.view !== 'wiz'); openForm({ ownerNew: true }); },
   wizSubmit: async () => {
-    const W = S.W; if (activeForNik(W.petaniId)) return toast('NIK ini sudah punya pengajuan aktif.');
+    const W = S.W; if (activeForNik(W.petaniId)) return toast('NIK ini sudah punya pengajuan aktif.'); if (!W.sel.length) return;
     const items = W.sel.map((id) => ({ uid: id })), liter = 0, t = todayISO();
     const ext = DB.pengajuan.some((p) => p.petaniId === W.petaniId && p.jenis === W.jenis && p.status !== 'Ditolak');
     const id = nid(); DB.pengajuan.push({ id, petaniId: W.petaniId, jenis: W.jenis, unitIds: W.sel.slice(), items, tgl: t, until: addDays(t, 30), status: 'Diusulkan', liter, ext, catatan: '' });
@@ -1105,7 +1132,7 @@ const A = {
   pjTerbit: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SH = { id: p.id, until: p.status === 'Berlaku' ? p.until : addDays(todayISO(), 30), jatah: p.jatah != null ? String(p.jatah) : '' }; sheet('<div class="h2">' + (p.status === 'Berlaku' ? 'Ubah masa berlaku dan jatah' : 'Barcode terbit') + '</div><div class="t2">Isi tanggal terakhir barcode berlaku dan jatah solar yang diberikan dinas, sesuai yang tertera.</div>' + fld('Berlaku sampai', '<input class="inp" type="date" data-m="SH.until" value="' + S.SH.until + '">') + fld('Jatah solar dari dinas (liter per bulan)', '<input class="inp" inputmode="decimal" data-m="SH.jatah" placeholder="Contoh: 150" value="' + esc(S.SH.jatah) + '">', 'Boleh dikosongkan dan diisi nanti. Ini hanya untuk pencatatan.') + '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="pjTerbitOk">Simpan</button></div>'); },
   pjTerbitOk: () => { const p = DB.pengajuan.find((x) => x.id === S.SH.id); if (!S.SH.until || S.SH.until < todayISO()) return toast('Tanggal harus hari ini atau sesudahnya.'); p.status = 'Berlaku'; p.until = S.SH.until; { const j = String(S.SH.jatah == null ? '' : S.SH.jatah).replace(',', '.').trim(); p.jatah = j !== '' && isFinite(Number(j)) ? Number(j) : null; } save(); closeSheet(); rerender(); toast('Status: Berlaku.'); },
   pjTolak: async (d) => { if (!(await ask('Pengajuan ditolak?', 'NIK dan alatnya bisa diajukan lagi.', 'Ya, ditolak', true))) return; DB.pengajuan.find((x) => x.id === Number(d.id)).status = 'Ditolak'; save(); rerender(); },
-  pjUlang: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); const ids = p.unitIds.filter((id) => unitById(id) && !unitBusy(id)); if (!ids.length) return toast('Alatnya sudah ada di pengajuan aktif lain.'); startWiz(p.petaniId, p.jenis, ids); },
+  pjUlang: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); const ids = p.unitIds.filter((id) => unitById(id)); if (!ids.length) return toast('Alatnya sudah tidak ada.'); startWiz(p.petaniId, p.jenis, ids, 3); },
   pjCopy: (d) => copyText(pjText(DB.pengajuan.find((x) => x.id === Number(d.id)))),
   pjDel: async (d) => { if (!(await ask('Hapus pengajuan?', 'Catatan pengajuan ini dihapus. NIK-nya bisa diajukan lagi.', 'Hapus', true))) return; DB.pengajuan = DB.pengajuan.filter((x) => x.id !== Number(d.id)); await saveNow(); S.stack = []; nav('pengajuan'); toast('Pengajuan dihapus.'); },
   /* data */
@@ -1117,7 +1144,7 @@ const A = {
 /* ===== event global ===== */
 const LIVE = {
   qPetani: (v) => { S.q.petani = v; $('#list').innerHTML = petaniList(); hydrate(); }, qAlat: (v) => { S.q.alat = v; $('#list').innerHTML = alatList(); hydrate(); },
-  qWiz: (v) => { S.q.wiz = v; $('#wlist').innerHTML = wizList(); }, live: () => updLive(), recalc: () => { const c = $('#calcArea'); if (c) c.innerHTML = wizCalc(); save(); }
+  qWiz: (v) => { S.q.wiz = v; $('#wlist').innerHTML = wizAlatList(); }, qWiz2: (v) => { S.q.wiz2 = v; $('#wlist').innerHTML = wizPetList(); }, live: () => updLive(), recalc: () => { const c = $('#calcArea'); if (c) c.innerHTML = wizCalc(); save(); }
 };
 document.addEventListener('click', (e) => {
   if (e.target.classList && e.target.classList.contains('ov')) return closeSheet();
@@ -1165,6 +1192,7 @@ async function boot() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if (/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { });
   render(true);
+  setTimeout(() => sweepFotos().catch(() => { }), 6000); document.addEventListener('visibilitychange', () => { if (document.hidden) sweepFotos().catch(() => { }); });
   if (cloudOn()) { if (!Auth.s) showLogin(); else Sync.run(); }
 }
 
@@ -1216,7 +1244,7 @@ const Sync = {
     this.busy = true; this.setSt('syncing');
     try {
       if (!(await this.first())) { this.setSt('choose'); return; }
-      await this.push(); const ch = await this.pull(); await this.pushFotos();
+      await this.push(); const ch = await this.pull(); await this.pushFotos(); await flushFotoDel();
       const m = this.meta(); m.at = new Date().toISOString(); await Store.set('kv', 'db', DB); this.setSt('ok'); regDevice().catch(() => { });
       if (ch && ['home', 'data', 'pengajuan', 'petani', 'alat', 'pj', 'settings'].includes(S.view) && !$('#ov')) rerender();
       if (manual) toast('Sinkron selesai' + (ch ? ', ada pembaruan dari petugas lain.' : '.'));
