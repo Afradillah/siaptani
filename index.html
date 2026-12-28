@@ -268,6 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
+const APP_VER = 'v1.1 · 28 Des 14.30';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1523,6 +1524,7 @@ Object.assign(A, {
 /* ===== Huruf kapital judul (PUEBI): kata tugas tidak dikapitalkan ===== */
 const TC_SMALL = new Set(['dan','atau','di','ke','dari','yang','untuk','dengan','pada','dalam','oleh','bagi','serta','tetapi','karena','sebagai','per','dengan','hingga','sampai','tentang','akan','si','sang','kepada','terhadap','bila','jika','agar']);
 function tcStr(t, first) {
+  if (/\S+@\S+\.\S+/.test(t)) return t;
   let n = 0;
   if ((t.match(/\S+/g) || []).length > 6) {
     if (!first) return t;
@@ -1630,7 +1632,7 @@ function fJ(n) { n = Number(n) || 0; return fmt(n, n % 1 ? 1 : 0); }
 const SETMODE = 'list';
 function setGroups() {
   const s = DB.set, fd = String(s.fd || 0.157).replace('.', ',');
-  const acctBody = () => cloudOn() ? '<dl class="kv"><dt>Akun</dt><dd>' + esc(Auth.s ? Auth.s.email : 'Belum masuk') + '</dd><dt>Status</dt><dd>' + (Sync.st === 'ok' ? 'Tersinkron' : Sync.st === 'offline' ? 'Offline' : Sync.st === 'err' ? 'Gagal: ' + esc(Sync.msg) : Sync.st === 'syncing' ? 'Menyinkronkan' : 'Siap') + '</dd><dt>Menunggu kirim</dt><dd>' + Sync.pending() + ' perubahan</dd><dt>Terakhir sinkron</dt><dd>' + (DB.sync && DB.sync.at ? new Date(DB.sync.at).toLocaleString('id-ID') : '-') + '</dd></dl><button class="btn pri full" data-a="syncNow">Sinkronkan sekarang</button><button class="btn full" data-a="devices">Perangkat yang masuk</button><button class="btn full" data-a="logout">Keluar akun</button>'
+  const acctBody = () => cloudOn() ? '<dl class="kv"><dt>Akun</dt><dd>' + esc(Auth.s ? Auth.s.email : 'Belum masuk') + '</dd><dt>Status</dt><dd>' + (Sync.st === 'ok' ? 'Tersinkron' : Sync.st === 'offline' ? 'Offline' : Sync.st === 'err' ? 'Gagal: ' + esc(Sync.msg) : Sync.st === 'syncing' ? 'Menyinkronkan' : 'Siap') + '</dd><dt>Menunggu kirim</dt><dd>' + Sync.pending() + ' perubahan</dd><dt>Terakhir sinkron</dt><dd>' + (DB.sync && DB.sync.at ? new Date(DB.sync.at).toLocaleString('id-ID') : '-') + '</dd></dl><button class="btn pri full" data-a="syncNow">Sinkronkan sekarang</button><button class="btn full" data-a="devices">Perangkat yang masuk</button>'
     : '<div class="alert info">' + ic('info') + '<div>Mode data lokal. Isi <b>config.js</b> dengan alamat dan kunci Supabase untuk data bersama antar petugas.</div></div>';
   const dataBody = () => '<div class="t2">Data tersimpan di perangkat ini saja. Simpan cadangan berkala, terutama sebelum mengganti HP atau membersihkan browser.' + (DB.lastBackup ? ' Cadangan terakhir: ' + tglId(DB.lastBackup) + '.' : '') + '</div><button class="btn pri full" data-a="exportJson">' + ic('dl') + 'Simpan cadangan (JSON + foto)</button><button class="btn full" data-a="importJson">' + ic('ul') + 'Pulihkan dari cadangan</button><button class="btn full" data-a="exportCsv">' + ic('dl') + 'Unduh daftar alat (CSV untuk Excel)</button>';
   const dangerBody = () => '<div class="alert warn">' + ic('warn') + '<div>Tindakan di sini menghapus data. Simpan cadangan dulu.</div></div>' + (DB.petani.length ? '' : '<button class="btn full" data-a="demo">Muat data contoh</button>') + '<button class="btn dan full" data-a="wipe">' + ic('trash') + 'Hapus semua data</button>';
@@ -1642,7 +1644,7 @@ function setGroups() {
     { k: 'bahaya', t: 'Zona Hati-hati', i: 'warn', c: 4, sum: 'Hapus semua data', body: dangerBody }
   ];
 }
-const setFoot = () => '<div class="mut" style="text-align:center;margin-top:6px"><b>SIAP TANI</b> · Alsintan Terdata, Pengajuan Tertata.<br>v1.0 · bekerja tanpa internet</div>';
+const setFoot = () => '<div class="mut" style="text-align:center;margin-top:6px"><b>SIAP TANI</b> · Alsintan Terdata, Pengajuan Tertata.<br>' + APP_VER + ' · bekerja tanpa internet</div>' + (cloudOn() && Auth.s ? '<button class="btn full" data-a="logout" style="margin-top:14px">Keluar</button>' : '');
 function vSettings() {
   const G = setGroups();
   if (SETMODE === 'list') return '<div class="stack">' + G.map((g) => '<button class="card tap item setrow" data-a="setOpen" data-v="' + g.k + '"><span class="jicon jc' + g.c + '">' + ic(g.i) + '</span><div class="grow"><div class="t1">' + g.t + '</div><div class="t2">' + esc(g.sum) + '</div></div><span class="chev">' + ic('back') + '</span></button>').join('') + '</div>' + setFoot();
