@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B5E3B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>SIAP TANI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22%231B5E3B%22/%3E%3Cellipse%20cx%3D%22256%22%20cy%3D%22462%22%20rx%3D%2270%22%20ry%3D%2210%22%20fill%3D%22%230F3A24%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M256%20452C256%20452%20122%20338%20122%20224a134%20134%200%200%201%20268%200c0%20114-134%20228-134%20228Z%22%20fill%3D%22%23F5F3E8%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22224%22%20r%3D%2298%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22298%22%20y%3D%22184%22%20width%3D%229%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%231F2A22%22/%3E%3Crect%20x%3D%22236%22%20y%3D%22216%22%20width%3D%2284%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23D9A441%22/%3E%3Crect%20x%3D%22192%22%20y%3D%22176%22%20width%3D%2258%22%20height%3D%2262%22%20rx%3D%2212%22%20fill%3D%22%231B5E3B%22/%3E%3Crect%20x%3D%22200%22%20y%3D%22185%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23DDEBD5%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22252%22%20r%3D%2236%22%20fill%3D%22%231F2A22%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22252%22%20r%3D%2214%22%20fill%3D%22%23D9A441%22/%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%22264%22%20r%3D%2223%22%20fill%3D%22%231F2A22%22/%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%22264%22%20r%3D%228%22%20fill%3D%22%23D9A441%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--g9:#0F3A24;--g8:#144A2F;--g7:#1B5E3B;--g6:#1B5E3B;--g5:#4F8B45;--g1:#DDEBD5;--g0:#EDF4E8;
+--sun:#D9A441;--sun2:#F4E3BC;--sun9:#7A5510;--bg:#F5F3E8;--card:#FFFFFF;--ink:#1F2A22;--mut:#667064;--line:#E2DFCF;
+--red:#C8402A;--red1:#FBE4DE;--blue:#2A6F45;--blue1:#E3EFE0;--amb1:#FBF0D6;--amb:#D9A441;--ora:#C98A2B;--hd:#1B5E3B;--sh:0 1px 2px rgba(31,42,34,.06),0 6px 18px rgba(31,42,34,.08);--r:20px}
+@media(prefers-color-scheme:dark){:root{--bg:#121813;--card:#1C251E;--ink:#F1F3E8;--mut:#A9B3A5;--line:#2F3B31;--g1:#25402F;--g0:#1E3226;--red1:#4A2018;--blue1:#1E3226;--amb1:#443410;--sun2:#54400F;--blue:#8FD08A;--hd:#1B5E3B;--sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{width:100%;max-width:480px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.12)}}
+/* header */
+.top{position:sticky;top:0;z-index:20;color:#fff;background:var(--hd);padding:calc(12px + env(safe-area-inset-top)) 16px 17px;display:flex;align-items:center;gap:10px;border-radius:0 0 22px 22px;overflow:hidden}
+.top>*{position:relative}
+.top:after{display:none}
+.top h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.2px;line-height:1.15}
+.top .sub{font-size:12px;opacity:.82}.top .sub.kp{color:var(--g6);font-weight:700;font-size:11.5px;opacity:1;letter-spacing:0}.hero .big small.hl{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:3px}
+.ib{width:40px;height:40px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.top.light .ib{background:var(--g0);color:var(--g7)}.top.light{box-shadow:0 1px 0 var(--line)}
+.ib:active{transform:scale(.94)}
+.ib svg{width:22px;height:22px}
+.grow{flex:1;min-width:0}
+main{padding:16px;display:flex;flex-direction:column;gap:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;padding:6px 6px calc(6px + env(safe-area-inset-bottom));align-items:end}
+.nb{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;min-height:52px}
+.nb svg{width:24px;height:24px}
+.nb.on{color:var(--ink)}.nb.on svg{color:var(--g7)}
+.nb.on svg{transform:translateY(-1px)}
+.nb .dot{width:5px;height:5px;border-radius:5px;background:transparent}
+.nb.on .dot{background:var(--sun)}
+.fab{width:60px;height:60px;border-radius:50%;border:0;background:#D9A441;color:#1F2A22;display:grid;place-items:center;margin:-26px auto 2px;box-shadow:0 8px 20px rgba(236,159,5,.5);cursor:pointer;transition:transform .15s}
+.fab:active{transform:scale(.92) rotate(90deg)}
+.fab svg{width:30px;height:30px}
+/* cards & text */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;border:1px solid transparent}
+.card.tap{cursor:pointer;transition:transform .12s}
+.card.tap:active{transform:scale(.985)}
+.h2{font-size:17px;font-weight:800;margin:4px 0 0}
+.h3{font-size:14px;font-weight:800;margin:0;color:var(--ink)}
+@media(prefers-color-scheme:dark){.h3{color:#8FD08A}}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3px}
+.stack{display:flex;flex-direction:column;gap:10px}
+/* hero */
+.hero{background:var(--hd);color:#fff;border-radius:24px;padding:18px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.top.light{background:var(--card);color:var(--ink);border-radius:0;border-bottom:1px solid var(--line)}.top.light:after{display:none}.top.light .sub{color:var(--mut);opacity:1}
+.logo{width:40px;height:40px;border-radius:12px;flex:none;display:block}
+.hero .ill{position:absolute;left:0;top:0;width:100%;height:130px;pointer-events:none}.hero .ill .hd{fill:var(--hd)}.hero .hi,.hero .big{position:relative}.hero .big{margin-bottom:30px!important}
+.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(4){animation-delay:.15s}.enter>*:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.enter>*{animation:none}}
+.hero .hi{font-size:13px;opacity:.85}
+.hero .big{font-size:22px;font-weight:800;margin:2px 0 12px;position:relative}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative}
+.kpi{background:#D9A441;color:#2B1D00;border-radius:16px;padding:10px 12px;cursor:pointer}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:12px;font-weight:600;opacity:.9}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big-btn{border:0;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;cursor:pointer;font-weight:800;font-size:15px;box-shadow:var(--sh);min-height:96px}
+.big-btn svg{width:28px;height:28px}
+.big-btn small{font-weight:500;font-size:12px;opacity:1}
+.bb1{background:#427F38;color:#fff}
+.bb2{background:var(--card);color:var(--ink)}
+.bb2 svg{color:var(--g6)}
+.big-btn:active{transform:scale(.97)}
+/* buttons / inputs */
+.btn{border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--g6);color:#fff;box-shadow:0 4px 12px rgba(107,125,3,.35)}
+.btn.sun{background:var(--sun);color:#1F2A22;box-shadow:0 4px 12px rgba(236,159,5,.35)}
+.btn.dan{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.btn.off{opacity:.45;pointer-events:none;box-shadow:none}
+.btn.sm{min-height:42px;padding:0 12px;font-size:13px;border-radius:12px}
+.btn.full{width:100%}
+.btn svg{width:20px;height:20px}
+.inp{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);outline:none;transition:border .15s,box-shadow .15s}
+.inp:focus{border-color:var(--g5);box-shadow:0 0 0 4px rgba(79,139,69,.25)}
+textarea.inp{min-height:76px;resize:vertical}
+.lbl{display:block;font-size:13px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+.fld{display:flex;flex-direction:column}
+.chip{min-height:42px;padding:0 15px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);transition:all .12s}
+.chip.on{background:var(--g6);border-color:var(--g6);color:#fff}
+.chip:active{transform:scale(.96)}
+.chip.s{min-height:40px;padding:0 12px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .chip{flex:none}
+.wrapc{display:flex;gap:8px;flex-wrap:wrap}
+.search{position:relative}
+.fbtn{flex:none;min-height:48px;padding:0 14px;gap:6px;font-size:14px;position:relative}.fbtn.on{border-color:var(--g6);color:var(--g6)}.fcnt{background:var(--g6);color:#fff;border-radius:10px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px;padding:0 5px}
+.search svg{position:absolute;left:13px;top:13px;width:22px;height:22px;color:var(--mut)}
+.search .inp{padding-left:44px}
+/* badges */
+.bd{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.bd:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-v{background:#DDEBD5;color:#1B5E3B}.b-p{background:var(--amb1);color:#8A5600}.b-x{background:var(--red1);color:var(--red)}.b-n{background:#EEF0F0;color:#5C6166}
+@media(prefers-color-scheme:dark){.b-v{background:#1B3A30;color:#8FD08A}.b-p{color:#E8C77A}.b-n{background:#2B2F18;color:#ADAF91}}
+.alert{border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:600;display:flex;gap:9px}
+.alert.bad{background:var(--red1);color:var(--red)}
+.alert.warn{background:var(--amb1);color:#8A5600}
+.alert.ok{background:var(--g1);color:var(--ink)}
+.alert.info{background:var(--blue1);color:var(--ink);box-shadow:inset 4px 0 0 var(--g5)}
+@media(prefers-color-scheme:dark){.alert.warn{color:#FBC76A}.alert.ok{color:#8FD08A}.alert.info{color:#8FD08A}.alert.bad{color:#F4A58A}}
+.alert svg{width:20px;height:20px;flex:none;margin-top:1px}
+/* item cards */
+.item{display:flex;gap:12px;align-items:center}
+.ph{width:76px;height:76px;border-radius:16px;background:var(--g1);flex:none;overflow:hidden;position:relative;display:grid;place-items:center;color:var(--g6)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:34px;height:34px}.ph.jc0{background:#DCE9FF;color:#1F5FB0}.ph.jc1{background:#FFF0B8;color:#8A6A00}.ph.jc2{background:#D8F0E6;color:#0F6E52}.ph.jc3{background:#FFE0C2;color:#B35A00}.ph.jc5{background:#E7E0FB;color:#5B3FC4}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--sun2);display:grid;place-items:center;font-weight:900;color:var(--g9);flex:none;font-size:18px}
+.t1{font-weight:800;font-size:15.5px;line-height:1.25}
+.t2{font-size:13px;color:var(--mut)}
+.jicon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.jicon svg{width:22px;height:22px}
+.jc0{background:#DCE9FF;color:#1F5FB0}.jc1{background:#FFF0B8;color:#8A6A00}.jc2{background:#D8F0E6;color:#0F6E52}.jc3{background:#FFE0C2;color:#B35A00}.jc4{background:#FBD9CC;color:#D9412B}.jc5{background:#E7E0FB;color:#5B3FC4}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:16px;padding:4px;box-shadow:var(--sh)}
+.tabs button{border:0;background:none;border-radius:12px;min-height:42px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--g6);color:#fff}
+.photo{position:relative;border-radius:16px;overflow:hidden;background:var(--g1);min-height:150px;display:grid;place-items:center;color:var(--mut)}
+.photo img{width:100%;display:block;cursor:zoom-in}
+.cap{min-height:70px;border:2px dashed var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:var(--mut);padding:10px}
+.cap.done{border-style:solid;border-color:var(--g5);background:var(--g0);color:var(--ink)}
+.cap img{width:84px;height:64px;object-fit:cover;border-radius:10px}
+.sec{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px}
+.sec>.h3{display:flex;align-items:center;gap:8px}
+.sec>.h3 i{width:24px;height:24px;border-radius:8px;background:var(--g6);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700;word-break:break-word}
+.bar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--line)}
+.bar i{display:block;transition:width .4s}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.step{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800;color:var(--mut)}
+.step i{flex:1;height:5px;border-radius:5px;background:var(--line)}.step i.on{background:var(--g5)}
+.pick{display:flex;gap:12px;align-items:center;border:2px solid transparent}
+.pick.on{border-color:var(--g5);background:var(--g0)}
+.pick.dis{opacity:.5;pointer-events:none}
+.ck{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}
+.pick.on .ck{background:var(--g6);border-color:var(--g6)}
+.ck svg{width:16px;height:16px}
+.tot{background:var(--g7);color:#fff;border-radius:20px;padding:16px}
+.tot b{font-size:32px;line-height:1}
+.empty{text-align:center;padding:30px 14px;color:var(--mut)}
+.empty svg{width:56px;height:56px;color:var(--g5);opacity:.7;margin-bottom:8px}.empty svg.ill2{width:150px;height:auto;opacity:1;margin-bottom:10px}
+.tl{display:grid;gap:0;padding-top:4px}.tli{display:flex;gap:14px;position:relative;padding-bottom:16px}.tli:last-child{padding-bottom:0}.tli i{width:22px;height:22px;border-radius:50%;flex:none;background:var(--card);border:3px solid var(--line);position:relative;z-index:1}.tli:not(:last-child):before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}.tli.done i{background:#4F8B45;border-color:#4F8B45}.tli.done:not(:last-child):before{background:#4F8B45}.tli.now i{border-color:var(--sun);background:var(--sun2);box-shadow:0 0 0 5px rgba(217,164,65,.22)}.tli.bad i{background:var(--red);border-color:var(--red)}.tli.next .t1{color:var(--mut)}.tli .t1{font-size:14.5px}
+.ringw{display:flex;align-items:center;gap:18px}.ring{width:118px;height:118px;flex:none;color:var(--ink)}.lg2{flex:1;display:grid;gap:8px;font-size:13.5px}.lg2 div{display:flex;align-items:center;gap:8px}.lg2 b{width:12px;height:12px;border-radius:4px;flex:none}.lg2 span{flex:1;color:var(--mut)}.lg2 i{font-style:normal;font-weight:800}
+/* sheet & toast */
+.ov{position:fixed;inset:0;background:rgba(30,30,5,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .2s ease-out;display:flex;flex-direction:column;gap:12px}
+@keyframes up{from{transform:translateY(40px);opacity:.6}}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1F2A22;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:14px;z-index:80;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:toastIn .35s cubic-bezier(.34,1.56,.64,1)}
+.lb{position:fixed;inset:0;background:#000d;z-index:90;display:grid;place-items:center;padding:14px}
+.lb img{max-width:100%;max-height:92vh;border-radius:12px}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+a{color:var(--blue);font-weight:700}
+.link{background:none;border:0;color:var(--blue);font-weight:800;padding:4px 0;cursor:pointer}
+@media(prefers-color-scheme:dark){a,.link{color:var(--blue)}.bb2 svg{color:#8FD08A}.nb.on svg{color:#8FD08A}.btn{color:var(--ink)}.btn.pri,.btn.sun,.btn.dan{color:inherit}.btn.pri{color:#fff}.btn.sun{color:#1F2A22}.btn.dan{color:#F4A58A}}
+@media print{.nav,.top,.toast{display:none}}
+
+.setrow{width:100%;border:0;text-align:left;font:inherit;color:inherit}.chev{display:grid;place-items:center;color:var(--mut)}.chev svg{width:20px;height:20px;transform:rotate(180deg)}
+.setfold>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.setfold>summary::-webkit-details-marker{display:none}.setfold[open]>summary .chev svg{transform:rotate(270deg)}
+@media(max-width:899px){body.noNav .nav{display:none}body.noNav .app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}body.noNav .toast{bottom:calc(24px + env(safe-area-inset-bottom))}}
+.btn.sm{white-space:nowrap}.pkc{box-shadow:none;border:1px solid var(--line)}
+/* ===== Desktop / laptop ===== */
+.brand{display:none}
+.top h1{letter-spacing:.3px}.wm{letter-spacing:.8px}.wm small{letter-spacing:0}
+@media(min-width:900px){
+.app{max-width:none;padding-left:248px;padding-bottom:32px;box-shadow:none}
+.nav{left:0;top:0;bottom:0;transform:none;width:248px;max-width:none;display:flex;flex-direction:column;gap:4px;padding:18px 14px;border-top:0;border-right:1px solid var(--line);background:var(--card);backdrop-filter:none}
+.nav{align-items:stretch;justify-content:flex-start}
+main[data-v=data]>details{grid-column:1/-1}.pkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+#list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px}
+main>.tabs{max-width:560px}
+main[data-v=pengajuan]>.btn{justify-self:start;min-width:260px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 6px 16px;font-weight:800;font-size:19px;order:-2}
+.brand img{width:42px;height:42px;border-radius:12px}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--mut);line-height:1.2}
+.nb{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px 14px;border-radius:14px;min-height:0;text-align:left}
+@media(hover:hover){.nb:hover{background:var(--g0)}}.nb.on{background:var(--g1)}
+.nb .dot{display:none}.nb.on svg{transform:none}
+.fab{flex:none;order:-1;width:100%;height:50px;border-radius:14px;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:none;font-weight:800;font-size:15px}
+.fab svg{width:22px;height:22px}.fab:after{content:"Tambah Data"}
+@media(hover:hover){.fab:hover{filter:brightness(.96)}}
+.top{border-radius:0;padding:16px 32px}
+.top .sub{font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:24px 32px;gap:18px}
+main[data-v=home],main[data-v=data],main[data-v=pengajuan]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+main[data-v=home]>*,main[data-v=data]>*,main[data-v=pengajuan]>*{grid-column:1/-1}
+main[data-v=home]>.card:not(.item):not(.tap),main[data-v=home]>.card.item,main[data-v=home]>.h3{grid-column:auto}
+main[data-v=home]>.h3,main[data-v=home]>.alert{grid-column:1/-1}
+main[data-v=data]>.card,main[data-v=pengajuan]>.card{grid-column:auto}
+main[data-v=data]>.card.stack,main[data-v=data]>#mapbox{grid-column:1/-1}
+main:not([data-v=home]):not([data-v=data]):not([data-v=pengajuan]){max-width:780px}
+.hero{padding:24px 28px}.hero .big{font-size:28px;margin-bottom:30px!important}
+.hero .ill{height:130px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.kpi b{font-size:32px}
+.act{grid-template-columns:1fr 1fr;max-width:720px}
+#map{height:min(70vh,640px)!important}
+.ov{align-items:center}
+.sheet{max-width:560px;border-radius:24px;padding-bottom:18px}
+.toast{left:calc(50% + 124px);bottom:28px}
+@media(hover:hover){.card.tap:hover{box-shadow:0 2px 4px rgba(31,42,34,.08),0 10px 26px rgba(31,42,34,.12);cursor:pointer}}
+}
+@media(min-width:1400px){
+main[data-v=data]{grid-template-columns:repeat(3,minmax(0,1fr))}
+main[data-v=pengajuan]{grid-template-columns:repeat(3,minmax(0,1fr))}
+main{max-width:1320px}
+}
+/* gerak: perpindahan halaman, sheet, sentuhan (pegas ringan, mati bila "kurangi gerakan") */
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px) scale(.96)}}
+@keyframes pgFwd{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes pgBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes pgTab{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetDown{to{transform:translateY(100%)}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes navPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+main.pg-fwd{animation:pgFwd .34s cubic-bezier(.22,1,.36,1)}
+main.pg-back{animation:pgBack .28s cubic-bezier(.22,1,.36,1)}
+main.pg-tab{animation:pgTab .26s cubic-bezier(.22,1,.36,1)}
+.top.pg-fwd h1,.top.pg-back h1,.top.pg-tab h1{animation:pgTab .3s cubic-bezier(.22,1,.36,1)}
+.sheet{animation:sheetUp .4s cubic-bezier(.22,1,.36,1)}
+.ov{animation:fade .2s}
+.ov.out{animation:fadeOut .18s forwards;pointer-events:none}.ov.out .sheet{animation:sheetDown .2s cubic-bezier(.4,0,1,1) forwards}
+.sheet.still{animation:none}
+#nav.pop .nb.on svg{animation:navPop .45s cubic-bezier(.34,1.56,.64,1)}
+.card.tap,.btn,.chip,.nb,.ib,.big-btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+.card.tap:active,.btn:active,.chip:active,.big-btn:active{transition-duration:.06s}
+.chip.on{animation:chipPop .28s cubic-bezier(.34,1.56,.64,1)}
+@keyframes chipPop{0%{transform:scale(.94)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){main.pg-fwd,main.pg-back,main.pg-tab,.top h1,.sheet,.ov,.ov.out,.ov.out .sheet,#nav.pop .nb.on svg,.chip.on,.toast{animation:none!important}.card.tap,.btn,.chip,.nb,.ib,.big-btn{transition:none}}
+/* bilah tombol lanjut/simpan menempel di bawah layar */
+.abar{position:sticky;bottom:0;z-index:15;margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.abar .row{flex-wrap:nowrap}
+@media(min-width:900px){.abar{margin:0 -32px;padding-left:32px;padding-right:32px}}
+/* aksesibilitas: fokus papan ketik, area sentuh */
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
+.sp[data-a=kpiJenis]{min-height:44px}
+a[data-a=exportJson]{display:inline-block;padding:12px 0}
+.setfold>summary{min-height:44px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top" id="top"></header>
+  <main id="main"></main>
+  <nav class="nav" id="nav"></nav>
+</div>
+<script src="config.js" onerror="void 0"></script>
+<script>
+'use strict';
+/* ===== util ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; };
+const fmt = (n, d = 1) => Number(n).toLocaleString('id-ID', { maximumFractionDigits: d });
+const pad = (n) => String(n).padStart(2, '0');
+const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayISO = () => isoOf(new Date());
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return isoOf(d); };
+const diffDays = (a, b) => Math.round((new Date(a + 'T00:00:00') - new Date(b + 'T00:00:00')) / 864e5);
+const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const tglId = (iso) => { if (!iso) return '-'; const [y, m, d] = iso.split('-').map(Number); return d + ' ' + BLN[m - 1] + ' ' + y; };
+const normMesin = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const initials = (n) => (String(n || '?').replace(/^(H\.|Hj\.|Haji|Hajjah)\s+/i, '').trim()[0] || '?').toUpperCase();
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+/* ===== ikon ===== */
+const IC = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
+  pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  chk: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  dl: '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+  ul: '<path d="M12 16V5M7 9l5-5 5 5M4 20h16"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 11-10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  t2: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="18" r="2"/><path d="M9 17h7M7 14l2-7h4M13 7l3 5"/>',
+  t4: '<circle cx="7" cy="17" r="3.5"/><circle cx="18" cy="18" r="2.5"/><path d="M10.5 17H15.5M4 14V9h6l2 4h6v3"/>',
+  cr: '<rect x="3" y="15" width="18" height="5" rx="2.5"/><path d="M6 15v-4h8l3 4M9 11V7h4"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  cb: '<path d="M3 17V8h9v9M12 11h5l3 3v3"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M3 8l3-3h6"/>'
+};
+const ic = (n, cls) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + IC[n] + '</svg>';
+
+/* ===== konstanta ===== */
+const JENIS = [
+  { v: 'Pompa air', ic: 'drop', c: 0, k: 'pump' },
+  { v: 'Traktor roda 2', ic: 't2', c: 1, k: 'roda2' },
+  { v: 'Traktor roda 4', ic: 't4', c: 2, k: 'roda4' },
+  { v: 'Traktor crawler', ic: 'cr', c: 3, k: 'crawler' },
+  { v: 'Combine harvester', ic: 'cb', c: 5, k: 'combine' }
+];
+const jInfo = (v) => JENIS.find((j) => j.v === v) || JENIS[0];
+const NOM = { 2: 6, 3: 11, 4: 19, 6: 45, 8: 90 };     /* debit nominal L/detik menurut ukuran pipa */
+const HAJ = { roda2: 0.2, roda4: 0.4, crawler: 0.5, combine: 0.5 }; /* ha per jam, batas kewajaran */
+const SUMBER = ['Sungai', 'Saluran irigasi', 'Sumur bor'];
+const IMPL = ['Rotari', 'Bajak singkal', 'Lainnya'];
+const DEF_SET = { fd: 0.157, jam: 12, hariD: 12, faktor: 0.25, air: 1.2, hari: 20, lha: { roda2: 10, roda4: 15, crawler: 20, combine: 18 }, ppl: '',
+  ttdNama: '', ttdNip: '', unit: 'BPP Gilireng', tempat: 'Gilireng', kodeBpp: 'BPP-GIL', kode: { Mamminasae: 'MMS', Alausalo: 'ALS' }, ttd: '', logo: '',
+  kop1: 'KEMENTERIAN PERTANIAN', kop2: 'BALAI PENYULUHAN PERTANIAN (BPP) KECAMATAN GILIRENG', kop3: 'Alamat: Jl. Polewalie No.5 Kecamatan Gilireng, Kabupaten Wajo, Kode Pos 90954' };
+const DEF_GROUPS = [
+  ['Mamminasae', ['Sanghyang Seri I', 'Sanghyang Seri II', 'Sanghyang Seri III', 'Sanghyang Seri IV', 'Sanghyang Seri V', 'Sanghyang Seri VI', 'Mappasitujue I', 'Mappasitujue II', 'Mappasitujue III', 'Mappasitujue IV', 'Mappasitujue V', 'Mappasitujue VI']],
+  ['Alausalo', ['Mellengnge', 'Toddang Tuncung', 'Alauarifi', 'Arifie', 'Mappakainge', 'Mappakainge I', 'Mappakainge II', 'Mappakainge III', 'Maddongeng Rongeng', 'Maddongeng Rongeng I', 'Maddongeng Rongeng II']]
+];
+
+/* ===== penyimpanan: IndexedDB + cadangan localStorage ===== */
+const Store = {
+  db: null, mem: {}, ok: false,
+  open() {
+    return new Promise((res) => {
+      try {
+        const r = indexedDB.open('alsintan-gilireng', 1);
+        r.onupgradeneeded = () => { r.result.createObjectStore('kv'); r.result.createObjectStore('foto'); };
+        r.onsuccess = () => { this.db = r.result; this.ok = true; res(); };
+        r.onerror = () => res();
+        r.onblocked = () => res();
+      } catch (e) { res(); }
+    });
+  },
+  tx(st, mode, fn) {
+    return new Promise((res) => {
+      if (!this.ok) return res(fn(null));
+      try {
+        const t = this.db.transaction(st, mode), s = t.objectStore(st); let out;
+        const rq = fn(s); if (rq) rq.onsuccess = () => { out = rq.result; };
+        t.oncomplete = () => res(out); t.onerror = t.onabort = () => res(undefined);
+      } catch (e) { res(undefined); }
+    });
+  },
+  async get(st, k) {
+    if (!this.ok) { if (st === 'kv') { try { return JSON.parse(localStorage.getItem('alsintan:' + k)); } catch (e) { return null; } } return this.mem[st + k]; }
+    return this.tx(st, 'readonly', (s) => s.get(k));
+  },
+  async set(st, k, v) {
+    if (!this.ok) { if (st === 'kv') { try { localStorage.setItem('alsintan:' + k, JSON.stringify(v)); } catch (e) { } } else this.mem[st + k] = v; return; }
+    return this.tx(st, 'readwrite', (s) => s.put(v, k));
+  },
+  async del(st, k) { if (!this.ok) { delete this.mem[st + k]; return; } return this.tx(st, 'readwrite', (s) => s.delete(k)); },
+  async keys(st) { if (!this.ok) return Object.keys(this.mem).filter((x) => x.startsWith(st)).map((x) => x.slice(st.length)); return (await this.tx(st, 'readonly', (s) => s.getAllKeys())) || []; },
+  async clear(st) { if (!this.ok) { Object.keys(this.mem).forEach((x) => x.startsWith(st) && delete this.mem[x]); return; } return this.tx(st, 'readwrite', (s) => s.clear()); }
+};
+const fotoCache = new Map();
+const getFoto = async (id) => { if (!id) return ''; if (fotoCache.has(id)) return fotoCache.get(id); let v = (await Store.get('foto', id)) || ''; if (!v && typeof fetchFotoCloud === 'function') v = await fetchFotoCloud(id); if (v) fotoCache.set(id, v); return v; };
+const putFoto = async (data) => { const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); fotoCache.set(id, data); await Store.set('foto', id, data); return id; };
+
+/* ===== data ===== */
+let DB = null;
+const freshDB = () => {
+  let id = 0; const groups = [];
+  DEF_GROUPS.forEach(([desa, list]) => list.forEach((nama) => groups.push({ id: ++id, desa, nama, luas: '' })));
+  return { v: 1, seq: 100, petani: [], units: [], pengajuan: [], surat: [], groups, set: JSON.parse(JSON.stringify(DEF_SET)), lastBackup: '' };
+};
+let _lastId = 0;
+const nid = () => { let v = Date.now() * 1000 + Math.floor(Math.random() * 1000); if (v <= _lastId) v = _lastId + 1; _lastId = v; return v; };
+const saveNow = async () => { await Store.set('kv', 'db', DB); if (typeof Sync !== 'undefined') Sync.soon(); };
+const save = debounce(saveNow, 200);
+const petById = (id) => DB.petani.find((p) => p.id === id);
+const unitById = (id) => DB.units.find((u) => u.id === id);
+const grpById = (id) => DB.groups.find((g) => g.id === id);
+const desaList = () => [...new Set(DB.groups.map((g) => g.desa))];
+const kelTotal = (u) => (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luasBulan));
+const haIn = (u, gid) => { const k = u.kel || []; if (k.length < 2) return kelTotal(u); const v = u.kelLuas && u.kelLuas[gid]; return v !== undefined && String(v).trim() !== '' ? num(v) : kelTotal(u) / k.length; };
+/* nama orang/tempat: huruf awal tiap kata kapital. Kata yang semuanya kapital jadi Title, kata campuran (M.Si, S.P.) dibiarkan */
+const namaCap = (s) => String(s || '').replace(/\s+/g, ' ').trim().split(' ').map((w) => {
+  if (!w) return w;
+  if (w.includes('.') || /[a-z][A-Z]/.test(w)) return w.charAt(0).toUpperCase() + w.slice(1);
+  return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+}).join(' ');
+const kelDetail = (u) => { const L = (u.kel || []).map(grpById).filter(Boolean); if (!L.length) return '-'; return L.length > 1 ? L.map((g) => esc(g.nama) + ' (Desa ' + esc(g.desa) + ') ' + fmt(haIn(u, g.id)) + ' ha').join('<br>') : esc(L[0].nama) + ' (Desa ' + esc(L[0].desa) + ')'; };
+const poktanOf = (p) => { const g = p && p.poktanId ? grpById(Number(p.poktanId)) : null; return g ? g.nama + ' (Desa ' + g.desa + ')' : ''; };
+const kelSplitText = (u) => ((u.kel || []).length > 1 ? u.kel.map(grpById).filter(Boolean).map((g) => g.nama + ' ' + fmt(haIn(u, g.id)) + ' ha').join(', ') : '');
+const kelText = (ids) => { const L = (ids || []).map(grpById).filter(Boolean); return L.length ? L.map((g) => g.nama).join(', ') + ' (' + [...new Set(L.map((g) => g.desa))].join(' & ') + ')' : '-'; };
+const gc = async (extra) => {
+  const keep = new Set(extra || []);
+  DB.units.forEach((u) => { keep.add(u.fotoMesin); keep.add(u.fotoAlat); }); DB.petani.forEach((p) => keep.add(p.ktp)); keep.add(DB.set.ttd); keep.add(DB.set.logo);
+  (await Store.keys('foto')).forEach((k) => { if (!keep.has(k)) { Store.del('foto', k); fotoCache.delete(k); } });
+};
+
+/* status pengajuan */
+const pjStatus = (p) => (p.status === 'Ditolak' ? 'Ditolak' : p.until < todayISO() ? 'Berakhir' : p.status);
+const pjActive = (p) => { const s = pjStatus(p); return s === 'Diusulkan' || s === 'Berlaku'; };
+const activeForNik = (petId) => DB.pengajuan.filter((p) => p.petaniId === petId && pjActive(p)).sort((a, b) => (a.until < b.until ? 1 : -1))[0] || null;
+const unitPj = (uid) => DB.pengajuan.filter((p) => p.unitIds.includes(uid)).sort((a, b) => (a.tgl < b.tgl ? 1 : a.tgl > b.tgl ? -1 : b.id - a.id))[0] || null;
+const unitStatus = (uid) => { const p = unitPj(uid); if (!p) return 'Belum diajukan'; const s = pjStatus(p); return s === 'Ditolak' ? 'Belum diajukan' : s; };
+const unitBusy = (uid) => DB.pengajuan.find((p) => p.unitIds.includes(uid) && pjActive(p)) || null;
+const bdCls = { Berlaku: 'b-v', Diusulkan: 'b-p', Berakhir: 'b-x', Ditolak: 'b-x', 'Belum diajukan': 'b-n' };
+const badge = (s) => '<span class="bd ' + (bdCls[s] || 'b-n') + '">' + esc(s) + '</span>';
+const nikFmt = (n) => String(n || '').replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+
+/* ===== perhitungan solar ===== */
+function calcUnit(u) {
+  const S = DB.set, j = jInfo(u.jenis), hp = num(u.hp), notes = [], rows = [];
+  if (j.k === 'pump') {
+    const inci = Number(u.inci) || 4, Qn = NOM[inci] || 19, Q = Qn / 1000, D = inci * 0.0254;
+    const ha = num(u.luasP), L = num(u.panjang) || 50, rise = num(u.tinggi) || 3;
+    const hf = 10.67 * L * Math.pow(Q, 1.852) / (Math.pow(120, 1.852) * Math.pow(D, 4.87));
+    const H = rise + hf + 2;
+    const hpNeed = Q * 1000 * 9.81 * H / 0.55 / 745.7;
+    const jam = ha * S.air * 24 / Qn;
+    const load = Math.min(hp || hpNeed, Math.max(hpNeed, 0.4 * hp));
+    const liter = S.faktor * load * jam * S.hari;
+    rows.push(['Pipa ' + inci + ' inci', '± ' + Qn + ' L/detik'], ['Luas dialiri', fmt(ha) + ' ha'], ['Head total', fmt(H) + ' m (naik ' + fmt(rise) + ' m, gesekan ' + fmt(hf) + ' m)'], ['Daya perlu', '± ' + fmt(hpNeed) + ' HP dari ' + fmt(hp) + ' HP'], ['Waktu nyala', fmt(jam) + ' jam/hari × ' + S.hari + ' hari']);
+    if (hp && hpNeed > hp) notes.push('Daya mesin ' + fmt(hp) + ' HP kurang dari perkiraan kebutuhan (' + fmt(hpNeed) + ' HP). Debit bisa turun dan waktu nyala lebih lama dari hitungan.');
+    else if (hp && hpNeed < hp * 0.5) notes.push('Mesin ' + fmt(hp) + ' HP jauh lebih besar dari kebutuhan (' + fmt(hpNeed) + ' HP). Pakai pipa lebih besar atau cek kembali datanya.');
+    if (jam > 16) notes.push('Waktu nyala lebih dari 16 jam per hari. Kapasitas pompa ini kurang untuk luas tersebut.');
+    return { liter: Math.round(liter), rows, notes, jam };
+  }
+  const lha = S.lha[j.k] || 10, ha = num(u.luasBulan), maxHa = 8 * S.hari * (HAJ[j.k] || 0.3);
+  rows.push([j.k === 'combine' ? 'Luas panen' : 'Luas garapan', fmt(ha) + ' ha/bulan'], ['Pemakaian', fmt(lha) + ' L/ha'], ['Mesin', fmt(hp) + ' HP' + (u.impl ? ' · ' + u.impl : '')]);
+  if (ha > maxHa) notes.push('Luas ' + fmt(ha) + ' ha/bulan melebihi batas wajar satu alat (± ' + fmt(maxHa) + ' ha, 8 jam × ' + S.hari + ' hari). Cek lagi datanya.');
+  return { liter: Math.round(ha * lha), rows, notes };
+}
+
+/* ===== state & navigasi ===== */
+const S = { view: 'home', tab: 'petani', stack: [], q: { petani: '', alat: '', wiz: '' }, fDesa: '', fJenis: '', fStatus: '', pf: 'Semua', id: null, F: null, W: null, PE: null };
+const getP = (o, p) => { if (p.startsWith('DB.')) { o = DB; p = p.slice(3); } return p.split('.').reduce((a, k) => (a == null ? a : a[k]), o); };
+const setP = (o, p, v) => { if (p.startsWith('DB.')) { o = DB; p = p.slice(3); } const ks = p.split('.'), l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v; };
+const TAB_OF = { home: 'home', settings: 'settings', setSub: 'settings', data: 'data', petani: 'data', alat: 'data', form: 'data', petaniEdit: 'data', pengajuan: 'pengajuan', wiz: 'pengajuan', pj: 'pengajuan', suratForm: 'pengajuan', suratView: 'pengajuan' };
+function go(view, patch) { S.stack.push({ view: S.view, id: S.id, y: window.scrollY }); Object.assign(S, { view }, patch || {}); render(true); }
+function back() { const p = S.stack.pop(); if (!p) return nav('home'); S.view = p.view; S.id = p.id; render(false, p.y); }
+function nav(v) { S.stack = []; S.view = v; render(true); }
+const rerender = () => render(false, window.scrollY);
+
+function render(top, y) {
+  if (typeof MAPI !== 'undefined') MAPI.destroy();
+  $('#main').innerHTML = VIEWS[S.view](); $('#main').dataset.v = S.view;
+  $('#top').innerHTML = headerHtml();
+  $('#top').className = 'top light';
+  $('#nav').innerHTML = navHtml();
+  document.body.classList.toggle('noNav', !['home', 'data', 'pengajuan', 'settings'].includes(S.view));
+  hydrate();
+  if (top) { window.scrollTo(0, 0); enterAnim(); } else if (y != null) window.scrollTo(0, y);
+  if (S.view === 'form' || S.view === 'petaniEdit') updLive();
+  if (S.view === 'suratView') afterSuratView();
+  if (S.view === 'data' && S.tab === 'map') afterMap();
+}
+const LOGO_URI = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22%231B5E3B%22/%3E%3Cellipse%20cx%3D%22256%22%20cy%3D%22462%22%20rx%3D%2270%22%20ry%3D%2210%22%20fill%3D%22%230F3A24%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M256%20452C256%20452%20122%20338%20122%20224a134%20134%200%200%201%20268%200c0%20114-134%20228-134%20228Z%22%20fill%3D%22%23F5F3E8%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22224%22%20r%3D%2298%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22298%22%20y%3D%22184%22%20width%3D%229%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%231F2A22%22/%3E%3Crect%20x%3D%22236%22%20y%3D%22216%22%20width%3D%2284%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23D9A441%22/%3E%3Crect%20x%3D%22192%22%20y%3D%22176%22%20width%3D%2258%22%20height%3D%2262%22%20rx%3D%2212%22%20fill%3D%22%231B5E3B%22/%3E%3Crect%20x%3D%22200%22%20y%3D%22185%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23DDEBD5%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22252%22%20r%3D%2236%22%20fill%3D%22%231F2A22%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22252%22%20r%3D%2214%22%20fill%3D%22%23D9A441%22/%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%22264%22%20r%3D%2223%22%20fill%3D%22%231F2A22%22/%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%22264%22%20r%3D%228%22%20fill%3D%22%23D9A441%22/%3E%3C/svg%3E";
+function headerHtml() {
+  const root = S.view === 'home' || S.view === 'data' || S.view === 'pengajuan' || S.view === 'settings';
+  const T = {
+    home: ['SIAP TANI', 'Sistem Informasi Alsintan dan Pengajuan Barcode'], data: ['Data alsintan', 'Petani, alat, dan poktan'], pengajuan: ['Pengajuan barcode', 'BBM solar bersubsidi'],
+    petani: ['Detail petani', ''], alat: ['Detail alat', ''], form: [S.F && S.F.mode === 'edit' ? 'Ubah data alat' : 'Tambah data', ''], petaniEdit: ['Ubah data petani', ''],
+    wiz: ['Pengajuan baru', 'Langkah ' + (S.W ? S.W.step : 1) + ' dari 3'], pj: ['Detail pengajuan', ''], settings: ['Pengaturan', 'Profil, estimasi solar, dan cadangan']
+    , setSub: [(setGroups().find((g) => g.k === S.sub) || {}).t || 'Pengaturan', 'Pengaturan'], suratForm: [S.SF && S.SF.id ? 'Ubah surat' : 'Surat perpanjangan', 'Suket kebutuhan BBM'], suratView: ['Surat perpanjangan', 'Siap cetak atau simpan PDF']
+  }[S.view];
+  const left = root ? '' : '<button class="ib" data-a="back" aria-label="Kembali">' + ic('back') + '</button>';
+  const rootV = root && typeof pillHtml === 'function' ? pillHtml() : '';
+  const right = rootV;
+  const logo = S.view === 'home' ? '<img class="logo" alt="" src="icon-192.png" onerror="this.src=LOGO_URI">' : '';
+  return left + logo + '<div class="grow"><h1>' + esc(T[0]) + '</h1>' + (T[1] ? '<div class="sub' + (S.view === 'home' ? ' kp' : '') + '">' + esc(T[1]) + '</div>' : '') + '</div>' + right;
+}
+function navHtml() {
+  const t = TAB_OF[S.view], b = (k, l, i) => '<button class="nb ' + (t === k ? 'on' : '') + '" data-a="nav" data-v="' + k + '">' + ic(i) + '<span>' + l + '</span><span class="dot"></span></button>';
+  return '<div class="brand"><img alt="" src="icon-192.png" onerror="this.src=LOGO_URI"><div class="wm">SIAP TANI<small>Sistem Informasi Alsintan dan Pengajuan Barcode</small></div></div>' + b('home', 'Beranda', 'home') + b('data', 'Data', 'db') + '<button class="fab" data-a="addData" aria-label="Tambah data">' + ic('plus') + '</button>' + b('pengajuan', 'Barcode', 'qr') + b('settings', 'Pengaturan', 'cog');
+}
+async function hydrate() {
+  document.querySelectorAll('img[data-foto]').forEach(async (im) => {
+    const d = await getFoto(im.dataset.foto);
+    if (d) { im.src = d; im.removeAttribute('data-foto'); } else im.remove();
+  });
+}
+
+/* ===== komponen kecil ===== */
+const jicon = (jv) => { const j = jInfo(jv); return '<span class="jicon jc' + j.c + '">' + ic(j.ic) + '</span>'; };
+const alertBox = (k, t) => '<div class="alert ' + k + '" role="status">' + ic(k === 'bad' || k === 'warn' ? 'warn' : k === 'ok' ? 'ok' : 'info') + '<div>' + t + '</div></div>';
+const empty = (i, t, s) => '<div class="empty">' + EMPTY_ILL + '<div class="t1">' + esc(t) + '</div><div class="t2">' + esc(s || '') + '</div></div>';
+const chipsRow = (items, cur, act, extra) => '<div class="chips">' + items.map((it) => '<button class="chip s ' + (cur === it.v ? 'on' : '') + '" data-a="' + act + '" data-v="' + esc(it.v) + '"' + (extra || '') + '>' + esc(it.l) + '</button>').join('') + '</div>';
+const mapLink = (g) => { const p = parseGps(g); return p ? '<a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + esc(p.text) + '</a>' : esc(g || '-'); };
+function parseGps(s) {
+  const m = String(s || '').match(/-?\d+(?:[.,]\d+)?/g); if (!m || m.length !== 2) return null;
+  const a = m.map((x) => parseFloat(x.replace(',', '.'))); if (Math.abs(a[0]) > 90 || Math.abs(a[1]) > 180) return null;
+  return { lat: a[0], lng: a[1], text: a[0].toFixed(5) + ', ' + a[1].toFixed(5), inID: a[0] < 6 && a[0] > -11.5 && a[1] > 94 && a[1] < 142 };
+}
+function unitKurang(u) {
+  const k = [], pump = jInfo(u.jenis).k === 'pump';
+  if (!pump && String(u.rangka || '').trim().length < 5) k.push('nomor rangka');
+  if (!u.fotoMesin) k.push('foto nomor mesin'); if (!u.fotoAlat) k.push('foto alat'); if (!parseGps(u.gps)) k.push('koordinat'); if (!(u.merk || '').trim()) k.push('merk');
+  if (pump ? !num(u.luasP) : !num(u.luasBulan)) k.push(pump ? 'luas area' : 'luas garapan'); if (!(u.kel || []).length) k.push('kelompok yang dialiri');
+  return k;
+}
+const hasLuas = (u) => (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luasBulan)) > 0;
+const owner = (u) => petById(u.ownerId), mgr = (u) => (u.pengelolaId ? petById(u.pengelolaId) : null);
+
+function unitCard(u) {
+  const o = owner(u), m = mgr(u), st = unitStatus(u.id);
+  return '<div class="card tap item" data-a="openAlat" data-id="' + u.id + '"><div class="ph jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + (u.fotoMesin ? '<img data-foto="' + u.fotoMesin + '" alt="">' : '') + '</div><div class="grow stack" style="gap:3px">' +
+    '<div class="sp"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div></div><div class="t2">' + esc(u.jenis) + (jInfo(u.jenis).k === 'pump' ? ' ' + u.inci + '"' : '') + '</div>' +
+    '<div class="mono" style="font-size:13px;font-weight:700">' + esc(u.mesin) + '</div>' +
+    '<div class="t2">' + esc(o ? o.nama : '-') + (m ? ' · dikelola ' + esc(m.nama) : '') + '</div><div>' + badge(st) + '</div></div></div>';
+}
+function petaniCard(p) {
+  const us = DB.units.filter((u) => u.ownerId === p.id), md = DB.units.filter((u) => u.pengelolaId === p.id), a = activeForNik(p.id);
+  return '<div class="card tap item" data-a="openPetani" data-id="' + p.id + '"><div class="ava">' + esc(initials(p.nama)) + '</div><div class="grow stack" style="gap:3px"><div class="t1">' + esc(p.nama) + (p.tipe === 'pengusaha' ? ' <span class="t2">(Pengusaha)</span>' : '') + '</div>' +
+    '<div class="t2">Desa ' + esc(p.desa) + ' · ' + us.length + ' alat' + (md.length ? ' · mengelola ' + md.length : '') + '</div>' +
+    (a ? '<div>' + badge(pjStatus(a)) + ' <span class="t2">s.d. ' + tglId(a.until) + '</span></div>' : '') + '</div></div>';
+}
+const pjCard = (p) => {
+  const pe = petById(p.petaniId), st = pjStatus(p), d = diffDays(p.until, todayISO());
+  const ow = p.unitIds.map(unitById).filter(Boolean).filter((u) => u.ownerId !== p.petaniId);
+  return '<div class="card tap stack" data-a="openPj" data-id="' + p.id + '" style="gap:8px"><div class="sp"><div class="row" style="flex-wrap:nowrap">' + jicon(p.jenis) + '<div><div class="t1">' + esc(pe ? pe.nama : '-') + '</div><div class="t2">' + esc(p.jenis) + ' · ' + p.unitIds.length + ' alat</div></div></div>' + badge(st) + '</div>' +
+    '<div class="sp t2"><span>' + tglId(p.tgl) + ' – ' + tglId(p.until) + '</span>' + (p.jatah != null ? '<b style="color:var(--ink)">' + fJ(p.jatah) + ' L</b>' : '') + '</div>' +
+    (ow.length ? '<div class="t2">Sebagai pengelola alat milik ' + esc([...new Set(ow.map((u) => owner(u) && owner(u).nama))].join(', ')) + '</div>' : '') +
+    (st === 'Berlaku' && d >= 0 && d <= 7 ? '<div class="alert warn" style="padding:8px 10px">Berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Siapkan suket perpanjangan dari PPL.</div>' : '') + '</div>';
+};
+
+/* ===== BERANDA ===== */
+function vHome() {
+  const P = DB.petani, U = DB.units, h = new Date().getHours(), sal = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+  const st = { Berlaku: 0, Diusulkan: 0, Berakhir: 0, 'Belum diajukan': 0 }; U.forEach((u) => { st[unitStatus(u.id)]++; });
+  const liter = DB.pengajuan.filter(pjActive).reduce((a, p) => a + (p.jatah || 0), 0);
+  const tot = U.length || 1;
+  const todo = [];
+  DB.pengajuan.forEach((p) => {
+    const s = pjStatus(p), d = diffDays(p.until, todayISO()), pe = petById(p.petaniId); if (!pe) return;
+    if (s === 'Diusulkan') todo.push({ k: 1, t: pe.nama + ': pengajuan menunggu barcode terbit', s: p.jenis + ' · ' + tglId(p.tgl), id: p.id, i: 'clock' });
+    else if (s === 'Berlaku' && d <= 7) todo.push({ k: 0, t: pe.nama + ': barcode berakhir ' + (d <= 0 ? 'hari ini' : d + ' hari lagi'), s: 'Siapkan suket perpanjangan (PPL)', id: p.id, i: 'warn' });
+  });
+  const np = nearPairs(); if (np.length) todo.push({ k: 0, t: np.length + ' pasang alat berdekatan (≤ 25 m) beda pemilik', s: 'Cek kemungkinan data ganda di peta', a: 'openMap', i: 'pin' });
+  const belum = st['Belum diajukan'] + st.Berakhir, kurang = U.filter((u) => unitKurang(u).length).length;
+  const lastB = DB.lastBackup ? diffDays(todayISO(), DB.lastBackup) : null;
+  let h2 = '<div class="hero"><svg class="ill" viewBox="0 0 330 130" preserveAspectRatio="xMaxYMax meet" overflow="visible" aria-hidden="true"><circle cx="286" cy="28" r="12" fill="#F4E3BC"/><rect x="150" y="22" width="34" height="7" rx="3.5" fill="#fff" opacity=".16"/><rect x="168" y="34" width="24" height="6" rx="3" fill="#fff" opacity=".12"/><path d="M-1600 98H0Q80 70 170 92T330 80V130H-1600Z" fill="#4F8B45" opacity=".5"/><path d="M-1600 110H0Q110 90 220 104T330 98V130H-1600Z" fill="#4F8B45" opacity=".9"/><g transform="translate(196 11) scale(1)"><rect x="98" y="52" width="4" height="14" rx="2" fill="#1F2A22"/><rect x="80" y="64" width="26" height="12" rx="5" fill="#D9A441"/><rect x="50" y="60" width="40" height="16" rx="5" fill="#D9A441"/><rect x="54" y="42" width="22" height="20" rx="5" fill="#F5F3E8"/><rect x="58" y="46" width="14" height="10" rx="3" fill="#BFD8C4"/><circle cx="62" cy="77" r="12" fill="#1F2A22"/><circle cx="62" cy="77" r="4.5" fill="#D9A441"/><circle cx="101" cy="81" r="7.5" fill="#1F2A22"/><circle cx="101" cy="81" r="3" fill="#D9A441"/></g><path d="M-1600 118H0Q110 108 220 116T330 112V130H-1600Z" class="hd"/></svg><div class="hi">' + sal + (DB.set.ppl ? ', ' + esc(DB.set.ppl) : '') + '</div><div class="big">' + tglId(todayISO()) + '<small class="hl">BPP Kecamatan Gilireng, Kabupaten Wajo</small></div><div class="kpis">' +
+    '<div class="kpi" data-a="kpi" data-v="petani"><b>' + P.length + '</b><span>Pemilik terdata</span></div><div class="kpi" data-a="kpi" data-v="alat"><b>' + U.length + '</b><span>Alat terdata</span></div>' +
+    '<div class="kpi" data-a="kpi" data-v="Berlaku"><b>' + st.Berlaku + '</b><span>Alat barcode berlaku</span></div><div class="kpi" data-a="kpi" data-v="Diusulkan"><b>' + st.Diusulkan + '</b><span>Alat sedang diusulkan</span></div></div></div>';
+  h2 += '<div class="act"><button class="big-btn bb1" data-a="addData">' + ic('plus') + 'Tambah data<small>Petani dan alatnya</small></button><button class="big-btn bb2" data-a="newPj">' + ic('qr') + 'Ajukan barcode<small>Catat pengajuan barcode</small></button></div>';
+  if (!P.length) h2 += '<div class="card stack">' + '<div class="empty" style="padding:6px 0 0">' + EMPTY_ILL + '</div><div class="h2">Mulai dari sini</div><div class="t2">Belum ada data. Tekan <b>Tambah data</b> untuk mencatat petani dan alatnya, atau lihat dulu cara kerjanya dengan data contoh.</div><button class="btn full" data-a="demo">Muat data contoh</button></div>';
+  else {
+    h2 += '<div class="card stack"><div class="sp"><div class="h3">Status barcode alat</div><div class="t2">' + DB.pengajuan.filter(pjActive).reduce((a, p) => a + (p.items || []).length, 0) + ' alat dalam pengajuan aktif' + '</div></div>' + ringHtml(st, tot) + '</div>';
+    h2 += '<div class="card stack"><div class="h3">Alat per jenis</div><div class="stack">' + JENIS.map((j) => { const n = U.filter((u) => u.jenis === j.v).length; return '<div class="sp" data-a="kpiJenis" data-v="' + j.v + '" style="cursor:pointer"><div class="row" style="flex-wrap:nowrap">' + jicon(j.v) + '<span style="font-weight:700">' + j.v + '</span></div><b>' + n + '</b></div>'; }).join('') + '</div></div>';
+    h2 += '<div class="card tap item" data-a="openMap"><span class="jicon jc0">' + ic('pin') + '</span><div class="grow"><div class="t1">Peta Sebaran Alat</div><div class="t2">' + U.filter((u) => parseGps(u.gps)).length + ' Titik Koordinat Terdata</div></div></div>';
+    h2 += '<div class="h3" style="margin-top:4px">Perlu tindak lanjut</div>';
+    h2 += todo.length ? todo.sort((a, b) => a.k - b.k).slice(0, 6).map((t) => '<div class="card tap item" data-a="' + (t.a || 'openPj') + '" data-id="' + (t.id || '') + '"><span class="jicon ' + (t.k ? 'jc4' : 'jc2') + '">' + ic(t.i) + '</span><div class="grow"><div class="t1">' + esc(t.t) + '</div><div class="t2">' + esc(t.s) + '</div></div></div>').join('') : '<div class="card t2">Tidak ada yang mendesak.</div>';
+    if (kurang) h2 += '<div class="card tap item" data-a="kpi" data-v="alat"><span class="jicon jc4">' + ic('warn') + '</span><div class="grow"><div class="t1">' + kurang + ' alat datanya belum lengkap</div><div class="t2">Foto, koordinat, atau luas masih menyusul</div></div></div>';
+    if (belum) h2 += '<div class="card tap item" data-a="newPj"><span class="jicon jc1">' + ic('leaf') + '</span><div class="grow"><div class="t1">' + belum + ' alat belum punya barcode aktif</div><div class="t2">Tekan untuk membuat pengajuan baru</div></div></div>';
+  }
+  if (P.length && (lastB == null || lastB > 7)) h2 += alertBox('info', (lastB == null ? 'Data belum pernah dicadangkan.' : 'Cadangan terakhir ' + lastB + ' hari lalu.') + ' <a href="#" data-a="exportJson">Simpan cadangan sekarang</a>');
+  return h2;
+}
+
+/* ===== DATA ===== */
+function petaniList() {
+  const q = S.q.petani.trim().toLowerCase();
+  const L = DB.petani.filter((p) => (!S.fDesa || p.desa === S.fDesa) && (!q || (p.nama + ' ' + p.nik).toLowerCase().includes(q))).sort((a, b) => a.nama.localeCompare(b.nama));
+  return L.length ? L.map(petaniCard).join('') : empty('user', DB.petani.length ? 'Tidak ada yang cocok' : 'Belum ada petani', DB.petani.length ? 'Coba kata kunci lain.' : 'Tekan + untuk menambah data.');
+}
+function alatList() {
+  const q = S.q.alat.trim().toLowerCase();
+  const L = DB.units.filter((u) => {
+    const o = owner(u), m = mgr(u);
+    return (!S.fJenis || u.jenis === S.fJenis) && (!S.fStatus || unitStatus(u.id) === S.fStatus) && (!q || (u.mesin + ' ' + u.merk + ' ' + (o ? o.nama : '') + ' ' + (m ? m.nama : '')).toLowerCase().includes(q));
+  }).sort((a, b) => b.id - a.id);
+  return L.length ? L.map(unitCard).join('') : empty('db', DB.units.length ? 'Tidak ada alat yang cocok' : 'Belum ada alat', DB.units.length ? 'Ubah filter atau kata kunci.' : 'Tekan + untuk menambah data.');
+}
+const searchBox = (id, ph, l, val) => '<div class="search">' + ic('search') + '<input class="inp" type="search" id="' + id + '" data-l="' + l + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '" autocomplete="off"></div>';
+function vData() {
+  let h = '<div class="tabs">' + [['petani', 'Petani'], ['alat', 'Alat'], ['poktan', 'Poktan'], ['map', 'Peta']].map((t) => '<button class="' + (S.tab === t[0] ? 'on' : '') + '" data-a="tab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+  if (S.tab === 'petani') {
+    h += searchBox('qp', 'Cari nama atau NIK', 'qPetani', S.q.petani) + chipsRow([{ v: '', l: 'Semua desa' }].concat(desaList().map((d) => ({ v: d, l: d }))), S.fDesa, 'fDesa') + '<div class="stack" id="list">' + petaniList() + '</div>';
+  } else if (S.tab === 'alat') {
+    const nf = (S.fJenis ? 1 : 0) + (S.fStatus ? 1 : 0);
+    h += '<div class="row" style="flex-wrap:nowrap;gap:8px"><div class="grow">' + searchBox('qa', 'Cari mesin, pemilik, merk', 'qAlat', S.q.alat) + '</div><button type="button" class="btn fbtn ' + (nf ? 'on' : '') + '" data-a="openFilter" aria-label="Filter alat">' + ic('filter') + 'Filter' + (nf ? '<b class="fcnt">' + nf + '</b>' : '') + '</button></div>' +
+      (nf ? '<div class="chips">' + (S.fJenis ? '<button class="chip s on" data-a="fJenis" data-v="" aria-label="Hapus filter jenis">' + esc(S.fJenis) + ' ✕</button>' : '') + (S.fStatus ? '<button class="chip s on" data-a="fStatus" data-v="" aria-label="Hapus filter status">' + esc(S.fStatus) + ' ✕</button>' : '') + '</div>' : '') +
+      '<div class="stack" id="list">' + alatList() + '</div>';
+  } else if (S.tab === 'map') {
+    h += vMap();
+  } else {
+    h += '<div class="sp"><div class="t2">Luas lahan per poktan dan jumlah alat yang melayaninya.</div><button class="btn sm sun" data-a="grpNew">+ Poktan</button></div>';
+    S._pk = S._pk || {};
+    desaList().forEach((d) => {
+      const gs = DB.groups.filter((g) => g.desa === d), ids = new Set(gs.map((g) => g.id)), nAlat = DB.units.filter((u) => (u.kel || []).some((k) => ids.has(k))).length, ha = gs.reduce((a, g) => a + num(g.luas), 0);
+      h += '<details class="card setfold" ' + (S._pk[d] ? 'open' : '') + ' ontoggle="S._pk[\'' + esc(d) + '\']=this.open"><summary><span class="jicon jc2">' + ic('leaf') + '</span><div class="grow"><div class="t1">Desa ' + esc(d) + '</div><div class="t2">' + gs.length + ' poktan · ' + nAlat + ' alat' + (ha ? ' · ' + fmt(ha) + ' ha' : '') + '</div></div><span class="chev">' + ic('back') + '</span></summary><div class="stack pkl" style="margin-top:14px">' + gs.map((g) => {
+        const us = DB.units.filter((u) => (u.kel || []).includes(g.id)), hp = us.filter((u) => jInfo(u.jenis).k === 'pump').reduce((a, u) => a + haIn(u, g.id), 0);
+        return '<div class="card tap sp pkc" data-a="grpEdit" data-id="' + g.id + '"><div><div class="t1">' + esc(g.nama) + '</div><div class="t2">' + us.length + ' alat' + (hp ? ' · pompa melayani ± ' + fmt(hp) + ' ha' : '') + '</div></div><div style="text-align:right"><b>' + (g.luas ? fmt(num(g.luas)) + ' ha' : '–') + '</b><div class="t2">luas poktan</div></div></div>';
+      }).join('') + '</div></details>';
+    });
+  }
+  return h;
+}
+
+/* ===== DETAIL PETANI ===== */
+function vPetani() {
+  const p = petById(S.id); if (!p) return empty('user', 'Data tidak ditemukan');
+  const own = DB.units.filter((u) => u.ownerId === p.id), md = DB.units.filter((u) => u.pengelolaId === p.id), a = activeForNik(p.id);
+  const wa = String(p.hp || '').replace(/\D/g, '').replace(/^0/, '62');
+  let h = '<div class="card stack"><div class="item"><div class="ava" style="width:58px;height:58px;font-size:24px">' + esc(initials(p.nama)) + '</div><div class="grow"><div class="h2" style="margin:0">' + esc(p.nama) + '</div><div class="t2">Desa ' + esc(p.desa) + (p.dusun ? ', ' + esc(p.dusun) : '') + '</div></div></div>' +
+    '<dl class="kv">' + (p.tipe === 'pengusaha' ? '<dt>Jenis</dt><dd>Pengusaha</dd>' : '') + '<dt>NIK</dt><dd class="mono">' + esc(nikFmt(p.nik) || '-') + '</dd>' + (p.tipe === 'pengusaha' ? '' : '<dt>Poktan</dt><dd>' + esc(poktanOf(p) || '-') + '</dd>') + '<dt>HP / WhatsApp</dt><dd>' + esc(p.hp || '-') + '</dd></dl>' +
+    (p.ktp ? '<div class="photo"><img data-foto="' + p.ktp + '" data-a="zoom" alt="Foto KTP"></div>' : '') +
+    '<div class="row">' + (wa.length > 8 ? '<a class="btn sm" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">' + ic('phone') + 'WhatsApp</a>' : '') + '<button class="btn sm" data-a="editPetani" data-id="' + p.id + '">' + ic('edit') + 'Ubah</button></div></div>';
+  h += a ? alertBox('warn', 'NIK ini sudah diusulkan untuk <b>' + esc(a.jenis) + '</b> dan berlaku sampai <b>' + tglId(a.until) + '</b>. Satu NIK hanya bisa diajukan sekali dalam sebulan.') : alertBox('ok', 'NIK ini belum punya pengajuan aktif. Boleh diajukan barcode.');
+  h += '<div class="row"><button class="btn pri grow" data-a="addAlatFor" data-id="' + p.id + '">' + ic('plus') + 'Tambah alat</button><button class="btn sun grow ' + (a ? 'off' : '') + '" data-a="newPjFor" data-id="' + p.id + '">' + ic('qr') + 'Ajukan barcode</button></div>';
+  h += '<div class="h3">Alat milik (' + own.length + ')</div>' + (own.map(unitCard).join('') || '<div class="card t2">Belum ada alat.</div>');
+  if (md.length) h += '<div class="h3">Alat yang dikelola (' + md.length + ')</div>' + md.map((u) => '<div class="t2" style="margin:-4px 0 -6px 4px">Milik ' + esc(owner(u) ? owner(u).nama : '-') + ', dikelola ' + esc(p.nama) + '</div>' + unitCard(u)).join('');
+  const pjs = DB.pengajuan.filter((x) => x.petaniId === p.id).sort((x, y) => (x.tgl < y.tgl ? 1 : -1));
+  if (pjs.length) h += '<div class="h3">Riwayat pengajuan</div>' + pjs.map(pjCard).join('');
+  return h;
+}
+
+/* ===== DETAIL ALAT ===== */
+function vAlat() {
+  const u = unitById(S.id); if (!u) return empty('db', 'Data tidak ditemukan');
+  const o = owner(u), m = mgr(u), st = unitStatus(u.id), j = jInfo(u.jenis), busy = unitBusy(u.id);
+  const ph = (k, lbl) => '<div><div class="t2" style="margin-bottom:4px">' + lbl + '</div>' + (u[k] ? '<div class="photo"><img data-foto="' + u[k] + '" data-a="zoom" alt="' + lbl + '"></div>' : '<div class="photo" style="min-height:90px">Belum ada foto</div>') + '</div>';
+  let h = '<div class="card stack"><div class="sp"><div class="row" style="flex-wrap:nowrap">' + jicon(u.jenis) + '<div><div class="h2" style="margin:0">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + '</div></div></div>' + badge(st) + '</div>' +
+    '<div class="mono" style="font-size:20px;font-weight:800">' + esc(u.mesin) + '</div></div>';
+  const kr = unitKurang(u); if (kr.length) h += '<div class="alert warn">' + ic('warn') + '<div>Data belum lengkap: ' + esc(kr.join(', ')) + '.<br><a href="#" data-a="editAlat" data-id="' + u.id + '">Lengkapi sekarang</a></div></div>';
+  if (m) h += alertBox('info', 'Milik <b>' + esc(o ? o.nama : '-') + '</b>, dikelola oleh <b>' + esc(m.nama) + '</b>. Barcode diajukan atas nama pengelola.');
+  h += '<div class="card stack">' + ph('fotoMesin', 'Foto nomor mesin') + ph('fotoAlat', 'Foto alat') + '</div>';
+  h += '<div class="card"><dl class="kv"><dt>Pemilik</dt><dd><a href="#" data-a="openPetani" data-id="' + (o ? o.id : '') + '">' + esc(o ? o.nama : '-') + '</a></dd>' + (m ? '<dt>Pengelola</dt><dd><a href="#" data-a="openPetani" data-id="' + m.id + '">' + esc(m.nama) + '</a></dd>' : (u.pengelolaNama ? '<dt>Pengelola</dt><dd>' + esc(u.pengelolaNama) + '</dd>' : '')) +
+    (u.rangka ? '<dt>No. rangka</dt><dd class="mono">' + esc(u.rangka) + '</dd>' : '') + '<dt>Daya</dt><dd>' + fmt(num(u.hp)) + ' HP · ' + esc(u.bbm || 'Solar') + '</dd>' +
+    (j.k === 'pump' ? '<dt>Pipa</dt><dd>' + u.inci + ' inci' + (num(u.panjang) ? ', ' + fmt(num(u.panjang)) + ' m' : '') + (num(u.tinggi) ? ', naik ' + fmt(num(u.tinggi)) + ' m' : '') + '</dd><dt>Luas dialiri</dt><dd>' + fmt(num(u.luasP)) + ' ha</dd><dt>Sumber air</dt><dd>' + esc(u.sumber || '-') + '</dd>'
+      : '<dt>Luas/bulan</dt><dd>' + fmt(num(u.luasBulan)) + ' ha' + (u.impl ? ' · ' + esc(u.impl) : '') + '</dd>') +
+    (poktanOf(o) ? '<dt>Poktan Pemilik</dt><dd>' + esc(poktanOf(o)) + '</dd>' : '') + '<dt>' + (j.k === 'pump' ? 'Kelompok Dialiri' : 'Kelompok Dilayani') + '</dt><dd>' + kelDetail(u) + '</dd><dt>Koordinat alat</dt><dd>' + mapLink(u.gps) + '</dd><dt>Didata</dt><dd>' + tglId(u.tgl) + '</dd>' + (u.catatan ? '<dt>Catatan</dt><dd>' + esc(u.catatan) + '</dd>' : '') + '</dl></div>';
+  if (busy) h += alertBox('warn', 'Alat ini ada di pengajuan yang masih aktif sampai ' + tglId(busy.until) + '.');
+  const ap = m || o;
+  h += '<div class="row"><button class="btn sun grow ' + (busy || !ap ? 'off' : '') + '" data-a="newPjFor" data-id="' + (ap ? ap.id : '') + '" data-u="' + u.id + '">' + ic('qr') + 'Ajukan barcode</button><button class="btn grow" data-a="editAlat" data-id="' + u.id + '">' + ic('edit') + 'Ubah</button></div>' +
+    '<button class="btn dan full" data-a="delAlat" data-id="' + u.id + '">' + ic('trash') + 'Hapus alat ini</button>';
+  return h;
+}
+
+/* ===== form tambah/ubah (petani + alat dalam satu) ===== */
+function newForm(o) {
+  o = o || {};
+  return {
+    mode: 'new', uid: 0, ownerNew: !!o.ownerNew || (!o.ownerId && !DB.petani.length), pf: { tipe: 'petani', poktanId: 0, nama: '', nik: '', hp: '', desa: desaList()[0] || '', dusun: '', ktp: '' },
+    u: { jenis: o.jenis || 'Pompa air', ownerId: o.ownerId || 0, pengelolaId: 0, pengelolaNama: '', mesin: '', rangka: '', merk: '', hp: '', bbm: 'Solar', inci: 6, kel: [], kelLuas: {}, sumber: 'Sungai', gpsAir: '', luasP: '', panjang: '', tinggi: '', impl: 'Rotari', luasBulan: '', gps: '', fotoMesin: '', fotoAlat: '', catatan: '' }
+  };
+}
+const inp = (path, o) => { o = o || {}; return '<input class="inp' + (o.mono ? ' mono' : '') + '" data-m="' + path + '"' + (o.l ? ' data-l="' + o.l + '"' : '') + (o.n ? ' data-n="' + o.n + '"' : '') + ' value="' + esc(getP(S, path)) + '" placeholder="' + esc(o.ph || '') + '" type="' + (o.type || 'text') + '"' + (o.im ? ' inputmode="' + o.im + '"' : '') + ' autocomplete="off"' + (o.cap ? ' autocapitalize="words" data-cap="1"' : '') + (o.up ? ' style="text-transform:uppercase"' : '') + '>'; };
+const fld = (l, inner, hint) => '<div class="fld"><label class="lbl">' + l + '</label>' + inner + (hint ? '<div class="mut" style="margin-top:5px">' + hint + '</div>' : '') + '</div>';
+const chip = (path, val, label, o) => { o = o || {}; const on = String(getP(S, path)) === String(val); return '<button type="button" class="chip ' + (on ? 'on' : '') + '" data-a="chip" data-m="' + path + '" data-v="' + esc(val) + '"' + (o.n ? ' data-n="1"' : '') + (o.r ? ' data-r="1"' : '') + '>' + esc(label) + '</button>'; };
+const selectM = (path, opts, o) => { o = o || {}; const cur = String(getP(S, path)); return '<select class="inp" data-m="' + path + '"' + (o.n ? ' data-n="1"' : '') + '>' + opts.map((x) => '<option value="' + esc(x.v) + '"' + (String(x.v) === cur ? ' selected' : '') + '>' + esc(x.l) + '</option>').join('') + '</select>'; };
+const capHtml = (path, label, stamp) => {
+  const id = getP(S, path), w = 'capw-' + path.replace(/\./g, '-');
+  return '<div class="fld" id="' + w + '"><label class="lbl">' + label + '</label><div class="cap ' + (id ? 'done' : '') + '">' + (id ? '<img data-foto="' + id + '" alt=""><span>Foto tersimpan</span>' : ic('cam') + '<span>Belum ada foto</span>') + '</div>' +
+    '<div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-a="foto" data-p="' + path + '" data-src="cam" data-st="' + (stamp ? 1 : 0) + '">' + ic('cam') + 'Kamera</button><button type="button" class="btn sm" data-a="foto" data-p="' + path + '" data-src="gal" data-st="' + (stamp ? 1 : 0) + '">' + ic('img') + 'Galeri</button></div></div>';
+};
+const gpsFld = (path, label, msgId) => fld(label, '<div class="row" style="flex-wrap:nowrap"><div class="grow">' + inp(path, { l: 'live', ph: 'Lintang, bujur (contoh -3.9412, 120.0527)', im: 'text' }) + '</div><button type="button" class="btn" data-a="gps" data-p="' + path + '" aria-label="Ambil lokasi">' + ic('pin') + '</button></div><div id="' + msgId + '" style="margin-top:6px"></div>', 'Tekan tombol pin untuk ambil lokasi saat ini, atau ketik manual dari Google Maps.');
+const isUsaha = (o) => !!o && o.tipe === 'pengusaha';
+function kelSplitBox(u) {
+  const k = u.kel || []; if (k.length < 2) return '';
+  const rows = k.map(grpById).filter(Boolean).map((g) => fld(g.nama + ' <span class="mut">(Desa ' + esc(g.desa) + ')</span>', '<div class="row" style="flex-wrap:nowrap;align-items:center"><div class="grow">' + inp('F.u.kelLuas.' + g.id, { im: 'decimal', ph: 'Luas di kelompok ini', l: 'live' }) + '</div><b>ha</b></div>')).join('');
+  return '<div class="card stack" style="background:var(--g0);box-shadow:none"><div class="h3" style="margin:0">Pembagian Luas per Kelompok Tani</div><div class="t2">Isi berapa hektare yang dialiri di tiap kelompok. Totalnya sebaiknya sama dengan luas di atas.</div>' + rows +
+    '<div id="kelSplitMsg">' + kelSplitMsgHtml(u) + '</div><button type="button" class="btn sm" data-a="kelRata">Bagi Rata</button></div>';
+}
+function kelSplitMsgHtml(u) {
+  const k = u.kel || []; if (k.length < 2) return '';
+  const tot = kelTotal(u), sum = k.reduce((a, id) => a + num((u.kelLuas || {})[id]), 0);
+  if (!(tot > 0)) return alertBox('info', 'Isi luas area di atas dulu, supaya totalnya bisa dicek.');
+  const d = Math.round((tot - sum) * 100) / 100;
+  if (Math.abs(d) < 0.01) return alertBox('ok', 'Pas. Total terbagi ' + fmt(sum) + ' ha.');
+  return alertBox('warn', 'Terbagi ' + fmt(sum) + ' dari ' + fmt(tot) + ' ha' + (d > 0 ? ' (kurang ' + fmt(d) + ' ha).' : ' (lebih ' + fmt(-d) + ' ha).'));
+}
+function petaniFields(root, withMsg) {
+  const P = getP(S, root), us = isUsaha(P);
+  return fld('Jenis pemilik', '<div class="wrapc"><button type="button" class="chip s ' + (!us ? 'on' : '') + '" data-a="tipeSet" data-p="' + root + '.tipe" data-v="petani">Petani</button><button type="button" class="chip s ' + (us ? 'on' : '') + '" data-a="tipeSet" data-p="' + root + '.tipe" data-v="pengusaha">Pengusaha</button></div>', us ? 'Pengusaha atau pemilik alat yang bukan petani. Yang dicatat tetap pemilik aslinya.' : '') +
+    fld(us ? 'Nama pengusaha' : 'Nama petani', inp(root + '.nama', { ph: us ? 'Nama pemilik alat' : 'Sesuai KTP', l: 'live', cap: 1 })) +
+    fld(us ? 'NIK (opsional)' : 'NIK', inp(root + '.nik', { ph: '16 digit', im: 'numeric', l: 'live', mono: 1 }) + '<div id="nikMsg" style="margin-top:6px"></div>', us ? 'Boleh dikosongkan. Tanpa NIK, alat ini diajukan barcode-nya lewat pengelola.' : '') +
+    fld('No. HP atau WhatsApp', inp(root + '.hp', { type: 'tel', ph: '08xx xxxx xxxx' })) +
+    fld('Desa', selectM(root + '.desa', desaList().map((d) => ({ v: d, l: 'Desa ' + d })))) +
+    (!us ? fld('Poktan (opsional)', selectM(root + '.poktanId', [{ v: 0, l: 'Belum tergabung' }].concat(DB.groups.filter((g) => g.desa === P.desa).map((g) => ({ v: g.id, l: g.nama }))), { n: 1 }), 'Kelompok tani di desa ini tempat petani terdaftar.') : '') +
+    fld('Dusun (opsional)', inp(root + '.dusun', { ph: 'Dusun tempat tinggal atau lahan', cap: 1 })) +
+    capHtml(root + '.ktp', 'Foto KTP (opsional)', false);
+}
+function vForm() {
+  const F = S.F, u = F.u, j = jInfo(u.jenis), pump = j.k === 'pump', edit = F.mode === 'edit';
+  const pets = DB.petani.slice().sort((a, b) => a.nama.localeCompare(b.nama));
+  let h = '';
+  /* 1 pemilik */
+  h += '<div class="sec"><div class="h3"><i>1</i>Pemilik alat</div>';
+  if (!edit && DB.petani.length) h += '<div class="wrapc"><button type="button" class="chip ' + (!F.ownerNew ? 'on' : '') + '" data-a="ownMode" data-v="old">Pemilik sudah terdata</button><button type="button" class="chip ' + (F.ownerNew ? 'on' : '') + '" data-a="ownMode" data-v="new">Pemilik baru</button></div>';
+  if (F.ownerNew) h += petaniFields('F.pf');
+  else h += fld('Pilih pemilik', selectM('F.u.ownerId', [{ v: 0, l: 'Pilih pemilik...' }].concat(pets.map((p) => ({ v: p.id, l: p.nama + (isUsaha(p) ? ' (Pengusaha)' : '') + ' · ' + p.desa }))), { n: 1 }));
+  h += '</div>';
+  /* 2 alat */
+  h += '<div class="sec"><div class="h3"><i>2</i>Data alat</div><div class="fld"><label class="lbl">Jenis alsintan</label><div class="wrapc">' + JENIS.map((x) => chip('F.u.jenis', x.v, x.v, { r: 1 })).join('') + '</div></div>' +
+    fld('Nomor mesin', inp('F.u.mesin', { l: 'live', ph: 'Sesuai plat di mesin', mono: 1, up: 1 }) + '<div id="mesinMsg" style="margin-top:6px"></div>') +
+    fld(pump ? 'Nomor rangka (opsional)' : 'Nomor rangka', inp('F.u.rangka', { l: 'live', mono: 1, up: 1, ph: pump ? 'Boleh dikosongkan' : 'Sesuai plat di rangka' }) + '<div id="rangkaMsg" style="margin-top:6px"></div>') +
+    fld('Merk dan tipe', inp('F.u.merk', { ph: pump ? 'Contoh: Dong Feng R175' : 'Contoh: Kubota L4508', l: 'live' })) +
+    fld('Daya mesin (HP)', inp('F.u.hp', { im: 'decimal', ph: 'Contoh: 18', l: 'live' })) +
+    '<div class="fld"><label class="lbl">Bahan bakar</label><div class="wrapc">' + ['Solar', 'Bensin'].map((x) => chip('F.u.bbm', x, x)).join('') + '</div></div></div>';
+  /* 3 foto & lokasi */
+  h += '<div class="sec"><div class="h3"><i>3</i>Foto dan lokasi</div>' + capHtml('F.u.fotoMesin', 'Foto nomor mesin', true) + capHtml('F.u.fotoAlat', 'Foto alat', true) + gpsFld('F.u.gps', 'Koordinat alat', 'gpsMsg') +
+    '<div class="mut">Hanya pemilik, nomor mesin, dan daya yang wajib. Sisanya bisa dilengkapi nanti lewat tombol Ubah. Foto diberi cap tanggal, jam, dan koordinat supaya mudah dicocokkan di lapangan.</div></div>';
+  /* 4 pengairan / penggunaan */
+  if (pump) {
+    h += '<div class="sec"><div class="h3"><i>4</i>Pengairan</div><div class="fld"><label class="lbl">Ukuran pipa (inci)</label><div class="wrapc">' + [2, 3, 4, 6, 8].map((n) => chip('F.u.inci', n, n + '"', { n: 1 })).join('') + '</div></div>' +
+      fld('Luas area yang dialiri (ha, dipakai untuk estimasi di surat)', inp('F.u.luasP', { im: 'decimal', ph: 'Contoh: 5', l: 'live' })) +
+      '<div class="fld"><label class="lbl">Sumber air pompa ini</label><div class="wrapc">' + SUMBER.map((x) => chip('F.u.sumber', x, x)).join('') + '</div></div>' +
+      fld('Panjang pipa (m, opsional)', inp('F.u.panjang', { im: 'decimal', ph: 'Contoh: 120', l: 'live' })) +
+      fld('Tinggi naik pipa (m, opsional)', inp('F.u.tinggi', { im: 'decimal', ph: 'Contoh: 3,5', l: 'live' })) + '</div>';
+  } else {
+    h += '<div class="sec"><div class="h3"><i>4</i>Penggunaan</div>' + fld(j.k === 'combine' ? 'Luas panen per bulan (ha, dipakai untuk estimasi di surat)' : 'Luas garapan per bulan (ha, dipakai untuk estimasi di surat)', inp('F.u.luasBulan', { im: 'decimal', ph: 'Contoh: 12', l: 'live' })) +
+      (j.k === 'combine' ? '' : '<div class="fld"><label class="lbl">Implemen</label><div class="wrapc">' + IMPL.map((x) => chip('F.u.impl', x, x)).join('') + '</div></div>') + '</div>';
+  }
+  /* 5 poktan & pengelola */
+  h += '<div class="sec"><div class="h3"><i>5</i>Kelompok tani dan pengelola</div><div class="fld"><label class="lbl">' + (pump ? 'Kelompok tani yang dialiri' : 'Kelompok tani yang dilayani') + ' <span class="mut">(boleh lebih dari satu)</span></label>' +
+    desaList().map((d) => '<div class="mut" style="margin:6px 0">Desa ' + esc(d) + '</div><div class="wrapc">' + DB.groups.filter((g) => g.desa === d).map((g) => '<button type="button" class="chip s ' + (u.kel.includes(g.id) ? 'on' : '') + '" data-a="mchip" data-v="' + g.id + '">' + esc(g.nama) + '</button>').join('') + '</div>').join('') + '</div>' +
+    '<div id="kelSplit">' + kelSplitBox(u) + '</div>' +
+    ((F.ownerNew ? isUsaha(F.pf) : isUsaha(petById(u.ownerId))) ? fld('Nama pengelola (opsional)', inp('F.u.pengelolaNama', { ph: 'Orang yang mengoperasikan atau mengelola alat', l: 'live', cap: 1 }), 'Isi nama pengelola alat milik pengusaha ini.') : '') +
+    fld('Pengelola Terdata (opsional)', selectM('F.u.pengelolaId', [{ v: 0, l: 'Tidak ada, dikelola pemilik' }].concat(pets.filter((p) => !(F.ownerNew ? false : p.id === u.ownerId)).map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }), 'Pilih kalau pengelolanya sudah terdata sebagai petani. Dia yang akan mengajukan barcode.') +
+    fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan">' + esc(u.catatan) + '</textarea>') + '</div>';
+  h += '<div class="stack"><div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button></div>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lain milik pemilik ini</button>') + '</div>';
+  return h;
+}
+function fstate() {
+  const F = S.F, u = F.u, pf = F.pf, j = jInfo(u.jenis), pump = j.k === 'pump', miss = [], r = {};
+  if (F.ownerNew) {
+    const d = String(pf.nik).replace(/\D/g, ''), dup = d.length === 16 ? DB.petani.find((p) => p.nik === d) : null, us = isUsaha(pf);
+    if (d && d.length < 16) r.nik = ['bad', 'NIK harus 16 digit (baru ' + d.length + ' terisi).']; else if (dup) r.nik = ['bad', 'NIK sudah ada di database atas nama <b>' + esc(dup.nama) + '</b> (Desa ' + esc(dup.desa) + '). Pilih "Pemilik sudah terdata".']; else if (d.length === 16) r.nik = ['ok', 'NIK belum ada di database.'];
+    if (!pf.nama.trim()) miss.push(us ? 'nama pengusaha' : 'nama petani'); if (dup || (us ? (d && d.length !== 16) : d.length !== 16)) miss.push('NIK');
+  } else if (!u.ownerId) miss.push('pemilik');
+  const nm = normMesin(u.mesin), dupU = nm.length >= 5 ? DB.units.find((x) => normMesin(x.mesin) === nm && x.id !== F.uid) : null;
+  if (dupU) { const o = owner(dupU); r.mesin = ['bad', 'Sudah terdata: <b>' + esc(dupU.jenis) + '</b> milik <b>' + esc(o ? o.nama : '-') + '</b>. Status: ' + esc(unitStatus(dupU.id)) + '. Tidak bisa didaftarkan dua kali.']; }
+  else if (nm.length >= 5) r.mesin = ['ok', 'Nomor mesin belum pernah didata.']; else if (nm.length) r.mesin = ['warn', 'Nomor mesin terlalu pendek.'];
+  if (nm.length < 5 || dupU) miss.push('nomor mesin');
+  const nr = normMesin(u.rangka || ''), dupR = nr.length >= 5 ? DB.units.find((x) => normMesin(x.rangka || '') === nr && x.id !== F.uid) : null;
+  if (dupR) r.rangka = ['bad', 'Nomor rangka ini sudah terdata pada <b>' + esc(dupR.jenis) + '</b> milik <b>' + esc((owner(dupR) || {}).nama || '-') + '</b>.']; else if (nr.length >= 5) r.rangka = ['ok', 'Nomor rangka belum pernah didata.']; else if (nr.length) r.rangka = ['warn', 'Nomor rangka terlalu pendek.'];
+  if (dupR || (!pump && nr.length < 5)) miss.push('nomor rangka');
+  if (!num(u.hp)) miss.push('daya (HP)');
+  const g = parseGps(u.gps); if (u.gps && !g) { r.gps = ['bad', 'Format koordinat belum benar. Contoh: -3.9412, 120.0527']; miss.push('koordinat (format salah)'); } else if (g) r.gps = g.inID ? ['ok', 'Koordinat valid.'] : ['warn', 'Koordinat ini di luar Indonesia. Pastikan urutannya lintang, bujur.'];
+  r.kurang = unitKurang(u);
+  r.miss = miss; return r;
+}
+function pestate() {
+  const P = S.PE, d = String(P.nik).replace(/\D/g, ''), dup = d.length === 16 ? DB.petani.find((p) => p.nik === d && p.id !== P.id) : null, miss = [], r = {};
+  if (d && d.length < 16) r.nik = ['bad', 'NIK harus 16 digit (baru ' + d.length + ' terisi).']; else if (dup) r.nik = ['bad', 'NIK sudah dipakai ' + esc(dup.nama) + '.']; else if (d.length === 16) r.nik = ['ok', 'NIK valid.'];
+  if (!P.nama.trim()) miss.push('nama'); if (dup || (isUsaha(P) ? (d && d.length !== 16) : d.length !== 16)) miss.push('NIK'); r.miss = miss; return r;
+}
+function updLive() {
+  if (S.view === 'form') { const m = $('#kelSplitMsg'); if (m) m.innerHTML = kelSplitMsgHtml(S.F.u); }
+  const st = S.view === 'form' ? fstate() : S.view === 'petaniEdit' ? pestate() : null; if (!st) return;
+  const put = (id, v) => { const e = $('#' + id); if (e) e.innerHTML = v ? alertBox(v[0], v[1]) : ''; };
+  put('nikMsg', st.nik); put('mesinMsg', st.mesin); put('rangkaMsg', st.rangka); put('gpsMsg', st.gps);
+  const sm = $('#saveMsg'); if (sm) sm.innerHTML = st.miss.length ? '<div class="mut">Wajib diisi dulu: ' + esc(st.miss.join(', ')) + '.</div>' : (st.kurang && st.kurang.length ? alertBox('info', 'Siap disimpan. Yang masih bisa menyusul: ' + esc(st.kurang.join(', ')) + '.') : alertBox('ok', 'Data lengkap, siap disimpan.'));
+  document.querySelectorAll('[data-a="saveForm"],[data-a="saveMore"],[data-a="savePetani"]').forEach((b) => b.classList.toggle('off', st.miss.length > 0));
+}
+async function saveForm(more) {
+  const st = fstate(); if (st.miss.length) return toast('Wajib diisi dulu: ' + st.miss.join(', '));
+  const F = S.F, u = Object.assign({}, F.u); let ownerId = u.ownerId;
+  if (F.ownerNew) { ownerId = nid(); DB.petani.push({ id: ownerId, tipe: F.pf.tipe === 'pengusaha' ? 'pengusaha' : 'petani', poktanId: F.pf.tipe === 'pengusaha' ? 0 : Number(F.pf.poktanId) || 0, nama: namaCap(F.pf.nama), nik: String(F.pf.nik).replace(/\D/g, ''), hp: F.pf.hp.trim(), desa: F.pf.desa, dusun: namaCap(F.pf.dusun), ktp: F.pf.ktp }); }
+  u.ownerId = ownerId; if (u.pengelolaId === ownerId) u.pengelolaId = 0;
+  u.pengelolaNama = namaCap(u.pengelolaNama); { const kl = {}; if ((u.kel || []).length > 1) u.kel.forEach((id) => { const v = String((u.kelLuas || {})[id] == null ? '' : u.kelLuas[id]).replace(',', '.').trim(); if (v !== '') kl[id] = v; }); u.kelLuas = kl; } u.mesin = u.mesin.trim().toUpperCase(); u.merk = u.merk.trim(); u.rangka = String(u.rangka || '').trim().toUpperCase(); u.gps = parseGps(u.gps) ? parseGps(u.gps).text : ''; u.gpsAir = u.gpsAir && parseGps(u.gpsAir) ? parseGps(u.gpsAir).text : '';
+  if (jInfo(u.jenis).k === 'pump') { u.luasBulan = ''; u.impl = ''; } else { u.inci = 0; u.sumber = ''; u.gpsAir = ''; u.luasP = ''; u.panjang = ''; u.tinggi = ''; }
+  let uid = F.uid;
+  if (F.mode === 'edit') Object.assign(unitById(uid), u); else { u.id = nid(); u.tgl = todayISO(); uid = u.id; DB.units.push(u); }
+  await saveNow(); gc(); S.stack = S.stack.filter((x) => x.view !== 'form');
+  if (more) { S.F = newForm({ ownerId, jenis: u.jenis }); S.view = 'form'; render(true); toast('Alat tersimpan. Isi alat berikutnya.'); }
+  else if (F.mode === 'edit') { S.F = null; S.view = 'alat'; S.id = uid; render(true); toast('Perubahan tersimpan.'); }
+  else { S.F = null; S.view = 'petani'; S.id = ownerId; render(true); toast(F.ownerNew ? (isUsaha(F.pf) ? 'Pengusaha dan alatnya tersimpan.' : 'Petani dan alatnya tersimpan.') : 'Alat tersimpan.'); }
+}
+function vPetaniEdit() {
+  const P = S.PE, can = !DB.units.some((u) => u.ownerId === P.id || u.pengelolaId === P.id) && !DB.pengajuan.some((x) => x.petaniId === P.id);
+  return '<div class="sec">' + petaniFields('PE') + '</div><div class="stack"><div id="saveMsg"></div><button class="btn pri full" data-a="savePetani">' + ic('chk') + 'Simpan perubahan</button>' +
+    '<button class="btn dan full ' + (can ? '' : 'off') + '" data-a="delPetani">' + ic('trash') + 'Hapus pemilik</button>' + (can ? '' : '<div class="mut">Petani yang masih punya alat atau riwayat pengajuan tidak bisa dihapus.</div>') + '</div>';
+}
+
+/* ===== PENGAJUAN ===== */
+function vPengajuan() {
+  const tabs = '<div class="tabs" style="grid-template-columns:1fr 1fr">' + [['pengajuan', 'Pengajuan barcode'], ['surat', 'Surat perpanjangan']].map((t) => '<button class="' + ((S.pjTab || 'pengajuan') === t[0] ? 'on' : '') + '" data-a="pjTab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+  if (S.pjTab === 'surat') return tabs + vSuratList();
+  const L = DB.pengajuan.filter((p) => S.pf === 'Semua' || pjStatus(p) === S.pf).sort((a, b) => (a.tgl < b.tgl ? 1 : a.tgl > b.tgl ? -1 : b.id - a.id));
+  return tabs + '<button class="btn sun full" data-a="newPj">' + ic('plus') + 'Pengajuan baru</button>' + chipsRow(['Semua', 'Diusulkan', 'Berlaku', 'Berakhir', 'Ditolak'].map((x) => ({ v: x, l: x })), S.pf, 'pfilter') +
+    (L.length ? L.map(pjCard).join('') : empty('qr', 'Belum ada pengajuan', 'Tekan "Pengajuan baru" untuk mencatat alat yang diajukan barcode-nya.'));
+}
+const stepBar = (n) => '<div class="step">' + [1, 2, 3].map((i) => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '</div>';
+function wizList() {
+  const q = S.q.wiz.trim().toLowerCase(), W = S.W;
+  const L = DB.petani.filter((p) => !q || (p.nama + ' ' + p.nik).toLowerCase().includes(q)).sort((a, b) => a.nama.localeCompare(b.nama));
+  if (!L.length) return empty('user', 'Petani tidak ditemukan', 'Tambah dulu lewat tombol + di bawah.');
+  return L.map((p) => {
+    const a = activeForNik(p.id), own = DB.units.filter((u) => u.ownerId === p.id).length, md = DB.units.filter((u) => u.pengelolaId === p.id).length;
+    const noNik = !p.nik;
+    return '<div class="card tap pick ' + (W.petaniId === p.id ? 'on' : '') + (a || noNik ? ' dis' : '') + '" data-a="wizPet" data-id="' + p.id + '"><div class="ava">' + esc(initials(p.nama)) + '</div><div class="grow"><div class="t1">' + esc(p.nama) + (isUsaha(p) ? ' <span class="t2">(Pengusaha)</span>' : '') + '</div><div class="t2">Desa ' + esc(p.desa) + ' · ' + own + ' alat' + (md ? ' · mengelola ' + md : '') + '</div>' +
+      (noNik ? '<div class="t2" style="color:var(--red);font-weight:700">Belum punya NIK. Ajukan lewat pengelolanya atau isi NIK dulu.</div>' : '') + (a ? '<div class="t2" style="color:var(--red);font-weight:700">NIK sudah diusulkan (' + esc(a.jenis) + ') sampai ' + tglId(a.until) + '</div>' : '') + '</div></div>';
+  }).join('');
+}
+const wizUnits = (a, jenis) => DB.units.filter((u) => u.jenis === jenis && (u.ownerId === a || u.pengelolaId === a));
+function vWiz() {
+  const W = S.W; let h = stepBar(W.step);
+  if (W.step === 1) {
+    h += '<div class="h2">Siapa yang mengajukan?</div><div class="t2">Satu NIK hanya bisa diajukan sekali dalam sebulan untuk semua jenis alat. NIK yang masih aktif tidak bisa dipilih.</div>' + searchBox('qw', 'Cari nama atau NIK', 'qWiz', S.q.wiz) + '<div class="stack" id="wlist">' + wizList() + '</div>' +
+      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Petani belum ada? Tambah data</button></div><div class="abar"><button class="btn pri full ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div>';
+  } else if (W.step === 2) {
+    const a = petById(W.petaniId), av = JENIS.map((j) => ({ j, n: wizUnits(a.id, j.v).length }));
+    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + '</div></div></div><div class="h2">Jenis alat dan unitnya</div>' +
+      '<div class="wrapc">' + av.map((x) => '<button class="chip ' + (W.jenis === x.j.v ? 'on' : '') + (x.n ? '' : ' off') + '" data-a="wizJenis" data-v="' + x.j.v + '"' + (x.n ? '' : ' disabled style="opacity:.4"') + '>' + x.j.v + ' (' + x.n + ')</button>').join('') + '</div>';
+    if (W.jenis) {
+      const L = wizUnits(a.id, W.jenis);
+      h += '<div class="sp"><div class="t2">Pilih alat yang diajukan</div><button class="link" data-a="wizAll">Pilih semua</button></div>' + L.map((u) => {
+        const nl = false, b = unitBusy(u.id), on = W.sel.includes(u.id), o = owner(u), mm = mgr(u);
+        return '<div class="card tap pick ' + (on ? 'on' : '') + (b || nl ? ' dis' : '') + '" data-a="wizU" data-id="' + u.id + '"><span class="ck">' + (on ? ic('chk') : '') + '</span><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' +
+          '<div class="t2">' + (u.ownerId === a.id ? 'Milik sendiri' + (mm && mm.id !== a.id ? ', dikelola ' + esc(mm.nama) : '') : 'Milik ' + esc(o ? o.nama : '-') + ' · <b>kamu pengelolanya</b>') + '</div>' + (nl ? '<div class="t2" style="color:var(--red);font-weight:700">Luas belum diisi. Lengkapi dulu lewat Data alsintan.</div>' : '') + (b ? '<div class="t2" style="color:var(--red);font-weight:700">Sudah di pengajuan aktif sampai ' + tglId(b.until) + '</div>' : '') + '</div></div>';
+      }).join('');
+    } else h += '<div class="card t2">Pilih jenis alat dulu.</div>';
+    h += '<div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.sel.length ? '' : 'off') + '" data-a="wizNext">Lanjut (' + W.sel.length + ')</button></div></div>';
+  } else {
+    const a = petById(W.petaniId), s = DB.set;
+    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">' + esc(W.jenis) + ' · ' + W.sel.length + ' alat</div></div></div>' +
+      '<div class="stack" id="calcArea">' + wizCalc() + '</div><div class="alert info">' + ic('info') + '<div>Barcode berlaku satu bulan sejak terbit. Perpanjangan memakai suket kebutuhan yang ditandatangani PPL. Pengajuan akan tercatat sejak <b>' + tglId(todayISO()) + '</b> dengan perkiraan berlaku sampai <b>' + tglId(addDays(todayISO(), 30)) + '</b>.</div></div>' +
+      '<div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow" data-a="wizSubmit">Ajukan barcode</button></div></div>';
+  }
+  return h;
+}
+function assumpFields() {
+  const f = (p, l, hint) => fld(l, inp(p, { im: 'decimal', n: 'f', l: 'recalc' }), hint);
+  return f('DB.set.fd', 'Solar per HP per jam (L)', 'Bawaan 0,157. Disamakan dengan contoh rekomendasi dinas: 27 HP, 12 jam per hari, 12 hari per bulan = 610 L.') + f('DB.set.jam', 'Jam kerja alat per hari', 'Yang paling umum diberikan dinas: 12 jam.') + f('DB.set.hariD', 'Hari kerja per bulan', 'Yang paling umum diberikan dinas: 12 hari.') + '<div class="mut">Rumus: daya mesin (HP) × jam per hari × hari per bulan × solar per HP per jam. Jam dan hari bisa diubah per surat.</div>';
+}
+function wizCalc() {
+  const W = S.W;
+  const cards = W.sel.map(unitById).filter(Boolean).map((u) => '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div></div></div>').join('');
+  return cards + '<div class="alert info">' + ic('info') + '<div>Jatah solar ditetapkan oleh dinas. Estimasi kebutuhan dihitung nanti di menu <b>Surat Perpanjangan</b>.</div></div>';
+}
+function startWiz(petaniId, jenis, sel) {
+  const a = petaniId ? petById(petaniId) : null;
+  if (a && activeForNik(a.id)) { toast('NIK ' + a.nama + ' masih aktif, tidak bisa diajukan lagi bulan ini.'); return; }
+  S.W = { step: petaniId ? 2 : 1, petaniId: petaniId || 0, jenis: jenis || '', sel: sel || [], total: 0 }; S.q.wiz = '';
+  if (petaniId && jenis && sel && sel.length) S.W.step = 3;
+  S.stack = S.stack.filter((x) => x.view !== 'wiz'); go('wiz');
+}
+function pjText(p) {
+  const pe = petById(p.petaniId), us = p.unitIds.map(unitById).filter(Boolean);
+  return '*Pengajuan barcode BBM solar*\nPemohon: ' + (pe ? pe.nama : '-') + (pe && pe.nik ? ' (NIK ' + pe.nik + ')' : '') + '\nJenis: ' + p.jenis + '\nPeriode: ' + tglId(p.tgl) + ' sampai ' + tglId(p.until) + '\nAlat:\n' +
+    us.map((u, i) => (i + 1) + '. ' + (u.merk || u.jenis) + ' ' + fmt(num(u.hp)) + ' HP, mesin ' + u.mesin + (u.ownerId !== p.petaniId ? ' (milik ' + (owner(u) ? owner(u).nama : '-') + ')' : '') ).join('\n') +
+    (p.jatah != null ? '\nJatah solar: ' + fJ(p.jatah) + ' liter per bulan' : '') + '\n' + (DB.set.ppl ? 'PPL: ' + DB.set.ppl + '\n' : '') + 'BPP Kec. Gilireng';
+}
+function vPj() {
+  const p = DB.pengajuan.find((x) => x.id === S.id); if (!p) return empty('qr', 'Data tidak ditemukan');
+  const pe = petById(p.petaniId), st = pjStatus(p), d = diffDays(p.until, todayISO());
+  let h = '<div class="card stack"><div class="sp"><div class="row" style="flex-wrap:nowrap">' + jicon(p.jenis) + '<div><div class="h2" style="margin:0">' + esc(pe ? pe.nama : '-') + '</div><div class="t2">' + esc(p.jenis) + (p.ext ? ' · perpanjangan' : '') + '</div></div></div>' + badge(st) + '</div>' +
+    '<dl class="kv"><dt>NIK</dt><dd class="mono">' + esc(nikFmt(pe ? pe.nik : '') || '-') + '</dd><dt>Diajukan</dt><dd>' + tglId(p.tgl) + '</dd><dt>' + (p.status === 'Berlaku' ? 'Berlaku s.d.' : 'Perkiraan s.d.') + '</dt><dd>' + tglId(p.until) + '</dd><dt>Jatah solar</dt><dd>' + (p.jatah != null ? fJ(p.jatah) + ' L/bulan' : '<span class="mut">Belum diisi</span>') + '</dd></dl></div>';
+  h += pjTimeline(p, st, d);
+  if (st === 'Berlaku' && d <= 7 && d >= 0) h += alertBox('warn', 'Barcode berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Minta suket kebutuhan perpanjangan ke PPL.');
+  h += '<div class="h3">Alat dalam pengajuan</div>' +
+    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + (u.ownerId !== p.petaniId ? '<div class="t2">Milik ' + esc(owner(u) ? owner(u).nama : '-') + '</div>' : '') + '</div></div>' : ''; }).join('');
+  h += '<div class="stack">';
+  if (st === 'Diusulkan') h += '<button class="btn pri full" data-a="pjTerbit" data-id="' + p.id + '">' + ic('ok') + 'Barcode sudah terbit</button><button class="btn full" data-a="pjTolak" data-id="' + p.id + '">Pengajuan ditolak</button>';
+  if (st === 'Berlaku') h += '<button class="btn full" data-a="pjTerbit" data-id="' + p.id + '">Ubah masa berlaku dan jatah</button>';
+  if (st === 'Berakhir' || st === 'Ditolak') h += '<button class="btn sun full" data-a="pjUlang" data-id="' + p.id + '">' + ic('qr') + (st === 'Berakhir' ? 'Ajukan perpanjangan' : 'Ajukan ulang') + '</button>';
+  const sl = DB.surat.find((x) => x.pengajuanId === p.id);
+  h += sl ? '<button class="btn full" data-a="openSurat" data-id="' + sl.id + '">' + ic('edit') + 'Lihat surat perpanjangan (' + esc(sl.nomor) + ')</button>' : '<button class="btn ' + (st === 'Berakhir' || (st === 'Berlaku' && d <= 7) ? 'sun' : '') + ' full" data-a="sfFromPj" data-id="' + p.id + '">' + ic('edit') + 'Buat surat keterangan perpanjangan</button>';
+  h += '<button class="btn dan full" data-a="pjDel" data-id="' + p.id + '">' + ic('trash') + 'Hapus pengajuan</button></div>';
+  return h;
+}
+
+/* ===== PENGATURAN ===== */
+function vSettingsOld() {
+  const acct = cloudOn() ? '<div class="sec"><div class="h3">Akun dan sinkronisasi</div><dl class="kv"><dt>Akun</dt><dd>' + esc(Auth.s ? Auth.s.email : 'Belum masuk') + '</dd><dt>Status</dt><dd>' + (Sync.st === 'ok' ? 'Tersinkron' : Sync.st === 'offline' ? 'Offline' : Sync.st === 'err' ? 'Gagal: ' + esc(Sync.msg) : Sync.st === 'syncing' ? 'Menyinkronkan' : 'Siap') + '</dd><dt>Menunggu kirim</dt><dd>' + Sync.pending() + ' perubahan</dd><dt>Terakhir sinkron</dt><dd>' + (DB.sync && DB.sync.at ? new Date(DB.sync.at).toLocaleString("id-ID") : '-') + '</dd></dl><button class="btn pri full" data-a="syncNow">Sinkronkan sekarang</button><button class="btn full" data-a="logout">Keluar akun</button></div>' : '<div class="alert info">' + ic('info') + '<div>Mode data lokal. Isi <b>config.js</b> dengan alamat dan kunci Supabase untuk data bersama antar petugas.</div></div>';
+  return acct + suratSettings() + '<div class="sec"><div class="h3">Profil</div>' + fld('Nama PPL atau petugas', inp('DB.set.ppl', { ph: 'Nama Anda' })) + '</div>' +
+    '<div class="sec"><div class="h3">Asumsi Estimasi Kebutuhan Solar (untuk Surat)</div>' + assumpFields() + '</div>' +
+    '<div class="sec"><div class="h3">Cadangan dan data</div><div class="t2">Data tersimpan di perangkat ini saja. Simpan cadangan berkala, terutama sebelum mengganti HP atau membersihkan browser.' + (DB.lastBackup ? ' Cadangan terakhir: ' + tglId(DB.lastBackup) + '.' : '') + '</div>' +
+    '<button class="btn pri full" data-a="exportJson">' + ic('dl') + 'Simpan cadangan (JSON + foto)</button><button class="btn full" data-a="importJson">' + ic('ul') + 'Pulihkan dari cadangan</button><button class="btn full" data-a="exportCsv">' + ic('dl') + 'Unduh daftar alat (CSV untuk Excel)</button>' +
+    (DB.petani.length ? '' : '<button class="btn full" data-a="demo">Muat data contoh</button>') + '<button class="btn dan full" data-a="wipe">' + ic('trash') + 'Hapus semua data</button></div>' +
+    '<div class="mut" style="text-align:center"><b>SIAP TANI</b> · Alsintan Terdata, Pengajuan Tertata.<br>v1.0 · bekerja tanpa internet</div>';
+}
+const VIEWS = { home: vHome, data: vData, petani: vPetani, alat: vAlat, form: vForm, petaniEdit: vPetaniEdit, pengajuan: vPengajuan, wiz: vWiz, pj: vPj, settings: vSettings, setSub: vSetSub };
+
+/* ===== sheet, toast, konfirmasi ===== */
+function toast(m) { document.querySelectorAll('.toast').forEach((e) => e.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+function sheet(html) { const cur = $('#ov'); if (cur) { const sh = cur.querySelector('.sheet'); sh.classList.add('still'); sh.innerHTML = html; hydrate(); return; } const o = document.createElement('div'); o.className = 'ov'; o.id = 'ov'; o.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; document.body.appendChild(o); hydrate(); }
+function filterSheet() {
+  const F = S.FL, chip = (k, v, l) => '<button type="button" class="chip s ' + (F[k] === v ? 'on' : '') + '" data-a="flSet" data-k="' + k + '" data-v="' + esc(v) + '">' + esc(l) + '</button>';
+  sheet('<div class="h2">' + (S.FLc === 'map' ? 'Filter peta' : 'Filter alat') + '</div><div class="fld"><label class="lbl">Jenis alat</label><div class="wrapc">' + JENIS.map((j) => chip('j', j.v, j.v)).join('') + '</div></div>' +
+    '<div class="fld"><label class="lbl">Status barcode</label><div class="wrapc">' + ['Berlaku', 'Diusulkan', 'Berakhir', 'Belum diajukan'].map((x) => chip('s', x, x)).join('') + '</div></div>' +
+    '<div class="row" style="margin-top:6px"><button type="button" class="btn grow" data-a="flReset">Atur Ulang</button><button type="button" class="btn pri grow" data-a="flOk">Tampilkan Hasil</button></div>');
+}
+function closeSheet() { const o = $('#ov'); if (!o) return; o.id = ''; o.classList.add('out'); setTimeout(() => o.remove(), 220); }
+function ask(title, msg, ok, danger) {
+  return new Promise((res) => { window.__ask = res; sheet('<div class="h2">' + esc(title) + '</div><div class="t2" style="font-size:14.5px">' + msg + '</div><div class="row"><button class="btn grow" data-a="askNo">Batal</button><button class="btn grow ' + (danger ? 'dan' : 'pri') + '" data-a="askYes">' + esc(ok || 'Ya') + '</button></div>'); });
+}
+const askDone = (v) => { closeSheet(); if (window.__ask) { const r = window.__ask; window.__ask = null; r(v); } };
+function copyText(t) {
+  const ok = () => toast('Teks disalin. Tinggal tempel di WhatsApp.');
+  const fb = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('Gagal menyalin.'); } a.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+}
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+
+/* ===== foto ===== */
+function loadImg(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { res(im); }; im.onerror = rej; im.src = u; }); }
+async function shrink(file, stamp) {
+  let src; try { src = window.createImageBitmap ? await createImageBitmap(file, { imageOrientation: 'from-image' }) : await loadImg(file); } catch (e) { src = await loadImg(file); }
+  const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight, k = Math.min(1, 960 / Math.max(w0, h0)), w = Math.round(w0 * k), h = Math.round(h0 * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h);
+  if (stamp) { const fs = Math.max(13, Math.round(w / 38)), d = new Date(); x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, h - fs * 1.9, w, fs * 1.9); x.fillStyle = '#fff'; x.font = '600 ' + fs + 'px sans-serif'; x.textBaseline = 'middle'; x.fillText(stamp.replace('{t}', tglId(todayISO()) + ' ' + pad(d.getHours()) + '.' + pad(d.getMinutes())), fs * 0.6, h - fs * 0.95); }
+  return c.toDataURL('image/jpeg', 0.72);
+}
+function gpsNow(path) {
+  if (!navigator.geolocation) return toast('Perangkat ini tidak mendukung GPS. Ketik koordinat manual.');
+  toast('Mengambil lokasi...');
+  navigator.geolocation.getCurrentPosition((p) => {
+    const t = p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5); setP(S, path, t);
+    const e = document.querySelector('input[data-m="' + path + '"]'); if (e) e.value = t; updLive(); toast('Lokasi terisi (akurasi ± ' + Math.round(p.coords.accuracy) + ' m).');
+  }, () => toast('Lokasi tidak bisa diambil. Aktifkan GPS atau ketik manual.'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 20000 });
+}
+
+/* ===== poktan ===== */
+function grpInfo(id) {
+  const g = grpById(id); if (!g) return;
+  const mem = DB.petani.filter((p) => Number(p.poktanId) === id), us = DB.units.filter((u) => (u.kel || []).includes(id));
+  const memRows = mem.map((p) => { const n = DB.units.filter((u) => u.ownerId === p.id).length; return '<div class="card tap sp" style="padding:12px 14px;box-shadow:none;background:var(--g0)" data-a="grpGo" data-t="petani" data-id="' + p.id + '"><div class="t1">' + esc(p.nama) + '</div><div class="t2">' + n + ' alat</div></div>'; }).join('');
+  const unitRows = us.map((u) => { const o = owner(u); return '<div class="card tap sp" style="padding:12px 14px;box-shadow:none;background:var(--g0)" data-a="grpGo" data-t="alat" data-id="' + u.id + '"><div><div class="t1">' + esc(o ? o.nama : '-') + '</div><div class="t2">' + esc(u.jenis) + (u.merk ? ' · ' + esc(u.merk) : '') + '</div></div><div class="t2" style="text-align:right">' + (haIn(u, id) ? fmt(haIn(u, id)) + ' ha' : '') + '</div></div>'; }).join('');
+  sheet('<div class="h2">' + esc(g.nama) + '</div><div class="t2">Desa ' + esc(g.desa) + (g.luas ? ' · luas poktan ' + fmt(num(g.luas)) + ' ha' : '') + '</div>' +
+    '<div class="fld"><label class="lbl">Pemilik atau pemohon terdaftar (' + mem.length + ')</label><div class="stack">' + (memRows || '<div class="t2">Belum ada. Isi kolom Poktan di data petani.</div>') + '</div></div>' +
+    '<div class="fld"><label class="lbl">Alat yang melayani (' + us.length + ')</label><div class="stack">' + (unitRows || '<div class="t2">Belum ada alat.</div>') + '</div></div>' +
+    '<div class="row"><button class="btn grow" data-a="closeSheet">Tutup</button><button class="btn pri grow" data-a="grpEditForm" data-id="' + id + '">' + ic('edit') + 'Ubah</button></div>');
+}
+function grpSheet(id) {
+  const g = id ? grpById(id) : null; S.SH = { id: id || 0, desa: g ? g.desa : desaList()[0] || '', nama: g ? g.nama : '', luas: g ? g.luas : '' };
+  sheet('<div class="h2">' + (g ? 'Ubah poktan' : 'Tambah poktan') + '</div>' + fld('Desa', '<input class="inp" list="dl-desa" data-m="SH.desa" value="' + esc(S.SH.desa) + '"><datalist id="dl-desa">' + desaList().map((d) => '<option value="' + esc(d) + '">').join('') + '</datalist>') +
+    fld('Nama poktan', inp('SH.nama')) + fld('Luas lahan poktan (ha, opsional)', inp('SH.luas', { im: 'decimal' })) +
+    '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="grpSave">Simpan</button></div>' + (g ? '<button class="btn dan full" data-a="grpDel">Hapus poktan</button>' : ''));
+}
+
+/* ===== cadangan & data ===== */
+async function exportJson() {
+  const fotos = {}; for (const k of await Store.keys('foto')) fotos[k] = await getFoto(k);
+  download(new Blob([JSON.stringify({ app: 'alsintan-gilireng', v: 1, at: new Date().toISOString(), db: DB, fotos })], { type: 'application/json' }), 'sigap-alsintan-' + todayISO() + '.json');
+  DB.lastBackup = todayISO(); saveNow(); toast('Cadangan diunduh. Simpan file-nya di tempat aman.'); if (S.view === 'home' || S.view === 'settings') rerender();
+}
+async function importJson(file) {
+  try {
+    const j = JSON.parse(await file.text()); if (j.app !== 'alsintan-gilireng' || !j.db || !Array.isArray(j.db.petani)) throw 0;
+    if (!(await ask('Pulihkan cadangan?', 'Semua data di perangkat ini diganti dengan isi cadangan (' + j.db.petani.length + ' petani, ' + j.db.units.length + ' alat).', 'Pulihkan', true))) return;
+    await Store.clear('foto'); fotoCache.clear(); for (const k in j.fotos || {}) await Store.set('foto', k, j.fotos[k]);
+    DB = j.db; DB.surat = DB.surat || []; DB.sync = { last: '', init: false, hashes: {}, up: {} }; DB.set = Object.assign({}, DEF_SET, DB.set, { lha: Object.assign({}, DEF_SET.lha, (DB.set || {}).lha) }); await saveNow(); nav('home'); toast('Data berhasil dipulihkan.');
+  } catch (e) { toast('File cadangan tidak dikenali.'); }
+}
+function exportCsv() {
+  const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Jenis', 'Nomor mesin', 'Merk', 'HP', 'Pemilik', 'NIK pemilik', 'Desa', 'Pengelola', 'Kelompok dialiri', 'Koordinat', 'Luas (ha)', 'Sumber air', 'Status barcode', 'Perkiraan solar rumus dinas (L/bulan)', 'Pembagian luas per kelompok', 'Poktan pemilik']];
+  DB.units.forEach((u) => { const o = owner(u) || {}, m = mgr(u); rows.push([u.jenis, u.mesin, u.merk, u.hp, o.nama, "'" + (o.nik || ''), o.desa, m ? m.nama : (u.pengelolaNama || ''), kelText(u.kel), u.gps, jInfo(u.jenis).k === 'pump' ? u.luasP : u.luasBulan, u.sumber, unitStatus(u.id), calcDinas(u).liter, kelSplitText(u), poktanOf(o)]); });
+  download(new Blob(['\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'daftar-alsintan-' + todayISO() + '.csv'); toast('Daftar alat diunduh.');
+}
+function loadDemo() {
+  const t = todayISO(), P = (nama, nik, hp, desa) => { const id = nid(); DB.petani.push({ id, nama, nik, hp, desa, dusun: '', ktp: '' }); return id; };
+  const a = P('H. Bahar (contoh)', '7305010101900001', '081200000001', 'Mamminasae'), b = P('Hj. Nurlina (contoh)', '7305030303920003', '081200000003', 'Alausalo'), c = P('Baso (contoh)', '7305070707910007', '081200000007', 'Alausalo'), d = P('Daeng Rahing (contoh)', '7305080808870008', '081200000008', 'Mamminasae');
+  const U = (o) => { const id = nid(); DB.units.push(Object.assign({ id, pengelolaId: 0, rangka: '', bbm: 'Solar', inci: 0, sumber: '', gpsAir: '', luasP: '', panjang: '', tinggi: '', impl: '', luasBulan: '', fotoMesin: '', fotoAlat: '', catatan: '', tgl: t }, o)); return id; };
+  const u1 = U({ ownerId: d, jenis: 'Pompa air', mesin: 'DF-4120583', merk: 'Dong Feng R175', hp: 18, inci: 6, kel: [1, 2], kelLuas: { 1: '3', 2: '2' }, sumber: 'Sungai', gpsAir: '-3.94310, 120.04980', luasP: '5', panjang: '120', tinggi: '3.5', gps: '-3.94120, 120.05270' });
+  U({ ownerId: d, jenis: 'Pompa air', mesin: 'YM-7730192', merk: 'Yanmar', hp: 23, inci: 8, kel: [2], sumber: 'Saluran irigasi', luasP: '3.5', gps: '-3.94400, 120.05410' });
+  const u3 = U({ ownerId: a, jenis: 'Pompa air', mesin: 'TF85-220417', merk: 'Yanmar TF 85', hp: 5, inci: 3, kel: [4], sumber: 'Sungai', luasP: '4', gps: '-3.94125, 120.05275' });
+  U({ ownerId: b, pengelolaId: c, jenis: 'Pompa air', mesin: 'KB-3302718', merk: 'Kubota', hp: 5, inci: 3, kel: [22], sumber: 'Sungai', luasP: '4', gps: '-3.95100, 120.06000' });
+  U({ ownerId: a, jenis: 'Traktor roda 4', mesin: 'KB-L4508-7731', merk: 'Kubota L4508', hp: 45, kel: [10], impl: 'Rotari', luasBulan: '25', gps: '-3.94000, 120.05000' });
+  DB.pengajuan.push({ id: nid(), petaniId: d, jenis: 'Pompa air', unitIds: [u1], items: [{ uid: u1, liter: calcUnit(unitById(u1)).liter }], tgl: addDays(t, -6), until: addDays(t, 24), status: 'Berlaku', liter: calcUnit(unitById(u1)).liter, ext: false, catatan: '' });
+  DB.pengajuan.push({ id: nid(), petaniId: a, jenis: 'Pompa air', unitIds: [u3], items: [{ uid: u3, liter: calcUnit(unitById(u3)).liter }], tgl: addDays(t, -2), until: addDays(t, 28), status: 'Diusulkan', liter: calcUnit(unitById(u3)).liter, ext: false, catatan: '' });
+  DB.petani.forEach((p) => { const u = DB.units.find((x) => x.ownerId === p.id); if (u && u.kel && u.kel[0]) p.poktanId = u.kel[0]; });
+  saveNow(); render(true); toast('Data contoh dimuat. Coba ajukan barcode atas nama Baso.');
+}
+
+/* ===== aksi ===== */
+const openForm = (o) => { S.F = newForm(o); S.stack = S.stack.filter((x) => x.view !== 'form'); go('form'); };
+const A = {
+  back: () => (S.stack.length ? history.back() : nav('home')), nav: (d) => { S.F = null; nav(d.v); },
+  settings: () => go('settings'), addData: () => openForm({}), newPj: () => startWiz(0), demo: loadDemo,
+  kpi: (d) => { if (d.v === 'petani') { S.tab = 'petani'; nav('data'); } else if (d.v === 'alat') { S.tab = 'alat'; S.fJenis = ''; S.fStatus = ''; nav('data'); } else { S.tab = 'alat'; S.fJenis = ''; S.fStatus = d.v; nav('data'); } },
+  kpiJenis: (d) => { S.tab = 'alat'; S.fStatus = ''; S.fJenis = d.v; nav('data'); },
+  tab: (d) => { S.tab = d.v; rerender(); }, fDesa: (d) => { S.fDesa = d.v; rerender(); }, fJenis: (d) => { S.fJenis = d.v; rerender(); }, fStatus: (d) => { S.fStatus = d.v; rerender(); }, pfilter: (d) => { S.pf = d.v; rerender(); },
+  openPetani: (d) => { if (d.id) go('petani', { id: Number(d.id) }); }, openAlat: (d) => go('alat', { id: Number(d.id) }), openPj: (d) => go('pj', { id: Number(d.id) }),
+  addAlatFor: (d) => openForm({ ownerId: Number(d.id) }),
+  newPjFor: (d) => { const id = Number(d.id); if (d.u) startWiz(id, unitById(Number(d.u)).jenis, [Number(d.u)]); else startWiz(id); },
+  editPetani: (d) => { const p = petById(Number(d.id)); S.PE = Object.assign({}, p); go('petaniEdit'); },
+  editAlat: (d) => { const u = unitById(Number(d.id)); S.F = { mode: 'edit', uid: u.id, ownerNew: false, pf: { tipe: 'petani', poktanId: 0, nama: '', nik: '', hp: '', desa: '', dusun: '', ktp: '' }, u: JSON.parse(JSON.stringify(u)) }; S.F.u.kel = (u.kel || []).slice(); S.F.u.kelLuas = Object.assign({}, u.kelLuas || {}); S.F.u.pengelolaNama = u.pengelolaNama || ''; go('form'); },
+  openFilter: (d) => { S.FLc = d && d.c === 'map' ? 'map' : 'alat'; S.FL = S.FLc === 'map' ? { j: S.mJenis || '', s: S.mStatus || '' } : { j: S.fJenis, s: S.fStatus }; filterSheet(); },
+  flSet: (d) => { S.FL[d.k] = S.FL[d.k] === d.v ? '' : d.v; filterSheet(); },
+  flReset: () => { S.FL = { j: '', s: '' }; filterSheet(); },
+  flOk: () => { if (S.FLc === 'map') { S.mJenis = S.FL.j; S.mStatus = S.FL.s; } else { S.fJenis = S.FL.j; S.fStatus = S.FL.s; } closeSheet(); rerender(); },
+  tipeSet: (d) => { setP(S, d.p, d.v); rerender(); },
+  ownMode: (d, t) => { S.F.ownerNew = d.v === 'new'; if (S.F.ownerNew) { S.F.u.ownerId = 0; } rerender(); },
+  chip: (d, t) => { let v = d.v; if (d.n) v = Number(v); setP(S, d.m, v); if (d.r) return rerender(); t.parentNode.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === t)); updLive(); },
+  mchip: (d, t) => { const k = S.F.u.kel, id = Number(d.v), i = k.indexOf(id); if (i >= 0) k.splice(i, 1); else k.push(id); t.classList.toggle('on', i < 0); const b = $('#kelSplit'); if (b) b.innerHTML = kelSplitBox(S.F.u); updLive(); },
+  kelRata: () => { const u = S.F.u, k = u.kel, tot = kelTotal(u); if (!(tot > 0)) return toast('Isi luas area dulu.'); let rest = Math.round(tot * 100); k.forEach((id, i) => { const v = i === k.length - 1 ? rest : Math.floor(Math.round(tot * 100) / k.length); rest -= v; u.kelLuas[id] = String(v / 100); }); const b = $('#kelSplit'); if (b) b.innerHTML = kelSplitBox(u); updLive(); },
+  foto: (d) => { S.ft = { p: d.p, st: d.st === '1' }; const f = $('#file'); if (d.src === 'cam') f.setAttribute('capture', 'environment'); else f.removeAttribute('capture'); f.value = ''; f.click(); },
+  gps: (d) => gpsNow(d.p), zoom: (d, t) => { if (!t.src) return; const l = document.createElement('div'); l.className = 'lb'; l.innerHTML = '<img src="' + t.src + '" alt="">'; l.onclick = () => l.remove(); document.body.appendChild(l); },
+  saveForm: () => saveForm(false), saveMore: () => saveForm(true),
+  savePetani: async () => { const st = pestate(); if (st.miss.length) return toast('Belum lengkap: ' + st.miss.join(', ')); const P = S.PE, p = petById(P.id); Object.assign(p, { tipe: P.tipe === 'pengusaha' ? 'pengusaha' : 'petani', poktanId: P.tipe === 'pengusaha' ? 0 : Number(P.poktanId) || 0, nama: namaCap(P.nama), nik: String(P.nik).replace(/\D/g, ''), hp: P.hp.trim(), desa: P.desa, dusun: namaCap(P.dusun), ktp: P.ktp }); await saveNow(); gc(); S.PE = null; S.stack.pop(); S.view = 'petani'; S.id = p.id; render(true); toast('Data petani diperbarui.'); },
+  delPetani: async () => { const p = petById(S.PE.id); if (!(await ask('Hapus petani?', 'Data ' + esc(p.nama) + ' akan dihapus permanen.', 'Hapus', true))) return; DB.petani = DB.petani.filter((x) => x.id !== p.id); await saveNow(); gc(); S.PE = null; S.stack = []; S.tab = 'petani'; nav('data'); toast('Petani dihapus.'); },
+  delAlat: async (d) => {
+    const u = unitById(Number(d.id)); if (DB.pengajuan.some((p) => p.unitIds.includes(u.id))) return ask('Alat tidak bisa dihapus', 'Alat ini pernah masuk pengajuan barcode. Hapus pengajuannya dulu kalau memang salah data.', 'Mengerti');
+    if (!(await ask('Hapus alat?', esc(u.merk || u.jenis) + ' (' + esc(u.mesin) + ') akan dihapus permanen.', 'Hapus', true))) return; DB.units = DB.units.filter((x) => x.id !== u.id); await saveNow(); gc(); S.stack = []; S.tab = 'alat'; nav('data'); toast('Alat dihapus.');
+  },
+  /* poktan */
+  grpNew: () => grpSheet(0), grpEdit: (d) => grpInfo(Number(d.id)), grpEditForm: (d) => grpSheet(Number(d.id)), grpGo: (d) => { closeSheet(); go(d.t, { id: Number(d.id) }); }, closeSheet,
+  grpSave: () => { const s = S.SH; if (!s.nama.trim() || !s.desa.trim()) return toast('Isi desa dan nama poktan.'); if (s.id) Object.assign(grpById(s.id), { desa: s.desa.trim(), nama: s.nama.trim(), luas: s.luas }); else DB.groups.push({ id: nid(), desa: s.desa.trim(), nama: s.nama.trim(), luas: s.luas }); save(); closeSheet(); rerender(); },
+  grpDel: async () => { const id = S.SH.id; if (DB.units.some((u) => (u.kel || []).includes(id))) return toast('Masih ada alat di poktan ini. Pindahkan dulu.'); DB.groups = DB.groups.filter((g) => g.id !== id); save(); closeSheet(); rerender(); },
+  /* wizard */
+  wizPet: (d) => { S.W.petaniId = Number(d.id); S.W.jenis = ''; S.W.sel = []; document.querySelectorAll('#wlist .pick').forEach((e) => e.classList.toggle('on', e.dataset.id === d.id)); document.querySelector('[data-a="wizNext"]').classList.remove('off'); },
+  wizNext: () => { S.W.step++; if (S.W.step === 3) S.W.total = 0; render(true); },
+  wizPrev: () => { if (S.W.step === 1) return A.back(); S.W.step--; render(true); },
+  wizJenis: (d) => { S.W.jenis = d.v; S.W.sel = wizUnits(S.W.petaniId, d.v).filter((u) => !unitBusy(u.id)).map((u) => u.id); rerender(); },
+  wizU: (d) => { const id = Number(d.id), s = S.W.sel, i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); rerender(); },
+  wizAll: () => { S.W.sel = wizUnits(S.W.petaniId, S.W.jenis).filter((u) => !unitBusy(u.id)).map((u) => u.id); rerender(); },
+  newOwnerFromWiz: () => { S.stack = S.stack.filter((x) => x.view !== 'wiz'); openForm({ ownerNew: true }); },
+  wizSubmit: async () => {
+    const W = S.W; if (activeForNik(W.petaniId)) return toast('NIK ini sudah punya pengajuan aktif.');
+    const items = W.sel.map((id) => ({ uid: id })), liter = 0, t = todayISO();
+    const ext = DB.pengajuan.some((p) => p.petaniId === W.petaniId && p.jenis === W.jenis && p.status !== 'Ditolak');
+    const id = nid(); DB.pengajuan.push({ id, petaniId: W.petaniId, jenis: W.jenis, unitIds: W.sel.slice(), items, tgl: t, until: addDays(t, 30), status: 'Diusulkan', liter, ext, catatan: '' });
+    await saveNow(); S.W = null; S.stack = []; S.view = 'pj'; S.id = id; render(true); toast('Pengajuan tercatat. Status: Diusulkan.');
+  },
+  pjTerbit: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SH = { id: p.id, until: p.status === 'Berlaku' ? p.until : addDays(todayISO(), 30), jatah: p.jatah != null ? String(p.jatah) : '' }; sheet('<div class="h2">' + (p.status === 'Berlaku' ? 'Ubah masa berlaku dan jatah' : 'Barcode terbit') + '</div><div class="t2">Isi tanggal terakhir barcode berlaku dan jatah solar yang diberikan dinas, sesuai yang tertera.</div>' + fld('Berlaku sampai', '<input class="inp" type="date" data-m="SH.until" value="' + S.SH.until + '">') + fld('Jatah solar dari dinas (liter per bulan)', '<input class="inp" inputmode="decimal" data-m="SH.jatah" placeholder="Contoh: 150" value="' + esc(S.SH.jatah) + '">', 'Boleh dikosongkan dan diisi nanti. Ini hanya untuk pencatatan.') + '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="pjTerbitOk">Simpan</button></div>'); },
+  pjTerbitOk: () => { const p = DB.pengajuan.find((x) => x.id === S.SH.id); if (!S.SH.until || S.SH.until < todayISO()) return toast('Tanggal harus hari ini atau sesudahnya.'); p.status = 'Berlaku'; p.until = S.SH.until; { const j = String(S.SH.jatah == null ? '' : S.SH.jatah).replace(',', '.').trim(); p.jatah = j !== '' && isFinite(Number(j)) ? Number(j) : null; } save(); closeSheet(); rerender(); toast('Status: Berlaku.'); },
+  pjTolak: async (d) => { if (!(await ask('Pengajuan ditolak?', 'NIK dan alatnya bisa diajukan lagi.', 'Ya, ditolak', true))) return; DB.pengajuan.find((x) => x.id === Number(d.id)).status = 'Ditolak'; save(); rerender(); },
+  pjUlang: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); const ids = p.unitIds.filter((id) => unitById(id) && !unitBusy(id)); if (!ids.length) return toast('Alatnya sudah ada di pengajuan aktif lain.'); startWiz(p.petaniId, p.jenis, ids); },
+  pjCopy: (d) => copyText(pjText(DB.pengajuan.find((x) => x.id === Number(d.id)))),
+  pjDel: async (d) => { if (!(await ask('Hapus pengajuan?', 'Catatan pengajuan ini dihapus. NIK-nya bisa diajukan lagi.', 'Hapus', true))) return; DB.pengajuan = DB.pengajuan.filter((x) => x.id !== Number(d.id)); await saveNow(); S.stack = []; nav('pengajuan'); toast('Pengajuan dihapus.'); },
+  /* data */
+  exportJson, exportCsv, importJson: () => { const f = $('#fileJson'); f.value = ''; f.click(); },
+  wipe: async () => { if (!(await ask('Hapus semua data?', 'Semua petani, alat, foto, dan pengajuan dihapus dari HP ini. Kalau akun cloud aktif, data di cloud tidak ikut terhapus dan akan terunduh lagi saat sinkron. Pastikan sudah menyimpan cadangan.', 'Hapus semua', true))) return; await Store.clear('foto'); fotoCache.clear(); DB = freshDB(); DB.sync = { last: '', init: false, hashes: {}, up: {} }; await saveNow(); S.stack = []; nav('home'); toast('Semua data dihapus.'); },
+  askYes: () => askDone(true), askNo: () => askDone(false)
+};
+
+/* ===== event global ===== */
+const LIVE = {
+  qPetani: (v) => { S.q.petani = v; $('#list').innerHTML = petaniList(); hydrate(); }, qAlat: (v) => { S.q.alat = v; $('#list').innerHTML = alatList(); hydrate(); },
+  qWiz: (v) => { S.q.wiz = v; $('#wlist').innerHTML = wizList(); }, live: () => updLive(), recalc: () => { const c = $('#calcArea'); if (c) c.innerHTML = wizCalc(); save(); }
+};
+document.addEventListener('click', (e) => {
+  if (e.target.classList && e.target.classList.contains('ov')) return closeSheet();
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const fn = A[t.dataset.a]; if (!fn) return; if (t.tagName === 'A') e.preventDefault(); fn(t.dataset, t, e);
+});
+function onField(e) {
+  const t = e.target, p = t.dataset && t.dataset.m; if (!p || t.dataset.a) return;
+  let v = t.value; if (t.dataset.n === '1') v = Number(v); else if (t.dataset.n === 'f') v = num(v);
+  setP(S, p, v);
+  if (/^(F\.pf|PE)\.desa$/.test(p)) { const root = p.slice(0, -5), P = getP(S, root), g = P.poktanId ? grpById(Number(P.poktanId)) : null; if (g && g.desa !== v) P.poktanId = 0; rerender(); return; }
+  if (p.startsWith('DB.') && !(S.view === 'setSub' && p.startsWith('DB.set'))) save();
+  if (t.dataset.l && LIVE[t.dataset.l]) LIVE[t.dataset.l](v);
+  else if (S.view === 'form' || S.view === 'petaniEdit') updLive();
+}
+document.addEventListener('input', (e) => { const l = e.target.dataset && e.target.dataset.l; if (l && !e.target.dataset.m && LIVE[l]) LIVE[l](e.target.value); else onField(e); });
+document.addEventListener('focusout', (e) => {
+  const t = e.target; if (!t || !t.dataset || t.dataset.cap !== '1' || !t.dataset.m) return;
+  const v = namaCap(t.value); if (v !== t.value) { t.value = v; setP(S, t.dataset.m, v); }
+});
+document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT' || e.target.type === 'date') onField(e); });
+window.addEventListener('popstate', () => { if (S.stack.length) back(); else if (S.view !== 'home') nav('home'); });
+const _go = go; go = function (v, p) { _go(v, p); history.pushState({ n: S.stack.length }, ''); };
+
+async function boot() {
+  const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.id = 'file'; fi.hidden = true; document.body.appendChild(fi);
+  fi.addEventListener('change', async () => {
+    const f = fi.files && fi.files[0]; if (!f || !S.ft) return; const { p, st, sp } = S.ft;
+    if (sp) { try { const id = await putFoto(sp === 'ttd' ? await shrinkSig(f) : await shrinkLogo(f)); DB.set[sp] = id; await saveNow(); rerender(); toast(sp === 'ttd' ? 'Tanda tangan tersimpan.' : 'Logo tersimpan.'); } catch (e) { toast('Gambar gagal diproses.'); } return; }
+    try {
+      const g = S.F && parseGps(S.F.u.gps), data = await shrink(f, st ? 'Siap Tani · {t}' + (g ? ' · ' + g.text : '') : '');
+      setP(S, p, await putFoto(data)); const w = $('#capw-' + p.replace(/\./g, '-')); if (w) w.outerHTML = capHtml(p, p.endsWith('fotoMesin') ? 'Foto nomor mesin' : p.endsWith('fotoAlat') ? 'Foto alat' : p.endsWith('ktp') ? 'Foto KTP (opsional)' : 'Foto', st); hydrate(); updLive();
+    } catch (err) { toast('Foto gagal diproses. Coba lagi.'); }
+  });
+  const fj = document.createElement('input'); fj.type = 'file'; fj.accept = '.json,application/json'; fj.id = 'fileJson'; fj.hidden = true; document.body.appendChild(fj);
+  fj.addEventListener('change', () => { if (fj.files[0]) importJson(fj.files[0]); });
+  await Store.open();
+  DB = (await Store.get('kv', 'db')) || freshDB();
+  DB.set = Object.assign({}, DEF_SET, DB.set, { lha: Object.assign({}, DEF_SET.lha, (DB.set || {}).lha) });
+  DB.surat = DB.surat || []; DB.set.kode = Object.assign({}, DEF_SET.kode, DB.set.kode);
+  Auth.load(); Sync.meta();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+  if (/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { });
+  render(true);
+  if (cloudOn()) { if (!Auth.s) showLogin(); else Sync.run(); }
+}
+
+/* ===== SINKRONISASI CLOUD (Supabase, tanpa library) ===== */
+const CLOUD = Object.assign({ url: '', key: '', turnstile: '' }, window.SIGAP_CONFIG || {});
+CLOUD.url = String(CLOUD.url || '').replace(/\/+$/, '');
+const cloudOn = () => !!(CLOUD.url && CLOUD.key);
+const stable = (v) => (v && typeof v === 'object' ? (Array.isArray(v) ? '[' + v.map(stable).join(',') + ']' : '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}') : JSON.stringify(v));
+
+const Auth = {
+  s: null,
+  load() { try { this.s = JSON.parse(localStorage.getItem('sigap:s')); } catch (e) { this.s = null; } },
+  store(j) { this.s = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000, email: (j.user && j.user.email) || (this.s && this.s.email) || '' }; try { localStorage.setItem('sigap:s', JSON.stringify(this.s)); } catch (e) { } },
+  clear() { this.s = null; try { localStorage.removeItem('sigap:s'); } catch (e) { } },
+  async login(email, pw, cap) {
+    const r = await fetch(CLOUD.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: CLOUD.key, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ email, password: pw }, cap ? { gotrue_meta_security: { captcha_token: cap } } : {})) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(/captcha/i.test(j.msg || j.error_description || '') ? 'Verifikasi bukan robot gagal. Coba lagi.' : r.status === 429 ? 'Terlalu banyak percobaan. Tunggu sebentar.' : 'Email atau kata sandi salah.'); this.store(j);
+  },
+  async refresh() {
+    const r = await fetch(CLOUD.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: CLOUD.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: this.s.refresh }) });
+    if (r.status >= 400 && r.status < 500) { this.clear(); throw new Error('AUTH'); } if (!r.ok) throw new Error('Server tidak merespons.'); this.store(await r.json());
+  },
+  async token() { if (!this.s) throw new Error('AUTH'); if (this.s.exp - Date.now() < 60000) await this.refresh(); return this.s.access; }
+};
+async function api(path, o) {
+  o = o || {};
+  const go1 = async () => fetch(CLOUD.url + path, { method: o.method || 'GET', headers: Object.assign({ apikey: CLOUD.key, Authorization: 'Bearer ' + (await Auth.token()), 'Content-Type': 'application/json' }, o.headers || {}), body: o.body ? JSON.stringify(o.body) : undefined });
+  let r = await go1();
+  if (r.status === 401 && Auth.s) { await Auth.refresh(); r = await go1(); }
+  if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error('Server ' + r.status + (t ? ': ' + t.slice(0, 120) : '')); }
+  return r;
+}
+
+const COLS = {
+  petani: { get: () => DB.petani, put: (a) => { DB.petani = a; } }, units: { get: () => DB.units, put: (a) => { DB.units = a; } },
+  pengajuan: { get: () => DB.pengajuan, put: (a) => { DB.pengajuan = a; } }, surat: { get: () => DB.surat, put: (a) => { DB.surat = a; } }, groups: { get: () => DB.groups, put: (a) => { DB.groups = a; } },
+  set: { get: () => { const s = Object.assign({}, DB.set); delete s.ppl; s.id = 1; return [s]; }, put: (a) => { if (a[0]) { const ppl = DB.set.ppl; DB.set = Object.assign({}, DEF_SET, a[0], { ppl, lha: Object.assign({}, DEF_SET.lha, a[0].lha) }); delete DB.set.id; } } }
+};
+const Sync = {
+  busy: false, st: 'idle', msg: '', timer: null, again: false,
+  meta() { return DB.sync || (DB.sync = { last: '', init: false, hashes: {}, up: {} }); },
+  local() { const m = {}; for (const c in COLS) COLS[c].get().forEach((r) => { m[c + ':' + r.id] = r; }); return m; },
+  pending() { if (!DB) return 0; const hs = this.meta().hashes, cur = this.local(); let n = 0; for (const k in cur) if (hs[k] !== stable(cur[k])) n++; for (const k in hs) if (!(k in cur)) n++; return n; },
+  soon() { if (!cloudOn() || !Auth.s) { updPill(); return; } clearTimeout(this.timer); this.timer = setTimeout(() => this.run(), 1500); updPill(); },
+  setSt(st, msg) { this.st = st; this.msg = msg || ''; updPill(); },
+  async run(manual) {
+    if (!cloudOn() || !Auth.s) return; if (this.busy) { this.again = true; return; }
+    if (!navigator.onLine) { this.setSt('offline'); return; }
+    this.busy = true; this.setSt('syncing');
+    try {
+      if (!(await this.first())) { this.setSt('choose'); return; }
+      await this.push(); const ch = await this.pull(); await this.pushFotos();
+      const m = this.meta(); m.at = new Date().toISOString(); await Store.set('kv', 'db', DB); this.setSt('ok');
+      if (ch && ['home', 'data', 'pengajuan', 'petani', 'alat', 'pj', 'settings'].includes(S.view) && !$('#ov')) rerender();
+      if (manual) toast('Sinkron selesai' + (ch ? ', ada pembaruan dari petugas lain.' : '.'));
+    } catch (e) {
+      if (e.message === 'AUTH') { this.setSt('auth'); showLogin('Sesi berakhir. Masuk lagi untuk melanjutkan sinkron.'); }
+      else { this.setSt(navigator.onLine ? 'err' : 'offline', e.message); if (manual) toast('Sinkron gagal: ' + e.message); }
+    } finally { this.busy = false; if (this.again) { this.again = false; this.soon(); } }
+  },
+  async upsert(table, rows, conflict) { for (let i = 0; i < rows.length; i += 150) await api('/rest/v1/' + table + '?on_conflict=' + conflict, { method: 'POST', body: rows.slice(i, i + 150), headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } }); },
+  async first() {
+    const m = this.meta(); if (m.init) return true;
+    const probe = await (await api('/rest/v1/records?select=id&limit=1')).json(), remote = probe.length > 0;
+    const localHas = DB.petani.length || DB.units.length || DB.pengajuan.length || DB.surat.length;
+    if (!remote) { m.init = true; return true; }
+    if (!localHas) { COLS.groups.put([]); m.hashes = {}; m.last = ''; m.init = true; return true; }
+    const ch = await new Promise((res) => { window.__ch = res; sheet('<div class="h2">Data sudah ada di cloud</div><div class="t2" style="font-size:14.5px">Perangkat ini punya data sendiri, dan cloud juga sudah berisi data. Data keduanya tidak bisa digabung otomatis. Pilih salah satu:</div>' +
+      '<button class="btn pri full" data-a="chCloud">Pakai data cloud (data di HP ini diganti)</button><button class="btn dan full" data-a="chLocal">Timpa cloud dengan data HP ini</button><button class="btn full" data-a="chNo">Nanti saja</button><div class="mut">Sebelum data diganti, cadangan otomatis diunduh dulu.</div>'); });
+    closeSheet(); if (ch === 'no') return false;
+    await exportJson();
+    if (ch === 'cloud') { COLS.petani.put([]); COLS.units.put([]); COLS.pengajuan.put([]); COLS.surat.put([]); COLS.groups.put([]); m.hashes = {}; m.last = ''; m.init = true; return true; }
+    const rem = await (await api('/rest/v1/records?select=collection,id&deleted=eq.false&limit=100000')).json(), cur = this.local(), dels = rem.filter((x) => !((x.collection + ':' + x.id) in cur)).map((x) => ({ collection: x.collection, id: x.id, data: {}, deleted: true }));
+    if (dels.length) await this.upsert('records', dels, 'collection,id'); m.hashes = {}; m.init = true; return true;
+  },
+  async push() {
+    const m = this.meta(), hs = m.hashes, cur = this.local(), rows = [], keys = [];
+    for (const k in cur) { const h = stable(cur[k]); if (hs[k] !== h) { const [c, id] = k.split(':'); rows.push({ collection: c, id: Number(id), data: cur[k], deleted: false }); keys.push([k, h]); } }
+    for (const k in hs) if (!(k in cur)) { const [c, id] = k.split(':'); rows.push({ collection: c, id: Number(id), data: {}, deleted: true }); keys.push([k, null]); }
+    if (!rows.length) return; await this.upsert('records', rows, 'collection,id');
+    keys.forEach(([k, h]) => { if (h === null) delete hs[k]; else hs[k] = h; });
+  },
+  async pull() {
+    const m = this.meta(), hs = m.hashes; let off = 0, maxT = m.last, changed = false;
+    const since = m.last ? new Date(Date.parse(m.last) - 5000).toISOString() : '1970-01-01T00:00:00Z';
+    for (;;) {
+      const rows = await (await api('/rest/v1/records?select=collection,id,data,deleted,updated_at&updated_at=gte.' + encodeURIComponent(since) + '&order=updated_at.asc,id.asc&limit=1000&offset=' + off)).json();
+      for (const r of rows) {
+        if (!COLS[r.collection]) continue; const k = r.collection + ':' + r.id, arr = COLS[r.collection].get(), i = arr.findIndex((x) => x.id === r.id), loc = i >= 0 ? arr[i] : null;
+        if (!maxT || r.updated_at > maxT) maxT = r.updated_at;
+        const dirty = loc && (hs[k] === undefined || hs[k] !== stable(loc)); if (dirty) continue;
+        if (r.deleted) { if (loc) { COLS[r.collection].put(arr.filter((x) => x.id !== r.id)); changed = true; } delete hs[k]; continue; }
+        const nd = Object.assign({}, r.data, { id: r.id }); if (loc && stable(loc) === stable(nd)) { hs[k] = stable(nd); continue; }
+        if (r.collection === 'set') COLS.set.put([nd]); else if (loc) arr[i] = nd; else arr.push(nd);
+        hs[k] = stable(COLS[r.collection].get().find((x) => x.id === r.id)); changed = true;
+      }
+      if (rows.length < 1000) break; off += 1000;
+    }
+    m.last = maxT; return changed;
+  },
+  async pushFotos() {
+    const m = this.meta(), ids = (await Store.keys('foto')).filter((id) => !m.up[id]);
+    for (const id of ids.slice(0, 40)) { const d = await getFoto(id); if (!d) continue; await this.upsert('fotos', [{ id, data: d }], 'id'); m.up[id] = 1; }
+    if (ids.length > 40) this.soon();
+  }
+};
+async function fetchFotoCloud(id) {
+  if (!cloudOn() || !Auth.s || !navigator.onLine) return '';
+  try { const j = await (await api('/rest/v1/fotos?id=eq.' + encodeURIComponent(id) + '&select=data')).json(); if (j[0] && j[0].data) { await Store.set('foto', id, j[0].data); Sync.meta().up[id] = 1; return j[0].data; } } catch (e) { }
+  return '';
+}
+
+/* ===== tampilan: pil status, login, aksi ===== */
+function pillHtml() {
+  if (!cloudOn()) return '';
+  const n = Sync.pending(), st = Sync.st;
+  const [t, c] = !Auth.s ? ['Masuk', 'var(--sun)'] : st === 'syncing' ? ['Menyinkronkan...', 'var(--sun)'] : st === 'offline' ? ['Offline' + (n ? ' · ' + n + ' menunggu' : ''), '#ccc'] : st === 'err' ? ['Gagal sinkron', '#FF9B7A'] : st === 'choose' ? ['Pilih data', 'var(--sun)'] : n ? [n + ' menunggu', 'var(--sun)'] : ['Tersinkron', '#E4F56A'];
+  return '<button class="ib" data-a="pill" id="pill" style="width:auto;padding:0 12px;gap:6px;display:flex;font-size:12px;font-weight:800;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:' + c + '"></span>' + esc(t) + '</button>';
+}
+function updPill() { const e = $('#pill'); if (e) e.outerHTML = pillHtml(); }
+function showLogin(msg) {
+  const old = $('#login'); if (old) old.remove();
+  const d = document.createElement('div'); d.id = 'login'; d.style.cssText = 'position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;justify-content:center;overflow:auto';
+  d.innerHTML = '<div style="width:100%;max-width:420px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="hero" style="text-align:center"><div style="font-size:30px;font-weight:900;letter-spacing:.5px;position:relative">Siap Tani</div><div class="hi" style="position:relative">Sistem Informasi Alsintan dan Pengajuan Barcode<br>BPP Kecamatan Gilireng, Kabupaten Wajo</div></div>' +
+    '<div class="sec"><div class="h3">Masuk petugas</div>' + (msg ? '<div class="alert warn">' + ic('warn') + '<div>' + esc(msg) + '</div></div>' : '') + '<div class="fld"><label class="lbl">Email</label><input class="inp" id="lg-e" type="email" autocomplete="username"></div><div class="fld"><label class="lbl">Kata sandi</label><input class="inp" id="lg-p" type="password" autocomplete="current-password"></div><div id="lg-t" style="display:flex;justify-content:center;min-height:0"></div><div id="lg-m"></div><button class="btn pri full" id="lg-b">Masuk</button></div>' +
+    '<div class="mut" style="text-align:center">Akun dibuat oleh admin. Data petugas tersinkron otomatis.</div></div>';
+  document.body.appendChild(d);
+  /* kunci akses: semua isi aplikasi di belakang halaman masuk dimatikan */
+  [...document.body.children].forEach((c) => { if (c !== d && c.tagName !== 'SCRIPT') c.setAttribute('inert', ''); });
+  const unlock = () => { [...document.body.children].forEach((c) => c.removeAttribute('inert')); d.remove(); };
+  let cap = '', wid = null;
+  const lk = () => { let n = 0, t = 0; try { const j = JSON.parse(localStorage.getItem('sigap:lk') || '{}'); n = j.n || 0; t = j.t || 0; } catch (e) { } return { n, t }; };
+  const lkSet = (n, t) => { try { localStorage.setItem('sigap:lk', JSON.stringify({ n, t })); } catch (e) { } };
+  const b0 = $('#lg-b');
+  if (CLOUD.turnstile) {
+    b0.classList.add('off');
+    const mount = () => { wid = window.turnstile.render('#lg-t', { sitekey: CLOUD.turnstile, language: 'id', callback: (t) => { cap = t; b0.classList.remove('off'); }, 'expired-callback': () => { cap = ''; b0.classList.add('off'); }, 'error-callback': () => { cap = ''; $('#lg-m').innerHTML = alertBox('bad', 'Verifikasi bukan robot gagal dimuat. Cek internet lalu muat ulang.'); } }); };
+    if (window.turnstile) mount(); else { const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; sc.onload = mount; sc.onerror = () => { $('#lg-m').innerHTML = alertBox('bad', 'Verifikasi bukan robot gagal dimuat. Masuk butuh internet.'); }; document.head.appendChild(sc); }
+  }
+  const go2 = async () => {
+    const b = $('#lg-b'), m = $('#lg-m'); if (b.classList.contains('off')) return; m.innerHTML = '';
+    const L = lk(), left = Math.ceil((L.t - Date.now()) / 1000);
+    if (L.t > Date.now()) { m.innerHTML = alertBox('bad', 'Terlalu banyak salah. Coba lagi dalam ' + left + ' detik.'); return; }
+    const e = $('#lg-e').value.trim(), pw = $('#lg-p').value; if (!e || !pw) { m.innerHTML = alertBox('bad', 'Isi email dan kata sandi.'); return; }
+    b.classList.add('off');
+    try { await Auth.login(e, pw, cap); lkSet(0, 0); unlock(); updPill(); render(false, 0); Sync.run(true); }
+    catch (er) {
+      const n = (L.t && L.t <= Date.now() ? 0 : L.n) + 1; lkSet(n >= 5 ? 0 : n, n >= 5 ? Date.now() + 60000 : 0);
+      m.innerHTML = alertBox('bad', esc(navigator.onLine ? er.message + (n >= 5 ? ' Dikunci 1 menit.' : '') : 'Tidak ada internet. Masuk butuh sinyal.'));
+      if (wid !== null && window.turnstile) { cap = ''; window.turnstile.reset(wid); } else b.classList.remove('off');
+    }
+  };
+  b0.onclick = go2; $('#lg-p').onkeydown = (e) => { if (e.key === 'Enter') go2(); };
+}
+Object.assign(A, {
+  pill: () => { if (!Auth.s) return showLogin(); if (Sync.st === 'choose') Sync.run(true); else Sync.run(true); },
+  syncNow: () => Sync.run(true),
+  logout: async () => { if (!(await ask('Keluar dari akun?', 'Data tetap tersimpan di HP ini. Kamu perlu masuk lagi untuk sinkron.', 'Keluar', true))) return; Auth.clear(); Sync.setSt('auth'); render(false, 0); showLogin(); },
+  chCloud: () => window.__ch && window.__ch('cloud'), chLocal: () => window.__ch && window.__ch('local'), chNo: () => window.__ch && window.__ch('no')
+});
+window.addEventListener('online', () => Sync.run());
+window.addEventListener('offline', () => Sync.setSt('offline'));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) Sync.run(); });
+setInterval(() => { if (!document.hidden) Sync.run(); }, 60000);
+
+/* ===== SURAT KETERANGAN KEBUTUHAN PERPANJANGAN BBM ===== */
+const BLN_F = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const tglLong = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + BLN_F[m - 1] + ' ' + y; };
+const JLABEL = { 'Pompa air': 'Mesin Pompa Air', 'Traktor roda 2': 'Traktor Roda 2', 'Traktor roda 4': 'Traktor Roda 4', 'Traktor crawler': 'Traktor Crawler', 'Combine harvester': 'Combine Harvester' };
+const KEG = { pump: 'Pengairan (Pompanisasi)', roda2: 'Pengolahan Lahan', roda4: 'Pengolahan Lahan', crawler: 'Pengolahan Lahan', combine: 'Panen' };
+const jenisOfLabel = (l) => Object.keys(JLABEL).find((k) => JLABEL[k] === l) || 'Pompa air';
+const kodeOf = (desa) => String((DB.set.kode || {})[desa] || String(desa || 'XXX').replace(/[^A-Za-z]/g, '').slice(0, 3)).toUpperCase();
+const pad3 = (n) => String(n).padStart(3, '0');
+const nomorOf = (L) => pad3(L.urut) + '/SK-BBM/' + L.kode + '/' + (DB.set.kodeBpp || 'BPP-GIL') + '/' + L.tahun;
+const nextUrut = (kode, tahun, ex) => Math.max(0, ...DB.surat.filter((x) => x.kode === kode && x.tahun === tahun && x.id !== ex).map((x) => Number(x.urut) || 0)) + 1;
+const joinDan = (a) => (a.length <= 1 ? a[0] || '' : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
+
+function shrinkImg(file, max) { return loadImg(file).then((im) => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c; }); }
+async function shrinkLogo(file) { return (await shrinkImg(file, 300)).toDataURL('image/png'); }
+async function shrinkSig(file) {
+  const c = await shrinkImg(file, 500), x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const lum = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2]; p[i + 3] = lum > 225 ? 0 : lum > 150 ? Math.round((225 - lum) / 75 * 255) : 255; if (p[i + 3]) { p[i] = Math.min(p[i], 40); p[i + 1] = Math.min(p[i + 1], 40); p[i + 2] = Math.min(p[i + 2], 70); } }
+  x.putImageData(d, 0, 0); return c.toDataURL('image/png');
+}
+
+/* ---- data awal formulir ---- */
+function unitsInfo(us) {
+  const names = []; us.forEach((u) => (u.kel || []).forEach((id) => { const g = grpById(id); if (g && !names.includes(g.nama)) names.push(g.nama); }));
+  return { names, luas: us.reduce((a, u) => a + (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luasBulan)), 0), liter: us.reduce((a, u) => a + calcDinas(u).liter, 0) };
+}
+function setDesaSF(F, desa) { F.desa = desa; F.kode = kodeOf(desa); F.jabatan = 'PPL Desa ' + desa; F.urut = nextUrut(F.kode, F.tgl.slice(0, 4), F.id); }
+function fillSF(F, pe, us, liter) {
+  const inf = unitsInfo(us), j = us.length ? jInfo(us[0].jenis) : JENIS[0];
+  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = pe.nama.replace(/\s*\(contoh\)\s*/i, '').toUpperCase(); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; F.kelompok = inf.names[0] || ''; F.lokasi = joinDan(inf.names);
+  F.luas = inf.luas ? String(Math.round(inf.luas * 100) / 100).replace('.', ',') : ''; F.jenis = JLABEL[j.v] || F.jenis; F.jumlah = String(us.length || 1); F.liter = String(liter != null ? liter : inf.liter); F.kegiatan = KEG[j.k];
+  setDesaSF(F, pe.desa);
+}
+function newSF(o) {
+  const t = todayISO(), F = { id: 0, pengajuanId: 0, petaniId: 0, tgl: t, desa: desaList()[0] || '', kode: '', urut: 1, jabatan: '', nama: '', nik: '', kelompok: '', alamat: '', lokasi: '', luas: '', jenis: JLABEL['Pompa air'], jumlah: '1', liter: '', jam: String(DB.set.jam || 12), hari: String(DB.set.hariD || 12), kegiatan: KEG.pump, ttdMode: 'kosong' };
+  setDesaSF(F, F.desa);
+  if (o && o.pj) { const p = o.pj, pe = petById(p.petaniId), us = p.unitIds.map(unitById).filter(Boolean); F.pengajuanId = p.id; if (pe) fillSF(F, pe, us); }
+  return F;
+}
+function sfFromPetani(id) {
+  const pe = petById(id), F = S.SF; if (!pe) return;
+  let us = DB.units.filter((u) => u.ownerId === id || u.pengelolaId === id); if (us.length) us = us.filter((u) => u.jenis === us[0].jenis);
+  fillSF(F, pe, us); rerender();
+}
+
+/* ---- daftar & sumber ---- */
+function vSuratList() {
+  const L = DB.surat.slice().sort((a, b) => (a.tgl < b.tgl ? 1 : a.tgl > b.tgl ? -1 : b.id - a.id));
+  return '<button class="btn sun full" data-a="sfNew">' + ic('plus') + 'Buat surat baru</button>' + (L.length ? L.map((x) => '<div class="card tap stack" data-a="openSurat" data-id="' + x.id + '" style="gap:6px"><div class="sp"><div class="t1 mono" style="font-size:13.5px">' + esc(x.nomor) + '</div><span class="bd ' + (x.ttdMode === 'digital' ? 'b-v' : 'b-n') + '">' + (x.ttdMode === 'digital' ? 'TTD digital' : 'TTD basah') + '</span></div>' +
+    '<div class="t1">' + esc(x.nama) + '</div><div class="sp t2"><span>' + esc(x.jenis) + ' · ' + esc(x.jumlah) + ' unit</span><span>' + tglId(x.tgl) + '</span></div></div>').join('') : empty('edit', 'Belum ada surat'));
+}
+function sfSources() {
+  const L = DB.pengajuan.filter((p) => p.status !== 'Ditolak').sort((a, b) => (a.until < b.until ? -1 : 1)).slice(0, 12);
+  sheet('<div class="h2">Surat untuk siapa?</div><div class="t2">Pilih pengajuan yang barcode-nya akan diperpanjang. Datanya terisi otomatis.</div>' +
+    (L.length ? L.map((p) => { const pe = petById(p.petaniId), st = pjStatus(p); return '<div class="card tap sp" data-a="sfFromPj" data-id="' + p.id + '" style="box-shadow:inset 0 0 0 1.5px var(--line)"><div><div class="t1">' + esc(pe ? pe.nama : '-') + '</div><div class="t2">' + esc(p.jenis) + ' · s.d. ' + tglId(p.until) + '</div></div>' + badge(st) + '</div>'; }).join('') : '<div class="t2">Belum ada pengajuan.</div>') +
+    '<button class="btn full" data-a="sfManual">Isi manual tanpa pengajuan</button>');
+}
+
+/* ---- formulir ---- */
+function vSuratForm() {
+  const F = S.SF, pets = DB.petani.slice().sort((a, b) => a.nama.localeCompare(b.nama)), hasTtd = !!DB.set.ttd, ds = desaList();
+  const f = (k, l, o) => fld(l, inp('SF.' + k, Object.assign({ l: 'sfLive' }, o || {})));
+  return '<div class="sec"><div class="h3"><i>1</i>Nomor dan tanggal</div><div class="fld"><label class="lbl">Desa binaan</label><div class="wrapc">' + ds.map((d) => '<button type="button" class="chip ' + (F.desa === d ? 'on' : '') + '" data-a="sfDesa" data-v="' + esc(d) + '">' + esc(d) + '</button>').join('') + '</div></div>' +
+    fld('Nomor urut', inp('SF.urut', { im: 'numeric', n: '1', l: 'sfLive' }), 'Terisi otomatis dari surat sebelumnya. Ubah kalau sudah ada surat yang dibuat di luar aplikasi.') +
+    '<div class="fld"><label class="lbl">Nomor surat</label><div class="mono" id="sfNomor" style="font-weight:800">' + esc(nomorOf(Object.assign({}, F, { tahun: F.tgl.slice(0, 4) }))) + '</div></div>' +
+    fld('Tanggal surat', '<input class="inp" type="date" data-m="SF.tgl" data-l="sfLive" value="' + F.tgl + '">') + '</div>' +
+    '<div class="sec"><div class="h3"><i>2</i>Data pemohon</div>' + fld('Isi otomatis dari petani', selectM('SF.petaniId', [{ v: 0, l: 'Pilih petani...' }].concat(pets.map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }).replace('data-m="SF.petaniId"', 'data-m="SF.petaniId" data-l="sfPetani"')) +
+    f('nama', 'Nama pemohon') + f('nik', 'NIK', { im: 'numeric', mono: 1 }) + f('kelompok', 'Nama kelompok tani') + f('alamat', 'Alamat pemohon') + f('lokasi', 'Lokasi lahan pertanian', { ph: 'Contoh: Sanghyang Seri III dan Sanghyang Seri VI' }) + f('luas', 'Luas lahan (ha)', { im: 'decimal' }) + '</div>' +
+    '<div class="sec"><div class="h3"><i>3</i>Alsintan dan kebutuhan BBM</div><div class="fld"><label class="lbl">Jenis alsintan</label><div class="wrapc">' + JENIS.map((j) => '<button type="button" class="chip s ' + (F.jenis === JLABEL[j.v] ? 'on' : '') + '" data-a="sfJenis" data-v="' + j.v + '">' + JLABEL[j.v] + '</button>').join('') + '</div></div>' +
+    f('jumlah', 'Jumlah unit', { im: 'numeric' }) + f('jam', 'Jam kerja alat per hari', { im: 'decimal', l: 'sfJam' }) + f('hari', 'Hari kerja per bulan', { im: 'decimal', l: 'sfJam' }) + f('liter', 'Estimasi kebutuhan BBM (liter per bulan)', { im: 'decimal' }) + '<div id="sfCalc">' + sfCalcBox() + '</div>' + fld('Kegiatan', selectM('SF.kegiatan', [...new Set(['Pengairan (Pompanisasi)', 'Pengolahan Lahan', 'Panen', F.kegiatan].filter(Boolean))].map((v) => ({ v, l: v })))) + '</div>' +
+    '<div class="sec"><div class="h3"><i>4</i>Penandatangan</div><div class="t2">' + (DB.set.ttdNama ? esc(DB.set.ttdNama) + ' · NIP ' + esc(DB.set.ttdNip) : 'Nama dan NIP belum diisi. Isi di menu <b>Pengaturan</b> bagian Surat keterangan.') + '</div>' + f('jabatan', 'Jabatan') +
+    '<div class="fld"><label class="lbl">Tanda tangan</label><div class="wrapc">' + [['kosong', 'Kosong, tanda tangan basah'], ['digital', 'Tanda tangan digital']].map((x) => '<button type="button" class="chip ' + (F.ttdMode === x[0] ? 'on' : '') + '" data-a="chip" data-m="SF.ttdMode" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' +
+    (hasTtd ? '' : '<div class="mut" style="margin-top:6px">Tanda tangan digital belum diunggah. <a href="#" data-a="upImg" data-k="ttd">Unggah sekarang</a></div>') + '</div></div>' +
+    '<div class="stack"><button class="btn pri full" data-a="sfSave">' + ic('chk') + 'Simpan dan lihat surat</button></div>';
+}
+Object.assign(LIVE, {
+  sfJam: () => sfRecalc(),
+  sfLive: () => { const F = S.SF, e = $('#sfNomor'); if (e && F) e.textContent = nomorOf(Object.assign({}, F, { tahun: String(F.tgl || '').slice(0, 4) })); },
+  sfPetani: (v) => { if (v) sfFromPetani(v); }
+});
+function sfSave() {
+  const F = S.SF, miss = []; if (!F.nama.trim()) miss.push('nama pemohon'); if (!String(F.nik).trim()) miss.push('NIK'); if (!(Number(F.urut) > 0)) miss.push('nomor urut'); if (!F.tgl) miss.push('tanggal'); if (!String(F.liter).trim()) miss.push('estimasi BBM');
+  if (miss.length) return toast('Isi dulu: ' + miss.join(', '));
+  if (F.ttdMode === 'digital' && !DB.set.ttd) { F.ttdMode = 'kosong'; toast('Tanda tangan digital belum ada, surat dibuat dengan tanda tangan kosong.'); }
+  const L = Object.assign({}, F, { urut: Number(F.urut), kode: String(F.kode).toUpperCase(), tahun: F.tgl.slice(0, 4) }); L.nomor = nomorOf(L);
+  if (L.id) Object.assign(DB.surat.find((x) => x.id === L.id), L); else { L.id = nid(); DB.surat.push(L); }
+  saveNow(); S.stack = S.stack.filter((x) => x.view !== 'suratForm'); S.SF = null; S.view = 'suratView'; S.id = L.id; render(true);
+}
+
+/* ---- tampilan surat (A4) ---- */
+const LETTER_CSS = '.lt{width:794px;min-height:1122px;box-sizing:border-box;padding:52px 72px 48px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,"Liberation Serif",serif}.lt *{box-sizing:border-box}' +
+  '.lt .kop{display:flex;align-items:center;gap:14px;min-height:88px}.lt .kop img{width:88px;height:88px;object-fit:contain;flex:none}.lt .kt{flex:1;text-align:center;line-height:1.3}.lt .k1{font-size:21px;font-weight:700}.lt .k2{font-size:16px;font-weight:700}.lt .k3{font-size:14px;font-style:italic}' +
+  '.lt .gar{border-top:4px solid #000;border-bottom:1.5px solid #000;height:7px;margin:8px 0 20px}.lt h2{font-size:17px;text-align:center;margin:0;text-decoration:underline;font-weight:700}.lt .no{text-align:center;margin:2px 0 16px}' +
+  '.lt table.f{border-collapse:collapse;margin:4px 0 8px 14px;width:calc(100% - 14px)}.lt td{vertical-align:top;padding:1.5px 0}.lt td.a{width:178px}.lt td.b{width:14px}' +
+  '.lt p{text-align:justify;margin:9px 0}.lt p.i{text-indent:34px}.lt .ttd{margin:20px 0 0 auto;width:310px}.lt .sig{height:84px;display:flex;align-items:center}.lt .sig img{max-height:84px;max-width:220px}';
+function letterInner(L, logo, ttd) {
+  const s = DB.set, row = (a, b) => '<tr><td class="a">' + a + '</td><td class="b">:</td><td>' + b + '</td></tr>', nm = s.ttdNama || '(nama penandatangan)';
+  return '<div class="lt"><div class="kop">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div class="kt"><div class="k1">' + esc(s.kop1) + '</div><div class="k2">' + esc(s.kop2) + '</div><div class="k3">' + esc(s.kop3) + '</div></div></div><div class="gar"></div>' +
+    '<h2>SURAT KETERANGAN KEBUTUHAN PERPANJANGAN BBM BERSUBSIDI</h2><div class="no">Nomor: ' + esc(L.nomor) + '</div>' +
+    '<p>Yang bertanda tangan di bawah ini:</p><table class="f">' + row('Nama', esc(nm)) + row('NIP', esc(s.ttdNip || '-')) + row('Jabatan', esc(L.jabatan)) + row('Unit Kerja', esc(s.unit)) + '</table>' +
+    '<p>Dengan ini menerangkan dengan sebenarnya bahwa:</p><table class="f">' + row('Nama Pemohon', esc(L.nama)) + row('NIK', esc(L.nik)) + row('Nama Kelompok Tani', esc(L.kelompok)) + row('Alamat Pemohon', esc(L.alamat)) + row('Lokasi Lahan Pertanian', esc(L.lokasi)) + row('Luas Lahan', esc(L.luas) + ' Ha') + '</table>' +
+    '<p class="i">Berdasarkan hasil peninjauan dan verifikasi lapangan yang telah dilakukan, benar bahwa lokasi lahan pertanian tersebut di atas saat ini aktif melaksanakan kegiatan usaha tani dan <b>benar-benar masih membutuhkan Bahan Bakar Minyak (BBM) jenis Solar Bersubsidi</b>.</p>' +
+    '<p class="i">BBM Solar Bersubsidi tersebut sangat diperlukan untuk menunjang operasional Alat dan Mesin Pertanian (Alsintan) pada kegiatan <b>' + esc(L.kegiatan) + '</b> dengan rincian peralatan sebagai berikut:</p>' +
+    '<table class="f">' + row('Jenis Alsintan', esc(L.jenis)) + row('Jumlah Unit', esc(L.jumlah)) + row('Estimasi Kebutuhan BBM', esc(L.liter) + ' Liter') + '</table>' +
+    '<p class="i">Demikian surat keterangan ini dibuat dengan sebenarnya dan penuh tanggung jawab untuk dipergunakan sebagaimana mestinya sebagai kelengkapan administrasi pengurusan Surat Rekomendasi Pembelian BBM Bersubsidi pada instansi terkait di Kabupaten Wajo.</p>' +
+    '<div class="ttd"><div>' + esc(s.tempat) + ', ' + tglLong(L.tgl) + '</div><div><b>Penyuluh Pertanian Lapangan (PPL)</b></div><div class="sig">' + (ttd ? '<img src="' + ttd + '" alt="">' : '') + '</div><div>' + esc(nm) + '</div><div>NIP. ' + esc(s.ttdNip || '-') + '</div></div></div>';
+}
+function vSuratView() {
+  const L = DB.surat.find((x) => x.id === S.id); if (!L) return empty('edit', 'Surat tidak ditemukan');
+  return '<style>' + LETTER_CSS + '</style><div class="alert info">' + ic('info') + '<div>Tekan <b>Cetak atau simpan PDF</b>, lalu di jendela cetak pilih <b>Simpan sebagai PDF</b> atau pilih printer.</div></div>' +
+    '<div id="ltw" style="width:100%;overflow:hidden;border-radius:6px;box-shadow:var(--sh);background:#fff"><div id="ltp" style="transform-origin:0 0;width:794px"></div></div>' +
+    '<div class="stack"><button class="btn pri full" data-a="sfPrint" data-id="' + L.id + '">' + ic('dl') + 'Cetak atau simpan PDF</button><div class="row"><button class="btn grow" data-a="sfWord" data-id="' + L.id + '">Unduh Word (.doc)</button><button class="btn grow" data-a="sfEdit" data-id="' + L.id + '">' + ic('edit') + 'Ubah</button></div>' +
+    '<button class="btn dan full" data-a="sfDel" data-id="' + L.id + '">' + ic('trash') + 'Hapus surat</button></div>';
+}
+async function afterSuratView() {
+  const L = DB.surat.find((x) => x.id === S.id), p = $('#ltp'), w = $('#ltw'); if (!L || !p) return;
+  const logo = DB.set.logo ? await getFoto(DB.set.logo) : '', ttd = L.ttdMode === 'digital' && DB.set.ttd ? await getFoto(DB.set.ttd) : '';
+  if (!$('#ltp')) return; p.innerHTML = letterInner(L, logo, ttd);
+  const fit = () => { const pp = $('#ltp'), ww = $('#ltw'); if (!pp || !ww) return; const k = Math.min(1, ww.clientWidth / 794); pp.style.transform = 'scale(' + k + ')'; ww.style.height = Math.ceil(pp.offsetHeight * k) + 'px'; };
+  fit(); window.onresize = fit;
+}
+async function letterDoc(L, toolbar) {
+  const logo = DB.set.logo ? await getFoto(DB.set.logo) : '', ttd = L.ttdMode === 'digital' && DB.set.ttd ? await getFoto(DB.set.ttd) : '';
+  return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surat ' + esc(L.nomor.replace(/\//g, '-')) + '</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#eee}' + LETTER_CSS +
+    (toolbar ? '.tb{position:sticky;top:0;background:#292D32;color:#fff;padding:10px;text-align:center;font:600 14px sans-serif}.tb button{font:700 15px sans-serif;padding:10px 18px;border:0;border-radius:10px;background:#F5BB00;color:#2B1C00;margin-left:8px}.pg{overflow:auto}@media print{.tb{display:none}html,body{background:#fff}}' : '') +
+    '</style></head><body>' + (toolbar ? '<div class="tb">Jika jendela cetak tidak muncul sendiri <button onclick="print()">Cetak atau simpan PDF</button></div><div class="pg">' : '') + letterInner(L, logo, ttd) + (toolbar ? '</div>' : '') + '</body></html>';
+}
+function suratSettings() {
+  const s = DB.set, img = (k, lbl, hint) => '<div class="fld"><label class="lbl">' + lbl + '</label>' + (s[k] ? '<div class="photo" style="min-height:80px;background:#fff;padding:8px;max-width:240px"><img data-foto="' + s[k] + '" style="cursor:default;max-height:110px;object-fit:contain" alt=""></div>' : '<div class="mut">Belum ada.</div>') +
+    '<div class="row" style="margin-top:8px"><button class="btn sm" data-a="upImg" data-k="' + k + '">' + ic('img') + (s[k] ? 'Ganti' : 'Unggah') + '</button>' + (s[k] ? '<button class="btn sm dan" data-a="delImg" data-k="' + k + '">Hapus</button>' : '') + '</div><div class="mut" style="margin-top:4px">' + hint + '</div></div>';
+  return '<div class="sec"><div class="h3">Surat keterangan perpanjangan</div>' + fld('Nama penandatangan (PPL)', inp('DB.set.ttdNama', { ph: 'Contoh: AFRADILLAH, S.P.' })) + fld('NIP', inp('DB.set.ttdNip', { im: 'text', mono: 1 })) + fld('Unit kerja', inp('DB.set.unit')) + fld('Tempat surat', inp('DB.set.tempat')) +
+    fld('Kode instansi pada nomor surat', inp('DB.set.kodeBpp', { up: 1 }), 'Contoh nomor: 010/SK-BBM/MMS/<b>BPP-GIL</b>/2026') + desaList().map((d) => fld('Kode surat Desa ' + d, inp('DB.set.kode.' + d, { up: 1, ph: 'Contoh: MMS' }))).join('') +
+    fld('Kop surat baris 1', inp('DB.set.kop1')) + fld('Kop surat baris 2', inp('DB.set.kop2')) + fld('Kop surat baris 3 (alamat)', inp('DB.set.kop3')) +
+    img('logo', 'Logo kop surat (opsional)', 'Unggah logo instansi dari file milikmu. Tanpa logo, kop hanya berisi teks.') + img('ttd', 'Tanda tangan digital (opsional)', 'Foto tanda tangan di kertas putih dengan cahaya merata. Latar putihnya dihapus otomatis.') + '</div>';
+}
+
+Object.assign(A, {
+  pjTab: (d) => { S.pjTab = d.v; rerender(); }, sfNew: () => sfSources(),
+  sfFromPj: (d) => { closeSheet(); const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SF = newSF({ pj: p }); S.stack = S.stack.filter((x) => x.view !== 'suratForm'); go('suratForm'); },
+  sfManual: () => { closeSheet(); S.SF = newSF(); go('suratForm'); },
+  sfDesa: (d) => { setDesaSF(S.SF, d.v); rerender(); },
+  sfJenis: (d) => { const j = jInfo(d.v); S.SF.jenis = JLABEL[d.v]; S.SF.kegiatan = KEG[j.k]; rerender(); },
+  sfSave, openSurat: (d) => go('suratView', { id: Number(d.id) }),
+  sfEdit: (d) => { S.SF = JSON.parse(JSON.stringify(DB.surat.find((x) => x.id === Number(d.id)))); go('suratForm'); },
+  sfDel: async (d) => { if (!(await ask('Hapus surat?', 'Surat ini dihapus dari aplikasi. Nomor urutnya bisa terpakai lagi.', 'Hapus', true))) return; DB.surat = DB.surat.filter((x) => x.id !== Number(d.id)); await saveNow(); S.stack = []; S.pjTab = 'surat'; nav('pengajuan'); toast('Surat dihapus.'); },
+  sfPrint: async (d) => {
+    const L = DB.surat.find((x) => x.id === Number(d.id)), w = window.open('', '_blank'); const html = await letterDoc(L, true);
+    if (!w) { toast('Izinkan pop-up di browser untuk mencetak, lalu coba lagi.'); return; }
+    w.document.open(); w.document.write(html + '<script>window.onload=function(){setTimeout(function(){print()},500)}<\/script>'); w.document.close();
+  },
+  sfWord: async (d) => { const L = DB.surat.find((x) => x.id === Number(d.id)); download(new Blob(['\ufeff' + (await letterDoc(L, false))], { type: 'application/msword' }), 'Surat-Perpanjangan-' + L.nomor.replace(/[\/\\]/g, '-') + '.doc'); toast('File Word diunduh.'); },
+  upImg: (d) => { S.ft = { sp: d.k }; const f = $('#file'); f.removeAttribute('capture'); f.value = ''; f.click(); },
+  delImg: async (d) => { DB.set[d.k] = ''; await saveNow(); gc(); rerender(); }
+});
+Object.assign(VIEWS, { suratForm: vSuratForm, suratView: vSuratView });
+
+/* ===== PETA SEBARAN ALSINTAN ===== */
+const MAPI = { m: null, destroy() { if (this.m) { try { this.m.remove(); } catch (e) { } this.m = null; } } };
+const JCOL = { 'Pompa air': '#2B8FE0', 'Traktor roda 2': '#D9A441', 'Traktor roda 4': '#4F8B45', 'Traktor crawler': '#F0731A', 'Combine harvester': '#7A5AF0' };
+const LF = { js: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js', css: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css', jsH: 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH', cssH: 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H' };
+let _lfp = null;
+function loadLeaflet() {
+  if (window.L && window.L.map) return Promise.resolve();
+  if (_lfp) return _lfp;
+  _lfp = new Promise((res, rej) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = LF.css; c.integrity = LF.cssH; c.crossOrigin = ''; document.head.appendChild(c);
+    const s = document.createElement('script'); s.src = LF.js; s.integrity = LF.jsH; s.crossOrigin = ''; s.onload = () => res(); s.onerror = () => { _lfp = null; rej(new Error('x')); }; document.head.appendChild(s);
+    setTimeout(() => { if (!(window.L && window.L.map)) { _lfp = null; rej(new Error('t')); } }, 9000);
+  });
+  return _lfp;
+}
+function dist(a, b) { const R = 6371000, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dn = (b.lng - a.lng) * t, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+function nearPairs(maxM) {
+  maxM = maxM || 25; const P = DB.units.map((u) => ({ u, g: parseGps(u.gps) })).filter((x) => x.g), out = [];
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { if (P[i].u.ownerId === P[j].u.ownerId) continue; const d = dist(P[i].g, P[j].g); if (d <= maxM) out.push({ a: P[i].u, b: P[j].u, d, g: P[i].g }); }
+  return out.sort((x, y) => x.d - y.d);
+}
+const mapPoints = () => DB.units.filter((u) => (!S.mJenis || u.jenis === S.mJenis) && (!S.mStatus || unitStatus(u.id) === S.mStatus)).map((u) => ({ u, g: parseGps(u.gps) })).filter((x) => x.g);
+
+function vMap() {
+  const tot = DB.units.length, pts = mapPoints(), pairs = nearPairs(), noGps = DB.units.filter((u) => !parseGps(u.gps)).length;
+  const nf = (S.mJenis ? 1 : 0) + (S.mStatus ? 1 : 0);
+  let h = '<div class="chips"><button type="button" class="btn fbtn ' + (nf ? 'on' : '') + '" data-a="openFilter" data-c="map" aria-label="Filter peta">' + ic('filter') + 'Filter' + (nf ? '<b class="fcnt">' + nf + '</b>' : '') + '</button><button class="chip s ' + (S.mBase === 'sat' ? 'on' : '') + '" data-a="mBase">Satelit</button></div>' +
+    (nf ? '<div class="chips">' + (S.mJenis ? '<button class="chip s on" data-a="mJenis" data-v="" aria-label="Hapus filter jenis">' + esc(S.mJenis) + ' ✕</button>' : '') + (S.mStatus ? '<button class="chip s on" data-a="mStatus" data-v="" aria-label="Hapus filter status">' + esc(S.mStatus) + ' ✕</button>' : '') + '</div>' : '') +
+    '<div id="mapbox" style="position:relative;isolation:isolate;z-index:0;border-radius:18px;overflow:hidden;box-shadow:var(--sh);background:var(--g1)"><div id="map" style="height:min(62vh,520px);min-height:340px"></div></div>' +
+    '<div class="lg">' + JENIS.map((j) => '<span><b style="background:' + JCOL[j.v] + ';border-radius:50%"></b>' + j.v + '</span>').join('') + '<span><b style="border:2px dashed var(--red);border-radius:50%;background:none;width:12px;height:12px"></b>Berdekatan</span></div>' +
+    '<div class="t2" id="mapnote">' + pts.length + ' dari ' + tot + ' alat punya koordinat' + (noGps ? '. ' + noGps + ' alat belum ada koordinat.' : '.') + '</div>';
+  h += '<div class="h3">Titik Berdekatan (Maks. 25 M, Beda Pemilik)</div>';
+  h += pairs.length ? pairs.slice(0, 20).map((p) => '<div class="card tap stack" data-a="mapGo" data-lat="' + p.g.lat + '" data-lng="' + p.g.lng + '" style="gap:4px"><div class="sp"><b style="color:var(--red)">' + fmt(p.d, 0) + ' M</b><span class="t2">Ketuk Untuk Lihat Di Peta</span></div><div class="t2">' +
+    esc(p.a.merk || p.a.jenis) + ' · ' + esc(p.a.mesin) + ' · ' + esc((owner(p.a) || {}).nama || '-') + '</div><div class="t2">' + esc(p.b.merk || p.b.jenis) + ' · ' + esc(p.b.mesin) + ' · ' + esc((owner(p.b) || {}).nama || '-') + '</div></div>').join('') + '<div class="mut">Bisa wajar kalau dua petani memang bertetangga. Kalau jaraknya sangat dekat, cek lapangan untuk memastikan tidak ada alat yang didata dua kali atau difoto milik orang lain.</div>'
+    : alertBox('ok', 'Tidak Ada Alat Dengan Pemilik Berbeda Yang Berjarak Kurang Dari 25 M.');
+  return h;
+}
+function popupHtml(u) {
+  const o = owner(u), m = mgr(u), g = parseGps(u.gps);
+  return '<div style="font:14px/1.4 system-ui,sans-serif;min-width:180px"><b>' + esc(u.merk || u.jenis) + '</b> · ' + fmt(num(u.hp)) + ' HP<br><span style="font-family:ui-monospace,monospace">' + esc(u.mesin) + '</span><br>' + esc(o ? o.nama : '-') + (m ? ' (Dikelola ' + esc(m.nama) + ')' : '') + '<br>' + esc(unitStatus(u.id)) +
+    '<div style="margin-top:8px"><a href="#" data-a="openAlat" data-id="' + u.id + '">Lihat Detail</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '">Rute</a></div></div>';
+}
+function mapFallback(pts) {
+  const box = $('#map'); if (!box) return;
+  if (!pts.length) { box.innerHTML = '<div style="height:100%;display:grid;place-items:center;text-align:center;padding:20px">' + empty('pin', 'Belum Ada Titik Koordinat', 'Isi koordinat alat di form data, lalu titiknya muncul di sini.') + '</div>'; return; }
+  const la = pts.map((p) => p.g.lat), ln = pts.map((p) => p.g.lng), a0 = Math.min(...la), a1 = Math.max(...la), n0 = Math.min(...ln), n1 = Math.max(...ln), W = 340, H = 300, pad = 28, sx = (n1 - n0) || 1e-5, sy = (a1 - a0) || 1e-5, k = Math.min((W - 2 * pad) / sx, (H - 2 * pad) / sy);
+  const X = (v) => (W - sx * k) / 2 + (v - n0) * k, Y = (v) => (H + sy * k) / 2 - (v - a0) * k;
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" style="background:var(--g1)">' + pts.map((p) => '<circle cx="' + X(p.g.lng).toFixed(1) + '" cy="' + Y(p.g.lat).toFixed(1) + '" r="7" fill="' + JCOL[p.u.jenis] + '" stroke="#fff" stroke-width="2"><title>' + esc((p.u.merk || p.u.jenis) + ' ' + p.u.mesin) + '</title></circle>').join('') + '</svg>';
+  const n = $('#mapnote'); if (n) n.innerHTML += '<br>Peta Dasar Butuh Internet. Sekarang Titik Ditampilkan Tanpa Peta.';
+}
+async function afterMap() {
+  const pts = mapPoints(); if (!$('#map')) return;
+  if (!pts.length) return mapFallback(pts);
+  try { await loadLeaflet(); } catch (e) { return mapFallback(pts); }
+  if (!$('#map') || S.view !== 'data' || S.tab !== 'map') return;
+  MAPI.destroy(); const m = L.map('map', { zoomControl: true }); MAPI.m = m;
+  (S.mBase === 'sat' ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' }) : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' })).addTo(m);
+  const flagged = new Set(nearPairs().flatMap((p) => [p.a.id, p.b.id])), all = [];
+  pts.forEach(({ u, g }) => {
+    all.push([g.lat, g.lng]);
+    if (flagged.has(u.id)) L.circleMarker([g.lat, g.lng], { radius: 16, color: '#D9412B', weight: 3, fill: false, dashArray: '4 3' }).addTo(m);
+    L.circleMarker([g.lat, g.lng], { radius: 9, fillColor: JCOL[u.jenis], fillOpacity: 0.95, color: '#fff', weight: 2 }).addTo(m).bindPopup(popupHtml(u));
+  });
+  m.on('popupopen', (e) => { e.popup.getElement().querySelectorAll('[data-a]').forEach((el) => el.addEventListener('click', (ev) => { ev.preventDefault(); const f = A[el.dataset.a]; if (f) f(el.dataset, el, ev); })); });
+  m.fitBounds(L.latLngBounds(all), { padding: [30, 30], maxZoom: 17 }); setTimeout(() => m.invalidateSize(), 120);
+}
+Object.assign(A, {
+  mJenis: (d) => { S.mJenis = d.v; rerender(); }, mStatus: (d) => { S.mStatus = d.v; rerender(); }, mBase: () => { S.mBase = S.mBase === 'sat' ? 'peta' : 'sat'; rerender(); },
+  mapGo: (d) => { if (MAPI.m) { MAPI.m.setView([Number(d.lat), Number(d.lng)], 19); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+  openMap: () => { S.tab = 'map'; S.mJenis = ''; S.mStatus = ''; nav('data'); }
+});
+
+/* ===== Huruf kapital judul (PUEBI): kata tugas tidak dikapitalkan ===== */
+const TC_SMALL = new Set(['dan','atau','di','ke','dari','yang','untuk','dengan','pada','dalam','oleh','bagi','serta','tetapi','karena','sebagai','per','dengan','hingga','sampai','tentang','akan','si','sang','kepada','terhadap','bila','jika','agar']);
+function tcStr(t, first) {
+  let n = 0;
+  if ((t.match(/\S+/g) || []).length > 6) {
+    if (!first) return t;
+    return t.replace(/^(\s*)(\p{Ll})/u, (m, a, c) => a + c.toUpperCase()).replace(/([.!?]\s+)(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase());
+  }
+  return t.replace(/\p{L}[\p{L}'’]*/gu, (w, off) => {
+    const isFirst = first && n++ === 0 && !/\S/.test(t.slice(0, off));
+    const prev = t[off - 1];
+    if (prev && /[\d\/@_.:]/.test(prev)) return w;
+    if (w.length <= 3 && /\d\s*$/.test(t.slice(0, off))) return w;
+    if (w.length === 1 && t[off + 1] === '.') return w;
+    if (/^\p{Lu}/u.test(w)) return w;
+    if (!isFirst && TC_SMALL.has(w.toLowerCase())) return w;
+    return w[0].toUpperCase() + w.slice(1);
+  });
+}
+function tcNode(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { tcText(root); return; }
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const list = []; let x; while ((x = w.nextNode())) list.push(x);
+  list.forEach(tcText);
+  const q = root.querySelectorAll ? root.querySelectorAll('[placeholder]') : [];
+  q.forEach(e => { const v = tcStr(e.getAttribute('placeholder'), true); if (v !== e.getAttribute('placeholder')) e.setAttribute('placeholder', v); });
+}
+function tcText(n) {
+  const p = n.parentElement;
+  if (!p || p.closest('script,style,textarea,input,.lt,.mono,.leaflet-container .leaflet-control-attribution')) return;
+  const v = tcStr(n.nodeValue, !n.previousSibling);
+  if (v !== n.nodeValue) n.nodeValue = v;
+}
+function kbd(root) {
+  (root.querySelectorAll ? root.querySelectorAll('[data-a]:not(button):not(a):not(input):not(select):not(textarea):not([tabindex])') : []).forEach((e) => { e.tabIndex = 0; e.setAttribute('role', 'button'); });
+}
+document.addEventListener('keydown', (e) => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.dataset.a) { e.preventDefault(); t.click(); }
+});
+function tcStart() {
+  tcNode(document.body); kbd(document.body);
+  new MutationObserver(ms => {
+    ms.forEach(m => {
+      if (m.type === 'characterData') tcText(m.target);
+      else m.addedNodes.forEach((n) => { tcNode(n); if (n.nodeType === 1) { kbd(n); if (n.dataset && n.dataset.a && !n.matches('button,a,input,select,textarea,[tabindex]')) { n.tabIndex = 0; n.setAttribute('role', 'button'); } } });
+    });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
+function enterAnim() {
+  const m = document.getElementById('main'); if (!m) return;
+  m.classList.add('enter'); setTimeout(() => m.classList.remove('enter'), 800);
+  if (S.view !== 'home' || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.querySelectorAll('.kpi b').forEach((b) => {
+    const to = parseInt(b.textContent, 10); if (!(to > 0)) return;
+    const t0 = performance.now();
+    const f = (t) => { const k = Math.min(1, (t - t0) / 600); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
+
+const EMPTY_ILL = '<svg class="ill2" viewBox="0 0 160 112" aria-hidden="true"><defs><clipPath id="eic"><circle cx="80" cy="56" r="54"/></clipPath></defs><circle cx="80" cy="56" r="54" fill="#E6EFDC"/><g clip-path="url(#eic)"><circle cx="112" cy="28" r="10" fill="#F4E3BC"/><rect x="40" y="24" width="26" height="7" rx="3.5" fill="#fff" opacity=".85"/><rect x="52" y="34" width="20" height="6" rx="3" fill="#fff" opacity=".7"/><path d="M0 76Q44 48 98 68T160 62V112H0Z" fill="#4F8B45"/><path d="M0 86Q60 70 160 84V112H0Z" fill="#1B5E3B"/><rect x="98" y="52" width="4" height="14" rx="2" fill="#1F2A22"/><rect x="80" y="64" width="26" height="12" rx="5" fill="#D9A441"/><rect x="50" y="60" width="40" height="16" rx="5" fill="#D9A441"/><rect x="54" y="42" width="22" height="20" rx="5" fill="#1B5E3B"/><rect x="58" y="46" width="14" height="10" rx="3" fill="#DDEBD5"/><circle cx="62" cy="77" r="12" fill="#1F2A22"/><circle cx="62" cy="77" r="4.5" fill="#D9A441"/><circle cx="101" cy="81" r="7.5" fill="#1F2A22"/><circle cx="101" cy="81" r="3" fill="#D9A441"/></g></svg>';
+function ringHtml(st, tot) {
+  const C = 2 * Math.PI * 42, seg = [['Berlaku', st.Berlaku, '#4F8B45'], ['Diusulkan', st.Diusulkan, '#D9A441'], ['Berakhir', st.Berakhir, '#C8402A'], ['Belum', st['Belum diajukan'], 'var(--line)']];
+  let off = 0, arcs = '';
+  seg.forEach(([l, n, c]) => { if (!n) return; const len = n / tot * C; arcs += '<circle cx="55" cy="55" r="42" fill="none" stroke="' + c + '" stroke-width="13" stroke-dasharray="' + Math.max(len - 2, 0.5) + ' ' + C + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 55 55)"/>'; off += len; });
+  return '<div class="ringw"><svg viewBox="0 0 110 110" class="ring"><circle cx="55" cy="55" r="42" fill="none" stroke="var(--line)" stroke-width="13" opacity=".5"/>' + arcs + '<text x="55" y="53" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">' + st.Berlaku + '</text><text x="55" y="70" text-anchor="middle" font-size="11" fill="var(--mut)">dari ' + tot + ' alat</text></svg>' +
+    '<div class="lg2">' + seg.map(([l, n, c]) => '<div><b style="background:' + c + '"></b><span>' + l + '</span><i>' + n + '</i></div>').join('') + '</div></div>';
+}
+
+function pjTimeline(p, st, d) {
+  const T = [['done', 'Diajukan', tglId(p.tgl)]];
+  if (st === 'Ditolak') T.push(['bad', 'Pengajuan Ditolak', 'Bisa diajukan ulang']);
+  else {
+    T.push(st === 'Diusulkan' ? ['now', 'Menunggu Barcode Terbit', 'Perkiraan berlaku s.d. ' + tglId(p.until)] : ['done', 'Barcode Terbit', 'Berlaku s.d. ' + tglId(p.until) + (p.jatah != null ? ' · Jatah ' + fJ(p.jatah) + ' L' : '')]);
+    T.push(st === 'Berakhir' ? ['bad', 'Masa Berlaku Berakhir', tglId(p.until)] : st === 'Berlaku' ? ['now', 'Sedang Berlaku', d <= 0 ? 'Berakhir hari ini' : d + ' hari lagi'] : ['next', 'Barcode Berlaku', 'Setelah barcode terbit']);
+  }
+  return '<div class="card stack"><div class="h3">Status Pengajuan</div><div class="tl">' + T.map(([k, a, b]) => '<div class="tli ' + k + '"><i></i><div><div class="t1">' + a + '</div><div class="t2">' + b + '</div></div></div>').join('') + '</div></div>';
+}
+
+/* ---- estimasi kebutuhan solar (model dinas): hanya di surat ---- */
+function calcDinas(u, jam, hari) {
+  const st = DB.set, hp = num(u.hp), fd = Number(st.fd) || 0.157, J = Number(String(jam || '').replace(',', '.')) || Number(st.jam) || 12, H = Number(String(hari || '').replace(',', '.')) || Number(st.hariD) || 12, notes = [];
+  if (!hp) notes.push('Daya mesin belum diisi.');
+  return { liter: Math.round(hp * J * H * fd), notes, rows: [['Daya mesin', fmt(hp) + ' HP'], ['Jam kerja', fmt(J) + ' jam/hari'], ['Hari kerja', fmt(H) + ' hari/bulan'], ['Solar per HP per jam', String(fd).replace('.', ',') + ' L']] };
+}
+function sfTotal() { const F = S.SF; return (F.unitIds || []).map(unitById).filter(Boolean).reduce((a, u) => a + calcDinas(u, F.jam, F.hari).liter, 0); }
+function sfCalcBox() {
+  const F = S.SF, us = (F.unitIds || []).map(unitById).filter(Boolean);
+  if (!us.length) return '<div class="t2">Isi angka sesuai perkiraan kebutuhan. Kalau memilih petani atau pengajuan, alatnya dihitung otomatis dari daya mesin.</div>';
+  const pj0 = DB.pengajuan.find((x) => x.id === F.pengajuanId), jt = pj0 && pj0.jatah != null ? pj0.jatah : null;
+  const rows = us.map((u) => { const c = calcDinas(u, F.jam, F.hari); return '<div class="stack" style="gap:4px"><div class="sp"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><b>' + fmt(c.liter, 0) + ' L</b></div>' + c.rows.map((r) => '<div class="sp t2"><span>' + esc(r[0]) + '</span><span style="text-align:right">' + esc(r[1]) + '</span></div>').join('') + c.notes.map((n) => alertBox('warn', esc(n))).join('') + '</div>'; }).join('<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">');
+  const tot = sfTotal();
+  return '<details class="card"' + (S._sfOpen ? ' open' : '') + ' ontoggle="S._sfOpen=this.open"><summary class="t1" style="cursor:pointer">Rincian Hitungan: ' + fmt(tot, 0) + ' L</summary><div class="stack" style="margin-top:12px">' + rows + '<div class="t2">Rumus: HP × jam × hari × solar per HP per jam, mengikuti pola jatah dinas. Sesuaikan jam dan hari di atas.' + (jt != null ? ' <b>Jatah dinas sebelumnya: ' + fJ(jt) + ' L per bulan.</b>' : '') + '</div></div></details>';
+}
+function sfRecalc() {
+  const F = S.SF; if (!F || !(F.unitIds || []).length) return;
+  F.liter = String(sfTotal());
+  const i = document.querySelector('[data-m="SF.liter"]'); if (i) i.value = F.liter;
+  const b = $('#sfCalc'); if (b) b.innerHTML = sfCalcBox();
+}
+function fJ(n) { n = Number(n) || 0; return fmt(n, n % 1 ? 1 : 0); }
+
+/* ===== PENGATURAN: kelompok ===== */
+const SETMODE = 'list';
+function setGroups() {
+  const s = DB.set, fd = String(s.fd || 0.157).replace('.', ',');
+  const acctBody = () => cloudOn() ? '<dl class="kv"><dt>Akun</dt><dd>' + esc(Auth.s ? Auth.s.email : 'Belum masuk') + '</dd><dt>Status</dt><dd>' + (Sync.st === 'ok' ? 'Tersinkron' : Sync.st === 'offline' ? 'Offline' : Sync.st === 'err' ? 'Gagal: ' + esc(Sync.msg) : Sync.st === 'syncing' ? 'Menyinkronkan' : 'Siap') + '</dd><dt>Menunggu kirim</dt><dd>' + Sync.pending() + ' perubahan</dd><dt>Terakhir sinkron</dt><dd>' + (DB.sync && DB.sync.at ? new Date(DB.sync.at).toLocaleString('id-ID') : '-') + '</dd></dl><button class="btn pri full" data-a="syncNow">Sinkronkan sekarang</button><button class="btn full" data-a="logout">Keluar akun</button>'
+    : '<div class="alert info">' + ic('info') + '<div>Mode data lokal. Isi <b>config.js</b> dengan alamat dan kunci Supabase untuk data bersama antar petugas.</div></div>';
+  const dataBody = () => '<div class="t2">Data tersimpan di perangkat ini saja. Simpan cadangan berkala, terutama sebelum mengganti HP atau membersihkan browser.' + (DB.lastBackup ? ' Cadangan terakhir: ' + tglId(DB.lastBackup) + '.' : '') + '</div><button class="btn pri full" data-a="exportJson">' + ic('dl') + 'Simpan cadangan (JSON + foto)</button><button class="btn full" data-a="importJson">' + ic('ul') + 'Pulihkan dari cadangan</button><button class="btn full" data-a="exportCsv">' + ic('dl') + 'Unduh daftar alat (CSV untuk Excel)</button>';
+  const dangerBody = () => '<div class="alert warn">' + ic('warn') + '<div>Tindakan di sini menghapus data. Simpan cadangan dulu.</div></div>' + (DB.petani.length ? '' : '<button class="btn full" data-a="demo">Muat data contoh</button>') + '<button class="btn dan full" data-a="wipe">' + ic('trash') + 'Hapus semua data</button>';
+  return [
+    { k: 'profil', t: 'Profil dan Instansi', i: 'user', c: 2, sum: (s.ttdNama || s.ppl || 'Belum diisi') + ' · kop, tanda tangan, kode surat', body: () => fld('Nama PPL atau petugas', inp('DB.set.ppl', { ph: 'Nama Anda' })) + suratSettings().replace('<div class="sec"><div class="h3">Surat keterangan perpanjangan</div>', '<div class="stack">') },
+    { k: 'solar', t: 'Estimasi Solar', i: 'drop', c: 0, sum: fd + ' L/HP/jam · ' + (s.jam || 12) + ' jam · ' + (s.hariD || 12) + ' hari', body: assumpFields },
+    { k: 'akun', t: 'Akun dan Sinkronisasi', i: 'ul', c: 5, sum: cloudOn() ? (Auth.s ? Auth.s.email : 'Belum masuk') : 'Mode data lokal', body: acctBody },
+    { k: 'data', t: 'Data dan Cadangan', i: 'db', c: 1, sum: DB.lastBackup ? 'Cadangan terakhir ' + tglId(DB.lastBackup) : 'Belum pernah dicadangkan', body: dataBody },
+    { k: 'bahaya', t: 'Zona Hati-hati', i: 'warn', c: 4, sum: 'Hapus semua data', body: dangerBody }
+  ];
+}
+const setFoot = () => '<div class="mut" style="text-align:center;margin-top:6px"><b>SIAP TANI</b> · Alsintan Terdata, Pengajuan Tertata.<br>v1.0 · bekerja tanpa internet</div>';
+function vSettings() {
+  const G = setGroups();
+  if (SETMODE === 'list') return '<div class="stack">' + G.map((g) => '<button class="card tap item setrow" data-a="setOpen" data-v="' + g.k + '"><span class="jicon jc' + g.c + '">' + ic(g.i) + '</span><div class="grow"><div class="t1">' + g.t + '</div><div class="t2">' + esc(g.sum) + '</div></div><span class="chev">' + ic('back') + '</span></button>').join('') + '</div>' + setFoot();
+  S._open = S._open || {};
+  return G.map((g) => '<details class="card setfold" ' + (S._open[g.k] ? 'open' : '') + ' ontoggle="S._open[\'' + g.k + '\']=this.open"><summary><span class="jicon jc' + g.c + '">' + ic(g.i) + '</span><div class="grow"><div class="t1">' + g.t + '</div><div class="t2">' + esc(g.sum) + '</div></div><span class="chev">' + ic('back') + '</span></summary><div class="stack" style="margin-top:14px">' + g.body() + '</div></details>').join('') + setFoot();
+}
+function vSetSub() {
+  const g = setGroups().find((x) => x.k === S.sub); if (!g) return empty('cog', 'Pengaturan tidak ditemukan');
+  return '<div class="card stack">' + g.body() + '</div>' + (['profil', 'solar'].includes(g.k) ? '<button class="btn pri full" data-a="setSave">' + ic('chk') + 'Simpan Perubahan</button>' : '');
+}
+const setDirty = () => S.view === 'setSub' && S.snap && JSON.stringify(DB.set) !== S.snap;
+Object.assign(A, { setOpen: (d) => { S.snap = JSON.stringify(DB.set); go('setSub', { sub: d.v }); }, setSave: () => { save(); S.snap = JSON.stringify(DB.set); toast('Perubahan disimpan.'); A.back(); } });
+async function askDiscard(after) {
+  if (await ask('Perubahan belum disimpan', 'Keluar tanpa menyimpan? Perubahan yang barusan diisi akan dibuang.', 'Buang Perubahan', true)) { DB.set = JSON.parse(S.snap); S.snap = null; after(); }
+  else history.pushState({ n: S.stack.length }, '');
+}
+/* perpindahan halaman: arah dibaca dari tumpukan navigasi */
+let _pl = 0, _pv = null;
+const _render = render;
+render = function (top, y) {
+  const dir = S.view === _pv ? (S.stack.length > _pl ? 'fwd' : S.stack.length < _pl ? 'back' : '') : (S.stack.length > _pl ? 'fwd' : S.stack.length < _pl ? 'back' : 'tab');
+  _pl = S.stack.length; _pv = S.view;
+  _render(top, y);
+  if (dir === 'fwd') { const m = document.getElementById('main'); if (m) m.classList.remove('enter'); }
+  if (dir) runPg(dir);
+};
+function runPg(dir) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const m = document.getElementById('main'), t = document.getElementById('top'), n = document.getElementById('nav'); if (!m) return;
+  ['pg-fwd', 'pg-back', 'pg-tab'].forEach((c) => { m.classList.remove(c); t.classList.remove(c); });
+  void m.offsetWidth; m.classList.add('pg-' + dir); t.classList.add('pg-' + dir);
+  if (dir === 'tab') { n.classList.add('pop'); setTimeout(() => n.classList.remove('pop'), 600); }
+  setTimeout(() => { m.classList.remove('pg-' + dir); t.classList.remove('pg-' + dir); }, 450);
+}
+{ const _tab = A.tab; A.tab = (d, t) => { _tab(d, t); runPg('tab'); }; }
+const _backG = back;
+back = function () { if (setDirty()) { askDiscard(_backG); return; } _backG(); };
+const _navA = A.nav;
+A.nav = function (d) { if (setDirty()) { askDiscard(() => _navA(d)); return; } _navA(d); };
+
+tcStart();boot();
+</script>
+</body>
+</html>
