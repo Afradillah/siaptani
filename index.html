@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.3 · 28 Des 18.50';
+const APP_VER = 'v1.4 · 28 Des 19.10';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -297,6 +297,7 @@ const IC = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
@@ -1438,13 +1439,22 @@ function vSuratForm() {
     '<div class="sec"><div class="h3"><i>4</i>Penandatangan</div><div class="t2">' + (DB.set.ttdNama ? esc(DB.set.ttdNama) + ' · NIP ' + esc(DB.set.ttdNip) : 'Nama dan NIP belum diisi. Isi di menu <b>Pengaturan</b> bagian Surat keterangan.') + '</div>' + f('jabatan', 'Jabatan') +
     '<div class="fld"><label class="lbl">Tanda tangan</label><div class="wrapc">' + [['kosong', 'Kosong, tanda tangan basah'], ['digital', 'Tanda tangan digital']].map((x) => '<button type="button" class="chip ' + (F.ttdMode === x[0] ? 'on' : '') + '" data-a="chip" data-m="SF.ttdMode" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' +
     (hasTtd ? '' : '<div class="mut" style="margin-top:6px">Tanda tangan digital belum diunggah. <a href="#" data-a="upImg" data-k="ttd">Unggah sekarang</a></div>') + '</div></div>' +
-    '<div class="stack"><button class="btn pri full" data-a="sfSave">' + ic('chk') + 'Simpan dan lihat surat</button></div>';
+    '<div class="stack"><button class="btn full" data-a="sfPreview">' + ic('eye') + 'Pratinjau surat</button><button class="btn pri full" data-a="sfSave">' + ic('chk') + 'Simpan dan lihat surat</button></div>';
 }
 Object.assign(LIVE, {
   sfJam: () => sfRecalc(),
   sfLive: () => { const F = S.SF, e = $('#sfNomor'); if (e && F) e.textContent = nomorOf(Object.assign({}, F, { tahun: String(F.tgl || '').slice(0, 4) })); },
   sfPetani: (v) => { if (v) sfFromPetani(v); }
 });
+async function sfPreview() {
+  const F = S.SF; if (!F) return;
+  const L = Object.assign({}, F, { urut: Number(F.urut) || 1, kode: String(F.kode || '').toUpperCase(), tahun: String(F.tgl || '').slice(0, 4) }); L.nomor = nomorOf(L);
+  const logo = DB.set.logo ? await getFoto(DB.set.logo) : '', ttd = L.ttdMode === 'digital' && DB.set.ttd ? await getFoto(DB.set.ttd) : '';
+  sheet('<style>' + LETTER_CSS + '</style><div class="h2">Pratinjau Surat</div><div class="t2">Belum disimpan. Periksa dulu, lalu simpan kalau sudah benar.</div><div id="ltw2" style="width:100%;overflow:hidden;border-radius:6px;box-shadow:var(--sh);background:#fff;flex:none"><div id="ltp2" style="transform-origin:0 0;width:794px">' + letterInner(L, logo, ttd) + '</div></div>' +
+    '<button class="btn pri full" data-a="sfSaveClose">' + ic('chk') + 'Simpan dan lihat surat</button><button class="btn full" data-a="closeSheet">Kembali mengedit</button>');
+  const fit = () => { const pp = $('#ltp2'), ww = $('#ltw2'); if (!pp || !ww) return; const k = Math.min(1, ww.clientWidth / 794); pp.style.transform = 'scale(' + k + ')'; ww.style.height = Math.ceil(pp.offsetHeight * k) + 'px'; };
+  fit(); setTimeout(fit, 60);
+}
 function sfSave() {
   const F = S.SF, miss = []; if (!F.nama.trim()) miss.push('nama pemohon'); if (!String(F.nik).trim()) miss.push('NIK'); if (!(Number(F.urut) > 0)) miss.push('nomor urut'); if (!F.tgl) miss.push('tanggal'); if (!String(F.liter).trim()) miss.push('estimasi BBM');
   if (miss.length) return toast('Isi dulu: ' + miss.join(', '));
@@ -1508,7 +1518,7 @@ Object.assign(A, {
   sfDesa: (d) => { setDesaSF(S.SF, d.v); rerender(); },
   sfLok: (d, t) => { const F = S.SF, id = Number(d.id); F.lokSel = F.lokSel || []; const i = F.lokSel.indexOf(id); if (i >= 0) F.lokSel.splice(i, 1); else F.lokSel.push(id); F.lokasi = joinDan(F.lokSel.map(grpById).filter(Boolean).map((g) => g.nama)); if (t && t.classList) t.classList.toggle('on', F.lokSel.includes(id)); const e = document.querySelector('input[data-m="SF.lokasi"]'); if (e) e.value = F.lokasi; },
   sfJenis: (d) => { const j = jInfo(d.v); S.SF.jenis = JLABEL[d.v]; S.SF.kegiatan = KEG[j.k]; rerender(); },
-  sfSave, openSurat: (d) => go('suratView', { id: Number(d.id) }),
+  sfPreview, sfSaveClose: () => { closeSheet(); sfSave(); }, sfSave, openSurat: (d) => go('suratView', { id: Number(d.id) }),
   sfEdit: (d) => { S.SF = JSON.parse(JSON.stringify(DB.surat.find((x) => x.id === Number(d.id)))); go('suratForm'); },
   sfDel: async (d) => { if (!(await ask('Hapus surat?', 'Surat ini dihapus dari aplikasi. Nomor urutnya bisa terpakai lagi.', 'Hapus', true))) return; DB.surat = DB.surat.filter((x) => x.id !== Number(d.id)); await saveNow(); S.stack = []; S.pjTab = 'surat'; nav('pengajuan'); toast('Surat dihapus.'); },
   sfPrint: async (d) => {
