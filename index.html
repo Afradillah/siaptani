@@ -735,7 +735,7 @@ function vForm() {
     ((F.ownerNew ? isUsaha(F.pf) : isUsaha(petById(u.ownerId))) ? fld('Nama pengelola (opsional)', inp('F.u.pengelolaNama', { ph: 'Orang yang mengoperasikan atau mengelola alat', l: 'live', cap: 1 }), 'Isi nama pengelola alat milik pengusaha ini.') : '') +
     fld('Pengelola Terdata (opsional)', selectM('F.u.pengelolaId', [{ v: 0, l: 'Tidak ada, dikelola pemilik' }].concat(pets.filter((p) => !(F.ownerNew ? false : p.id === u.ownerId)).map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }), 'Pilih kalau pengelolanya sudah terdata sebagai petani. Dia yang akan mengajukan barcode.') +
     fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan">' + esc(u.catatan) + '</textarea>') + '</div>';
-  h += '<div class="stack"><div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button></div>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lain milik pemilik ini</button>') + '</div>';
+  h += '<div class="stack"><div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button></div>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lainnya</button>') + '</div>';
   return h;
 }
 function fstate() {
