@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.3 · 28 Des 18.40';
+const APP_VER = 'v1.3 · 28 Des 18.50';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1457,7 +1457,7 @@ function sfSave() {
 /* ---- tampilan surat (A4) ---- */
 const LETTER_CSS = '.lt{width:794px;min-height:1122px;box-sizing:border-box;padding:44px 72px 36px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,"Liberation Serif",serif}.lt *{box-sizing:border-box}' +
   '.lt .kop{display:flex;align-items:center;gap:14px;min-height:88px}.lt .kop img{width:88px;height:88px;object-fit:contain;flex:none}.lt .kt{flex:1;text-align:center;line-height:1.3}.lt .k1{font-size:21px;font-weight:700}.lt .k2{font-size:16px;font-weight:700}.lt .k3{font-size:14px;font-style:italic}' +
-  '.lt .gar{border-top:4px solid #000;border-bottom:1.5px solid #000;height:7px;margin:8px 0 20px}.lt h2{font-size:17px;text-align:center;margin:0;text-decoration:underline;font-weight:700}.lt .no{text-align:center;margin:2px 0 16px}' +
+  '.lt .gar{border-top:4px solid #000;border-bottom:1.5px solid #000;height:7px;margin:8px 0 20px}.lt h2{font-size:17px;text-align:center;margin:0;text-decoration:underline;text-decoration-skip-ink:none;font-weight:700}.lt .no{text-align:center;margin:2px 0 16px}' +
   '.lt table.f{border-collapse:collapse;margin:4px 0 8px 14px;width:calc(100% - 14px)}.lt td{vertical-align:top;padding:1.5px 0}.lt td.a{width:206px;white-space:nowrap}.lt td.b{width:14px}' +
   '.lt p{text-align:justify;margin:8px 0}.lt p.i{text-indent:34px}.lt .ttd{margin:14px 0 0 auto;width:fit-content;text-align:center;page-break-inside:avoid;break-inside:avoid}.lt .sig{height:70px;justify-content:center;display:flex;align-items:center}.lt .sig img{max-height:84px;max-width:220px}';
 function letterInner(L, logo, ttd) {
@@ -1470,7 +1470,7 @@ function letterInner(L, logo, ttd) {
     '<p class="i">BBM Solar Bersubsidi tersebut sangat diperlukan untuk menunjang operasional Alat dan Mesin Pertanian (Alsintan) pada kegiatan <b>' + esc(L.kegiatan) + '</b> dengan rincian peralatan sebagai berikut:</p>' +
     '<table class="f">' + row('Jenis Alsintan', esc(L.jenis)) + row('Jumlah Unit', esc(L.jumlah)) + row('Estimasi Kebutuhan BBM', esc(L.liter) + ' Liter') + '</table>' +
     '<p class="i">Demikian surat keterangan ini dibuat dengan sebenarnya dan penuh tanggung jawab untuk dipergunakan sebagaimana mestinya sebagai kelengkapan administrasi pengurusan Surat Rekomendasi Pembelian BBM Bersubsidi pada instansi terkait di Kabupaten Wajo.</p>' +
-    '<div class="ttd"><div>' + esc(s.tempat) + ', ' + tglLong(L.tgl) + '</div><div><b>Penyuluh Pertanian Lapangan (PPL)</b></div><div class="sig">' + (ttd ? '<img src="' + ttd + '" alt="">' : '') + '</div><div style="text-decoration:underline">' + esc(nm) + '</div><div>NIP. ' + esc(s.ttdNip || '-') + '</div></div></div>';
+    '<div class="ttd"><div>' + esc(s.tempat) + ', ' + tglLong(L.tgl) + '</div><div><b>Penyuluh Pertanian Lapangan (PPL)</b></div><div class="sig">' + (ttd ? '<img src="' + ttd + '" alt="">' : '') + '</div><div style="text-decoration:underline;text-decoration-skip-ink:none">' + esc(nm) + '</div><div>NIP. ' + esc(s.ttdNip || '-') + '</div></div></div>';
 }
 function vSuratView() {
   const L = DB.surat.find((x) => x.id === S.id); if (!L) return empty('edit', 'Surat tidak ditemukan');
