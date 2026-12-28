@@ -520,8 +520,8 @@ const owner = (u) => petById(u.ownerId), mgr = (u) => (u.pengelolaId ? petById(u
 
 function unitCard(u) {
   const o = owner(u), m = mgr(u), st = unitStatus(u.id);
-  return '<div class="card tap item" data-a="openAlat" data-id="' + u.id + '"><div class="ph jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + (u.fotoMesin ? '<img data-foto="' + u.fotoMesin + '" alt="">' : '') + '</div><div class="grow stack" style="gap:3px">' +
-    '<div class="sp"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div></div><div class="t2">' + esc(u.jenis) + (jInfo(u.jenis).k === 'pump' ? ' ' + u.inci + '"' : '') + '</div>' +
+  return '<div class="card tap item" data-a="openAlat" data-id="' + u.id + '"><div class="ph jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow stack" style="gap:3px">' +
+    '<div class="sp"><div class="t1">' + esc(u.merk || u.jenis) + '</div></div><div class="t2">' + esc(u.jenis) + (jInfo(u.jenis).k === 'pump' ? ' ' + u.inci + '"' : '') + ' · ' + fmt(num(u.hp)) + ' HP</div>' +
     '<div class="mono" style="font-size:13px;font-weight:700">' + esc(u.mesin) + '</div>' +
     '<div class="t2">' + esc(o ? o.nama : '-') + (m ? ' · dikelola ' + esc(m.nama) : '') + '</div><div>' + badge(st) + '</div></div></div>';
 }
@@ -824,7 +824,7 @@ function vWiz() {
       const L = wizUnits(a.id, W.jenis);
       h += '<div class="sp"><div class="t2">Pilih alat yang diajukan</div><button class="link" data-a="wizAll">Pilih semua</button></div>' + L.map((u) => {
         const nl = false, b = unitBusy(u.id), on = W.sel.includes(u.id), o = owner(u), mm = mgr(u);
-        return '<div class="card tap pick ' + (on ? 'on' : '') + (b || nl ? ' dis' : '') + '" data-a="wizU" data-id="' + u.id + '"><span class="ck">' + (on ? ic('chk') : '') + '</span><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' +
+        return '<div class="card tap pick ' + (on ? 'on' : '') + (b || nl ? ' dis' : '') + '" data-a="wizU" data-id="' + u.id + '"><span class="ck">' + (on ? ic('chk') : '') + '</span><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' +
           '<div class="t2">' + (u.ownerId === a.id ? 'Milik sendiri' + (mm && mm.id !== a.id ? ', dikelola ' + esc(mm.nama) : '') : 'Milik ' + esc(o ? o.nama : '-') + ' · <b>kamu pengelolanya</b>') + '</div>' + (nl ? '<div class="t2" style="color:var(--red);font-weight:700">Luas belum diisi. Lengkapi dulu lewat Data alsintan.</div>' : '') + (b ? '<div class="t2" style="color:var(--red);font-weight:700">Sudah di pengajuan aktif sampai ' + tglId(b.until) + '</div>' : '') + '</div></div>';
       }).join('');
     } else h += '<div class="card t2">Pilih jenis alat dulu.</div>';
@@ -843,7 +843,7 @@ function assumpFields() {
 }
 function wizCalc() {
   const W = S.W;
-  const cards = W.sel.map(unitById).filter(Boolean).map((u) => '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div></div></div>').join('');
+  const cards = W.sel.map(unitById).filter(Boolean).map((u) => '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div></div></div>').join('');
   return cards + '<div class="alert info">' + ic('info') + '<div>Jatah solar ditetapkan oleh dinas. Estimasi kebutuhan dihitung nanti di menu <b>Surat Perpanjangan</b>.</div></div>';
 }
 function startWiz(petaniId, jenis, sel) {
@@ -867,7 +867,7 @@ function vPj() {
   h += pjTimeline(p, st, d);
   if (st === 'Berlaku' && d <= 7 && d >= 0) h += alertBox('warn', 'Barcode berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Minta suket kebutuhan perpanjangan ke PPL.');
   h += '<div class="h3">Alat dalam pengajuan</div>' +
-    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + (u.ownerId !== p.petaniId ? '<div class="t2">Milik ' + esc(owner(u) ? owner(u).nama : '-') + '</div>' : '') + '</div></div>' : ''; }).join('');
+    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + (u.ownerId !== p.petaniId ? '<div class="t2">Milik ' + esc(owner(u) ? owner(u).nama : '-') + '</div>' : '') + '</div></div>' : ''; }).join('');
   h += '<div class="stack">';
   if (st === 'Diusulkan') h += '<button class="btn pri full" data-a="pjTerbit" data-id="' + p.id + '">' + ic('ok') + 'Barcode sudah terbit</button><button class="btn full" data-a="pjTolak" data-id="' + p.id + '">Pengajuan ditolak</button>';
   if (st === 'Berlaku') h += '<button class="btn full" data-a="pjTerbit" data-id="' + p.id + '">Ubah masa berlaku dan jatah</button>';
@@ -1144,7 +1144,7 @@ const Sync = {
     try {
       if (!(await this.first())) { this.setSt('choose'); return; }
       await this.push(); const ch = await this.pull(); await this.pushFotos();
-      const m = this.meta(); m.at = new Date().toISOString(); await Store.set('kv', 'db', DB); this.setSt('ok');
+      const m = this.meta(); m.at = new Date().toISOString(); await Store.set('kv', 'db', DB); this.setSt('ok'); regDevice().catch(() => { });
       if (ch && ['home', 'data', 'pengajuan', 'petani', 'alat', 'pj', 'settings'].includes(S.view) && !$('#ov')) rerender();
       if (manual) toast('Sinkron selesai' + (ch ? ', ada pembaruan dari petugas lain.' : '.'));
     } catch (e) {
@@ -1155,7 +1155,7 @@ const Sync = {
   async upsert(table, rows, conflict) { for (let i = 0; i < rows.length; i += 150) await api('/rest/v1/' + table + '?on_conflict=' + conflict, { method: 'POST', body: rows.slice(i, i + 150), headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } }); },
   async first() {
     const m = this.meta(); if (m.init) return true;
-    const probe = await (await api('/rest/v1/records?select=id&limit=1')).json(), remote = probe.length > 0;
+    const probe = await (await api('/rest/v1/records?select=id&collection=neq.perangkat&limit=1')).json(), remote = probe.length > 0;
     const localHas = DB.petani.length || DB.units.length || DB.pengajuan.length || DB.surat.length;
     if (!remote) { m.init = true; return true; }
     if (!localHas) { COLS.groups.put([]); m.hashes = {}; m.last = ''; m.init = true; return true; }
@@ -1164,7 +1164,7 @@ const Sync = {
     closeSheet(); if (ch === 'no') return false;
     await exportJson();
     if (ch === 'cloud') { COLS.petani.put([]); COLS.units.put([]); COLS.pengajuan.put([]); COLS.surat.put([]); COLS.groups.put([]); m.hashes = {}; m.last = ''; m.init = true; return true; }
-    const rem = await (await api('/rest/v1/records?select=collection,id&deleted=eq.false&limit=100000')).json(), cur = this.local(), dels = rem.filter((x) => !((x.collection + ':' + x.id) in cur)).map((x) => ({ collection: x.collection, id: x.id, data: {}, deleted: true }));
+    const rem = await (await api('/rest/v1/records?select=collection,id&deleted=eq.false&collection=neq.perangkat&limit=100000')).json(), cur = this.local(), dels = rem.filter((x) => !((x.collection + ':' + x.id) in cur)).map((x) => ({ collection: x.collection, id: x.id, data: {}, deleted: true }));
     if (dels.length) await this.upsert('records', dels, 'collection,id'); m.hashes = {}; m.init = true; return true;
   },
   async push() {
@@ -1256,6 +1256,42 @@ window.addEventListener('online', () => Sync.run());
 window.addEventListener('offline', () => Sync.setSt('offline'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) Sync.run(); });
 setInterval(() => { if (!document.hidden) Sync.run(); }, 60000);
+
+/* ===== daftar perangkat yang masuk ===== */
+const devId = () => { let v = ''; try { v = localStorage.getItem('sigap:dev'); if (!v) { v = String(Date.now() * 1000 + Math.floor(Math.random() * 1000)); localStorage.setItem('sigap:dev', v); } } catch (e) { v = v || '1'; } return Number(v); };
+function devName(ua, hint) {
+  ua = ua || ''; let os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : 'Perangkat';
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /SamsungBrowser/.test(ua) ? 'Samsung Browser' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+  return (hint && hint.model ? hint.model + ' · ' : '') + os + ' · ' + br;
+}
+async function regDevice() {
+  if (!cloudOn() || !Auth.s || !navigator.onLine) return;
+  let t = 0; try { t = Number(localStorage.getItem('sigap:devt')) || 0; } catch (e) { }
+  if (Date.now() - t < 30 * 60000) return;
+  let hint = null; try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) hint = await navigator.userAgentData.getHighEntropyValues(['model']); } catch (e) { }
+  const id = devId(), now = new Date().toISOString(); let first = now;
+  try { const j = await (await api('/rest/v1/records?select=data&collection=eq.perangkat&id=eq.' + id)).json(); if (j[0] && j[0].data && j[0].data.first) first = j[0].data.first; } catch (e) { }
+  await Sync.upsert('records', [{ collection: 'perangkat', id, data: { nama: devName(navigator.userAgent, hint), first, last: now, email: Auth.s.email || '' }, deleted: false }], 'collection,id');
+  try { localStorage.setItem('sigap:devt', String(Date.now())); } catch (e) { }
+}
+async function devSheet() {
+  sheet('<div class="h2">Perangkat yang Masuk</div><div class="t2">Memuat...</div>');
+  let rows = []; try { rows = await (await api('/rest/v1/records?select=id,data&collection=eq.perangkat&deleted=eq.false&limit=100')).json(); } catch (e) { sheet('<div class="h2">Perangkat yang Masuk</div>' + alertBox('bad', 'Gagal memuat. Cek internet.') + '<button class="btn full" data-a="closeSheet">Tutup</button>'); return; }
+  const me = devId(); rows.sort((x, y) => String(y.data.last).localeCompare(String(x.data.last)));
+  const fmtT = (v) => v ? new Date(v).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+  const list = rows.map((r) => '<div class="card sp" style="padding:12px 14px;box-shadow:none;background:var(--g0)"><div><div class="t1">' + esc(r.data.nama || 'Perangkat') + (r.id === me ? ' <span class="chip on" style="padding:2px 8px;font-size:11px">Perangkat ini</span>' : '') + '</div><div class="t2">Terakhir aktif ' + fmtT(r.data.last) + '<br>Pertama masuk ' + fmtT(r.data.first) + '</div></div></div>').join('');
+  sheet('<div class="h2">Perangkat yang Masuk</div><div class="t2">' + rows.length + ' perangkat tercatat</div><div class="stack">' + (list || '<div class="t2">Belum ada catatan.</div>') + '</div>' +
+    '<div class="t2" style="font-size:13px">Perangkat tercatat saat masuk dan sinkron. Kalau ada yang tidak Anda kenal atau HP hilang, keluarkan semua perangkat lalu ganti kata sandi di Supabase.</div>' +
+    '<button class="btn dan full" data-a="logoutAll">Keluar dari Semua Perangkat</button><button class="btn full" data-a="closeSheet">Tutup</button>');
+}
+Object.assign(A, {
+  devices: () => devSheet(),
+  logoutAll: async () => {
+    if (!(await ask('Keluar dari semua perangkat?', 'Semua perangkat, termasuk ini, dikeluarkan dan harus masuk lagi. Sesi yang sedang berjalan bisa bertahan sampai sekitar 1 jam. Data tidak terhapus.', 'Keluar semua', true))) return;
+    try { await api('/auth/v1/logout?scope=global', { method: 'POST' }); } catch (e) { toast('Gagal. Cek internet lalu coba lagi.'); return; }
+    Auth.clear(); Sync.setSt('auth'); closeSheet(); render(false, 0); showLogin();
+  }
+});
 
 /* ===== SURAT KETERANGAN KEBUTUHAN PERPANJANGAN BBM ===== */
 const BLN_F = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -1594,7 +1630,7 @@ function fJ(n) { n = Number(n) || 0; return fmt(n, n % 1 ? 1 : 0); }
 const SETMODE = 'list';
 function setGroups() {
   const s = DB.set, fd = String(s.fd || 0.157).replace('.', ',');
-  const acctBody = () => cloudOn() ? '<dl class="kv"><dt>Akun</dt><dd>' + esc(Auth.s ? Auth.s.email : 'Belum masuk') + '</dd><dt>Status</dt><dd>' + (Sync.st === 'ok' ? 'Tersinkron' : Sync.st === 'offline' ? 'Offline' : Sync.st === 'err' ? 'Gagal: ' + esc(Sync.msg) : Sync.st === 'syncing' ? 'Menyinkronkan' : 'Siap') + '</dd><dt>Menunggu kirim</dt><dd>' + Sync.pending() + ' perubahan</dd><dt>Terakhir sinkron</dt><dd>' + (DB.sync && DB.sync.at ? new Date(DB.sync.at).toLocaleString('id-ID') : '-') + '</dd></dl><button class="btn pri full" data-a="syncNow">Sinkronkan sekarang</button><button class="btn full" data-a="logout">Keluar akun</button>'
+  const acctBody = () => cloudOn() ? '<dl class="kv"><dt>Akun</dt><dd>' + esc(Auth.s ? Auth.s.email : 'Belum masuk') + '</dd><dt>Status</dt><dd>' + (Sync.st === 'ok' ? 'Tersinkron' : Sync.st === 'offline' ? 'Offline' : Sync.st === 'err' ? 'Gagal: ' + esc(Sync.msg) : Sync.st === 'syncing' ? 'Menyinkronkan' : 'Siap') + '</dd><dt>Menunggu kirim</dt><dd>' + Sync.pending() + ' perubahan</dd><dt>Terakhir sinkron</dt><dd>' + (DB.sync && DB.sync.at ? new Date(DB.sync.at).toLocaleString('id-ID') : '-') + '</dd></dl><button class="btn pri full" data-a="syncNow">Sinkronkan sekarang</button><button class="btn full" data-a="devices">Perangkat yang masuk</button><button class="btn full" data-a="logout">Keluar akun</button>'
     : '<div class="alert info">' + ic('info') + '<div>Mode data lokal. Isi <b>config.js</b> dengan alamat dan kunci Supabase untuk data bersama antar petugas.</div></div>';
   const dataBody = () => '<div class="t2">Data tersimpan di perangkat ini saja. Simpan cadangan berkala, terutama sebelum mengganti HP atau membersihkan browser.' + (DB.lastBackup ? ' Cadangan terakhir: ' + tglId(DB.lastBackup) + '.' : '') + '</div><button class="btn pri full" data-a="exportJson">' + ic('dl') + 'Simpan cadangan (JSON + foto)</button><button class="btn full" data-a="importJson">' + ic('ul') + 'Pulihkan dari cadangan</button><button class="btn full" data-a="exportCsv">' + ic('dl') + 'Unduh daftar alat (CSV untuk Excel)</button>';
   const dangerBody = () => '<div class="alert warn">' + ic('warn') + '<div>Tindakan di sini menghapus data. Simpan cadangan dulu.</div></div>' + (DB.petani.length ? '' : '<button class="btn full" data-a="demo">Muat data contoh</button>') + '<button class="btn dan full" data-a="wipe">' + ic('trash') + 'Hapus semua data</button>';
