@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.6 · 29 Des 09.00';
+const APP_VER = 'v1.7 · 29 Des 10.30';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -844,7 +844,7 @@ function vWiz() {
       '<div class="abar"><button class="btn pri full ' + (W.sel.length ? '' : 'off') + '" data-a="wizNext">Lanjut (' + W.sel.length + ')</button></div>';
   } else if (W.step === 2) {
     h += '<div class="h2">Diajukan atas nama siapa?</div><div class="t2">Satu NIK hanya bisa mengajukan sekali dalam sebulan. NIK yang masih aktif tidak bisa dipilih. Satu alat sebaiknya hanya diajukan satu orang.</div>' + searchBox('qw2', 'Cari nama atau NIK', 'qWiz2', S.q.wiz2 || '') + '<div class="stack" id="wlist">' + wizPetList() + '</div>' +
-      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Petani belum ada? Tambah data</button></div><div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div></div>';
+      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Belum terdata? Tambah pengelola</button></div><div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div></div>';
   } else {
     const a = petById(W.petaniId);
     h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + ' · ' + esc(W.jenis) + ' · ' + W.sel.length + ' alat</div></div></div>' +
@@ -1038,6 +1038,14 @@ function grpInfo(id) {
     '<div class="fld"><label class="lbl">Alat yang melayani (' + us.length + ')</label><div class="stack">' + (unitRows || '<div class="t2">Belum ada alat.</div>') + '</div></div>' +
     '<div class="row"><button class="btn grow" data-a="closeSheet">Tutup</button><button class="btn pri grow" data-a="grpEditForm" data-id="' + id + '">' + ic('edit') + 'Ubah</button></div>');
 }
+function pengSheet() {
+  const gs = DB.groups.slice().sort((a, b) => (a.desa + a.nama).localeCompare(b.desa + b.nama)), cur = S.SH && S.SH.kind === 'peng' ? S.SH : { kind: 'peng', nama: '', nik: '', poktanId: '0', desa: '' };
+  S.SH = cur; const g = Number(cur.poktanId) ? grpById(Number(cur.poktanId)) : null; if (g) cur.desa = g.desa; else if (!cur.desa) cur.desa = desaList()[0] || '';
+  sheet('<div class="h2">Tambah pengelola</div><div class="t2">Cukup data pengaju. Data alat dan peruntukannya sudah tercatat.</div>' + fld('Nama', inp('SH.nama', { cap: 1 })) + fld('NIK', inp('SH.nik', { ph: '16 digit', im: 'numeric', mono: 1 })) +
+    fld('Kelompok tani', selectM('SH.poktanId', [{ v: '0', l: 'Belum tergabung' }].concat(gs.map((x) => ({ v: String(x.id), l: x.nama + ' (Desa ' + x.desa + ')' }))))) +
+    (g ? '' : fld('Desa', '<input class="inp" list="dl-desa" data-m="SH.desa" value="' + esc(cur.desa) + '"><datalist id="dl-desa">' + desaList().map((d) => '<option value="' + esc(d) + '">').join('') + '</datalist>')) +
+    '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="pengSave">Simpan</button></div>');
+}
 function grpSheet(id) {
   const g = id ? grpById(id) : null; S.SH = { id: id || 0, desa: g ? g.desa : desaList()[0] || '', nama: g ? g.nama : '', luas: g ? g.luas : '' };
   sheet('<div class="h2">' + (g ? 'Ubah poktan' : 'Tambah poktan') + '</div>' + fld('Desa', '<input class="inp" list="dl-desa" data-m="SH.desa" value="' + esc(S.SH.desa) + '"><datalist id="dl-desa">' + desaList().map((d) => '<option value="' + esc(d) + '">').join('') + '</datalist>') +
@@ -1121,11 +1129,19 @@ const A = {
   wizNext: () => { const W = S.W; if (W.step === 1) { if (!W.sel.length) return; const f = unitById(W.sel[0]); W.jenis = f.jenis; if (!W.petaniId) { const c = []; W.sel.map(unitById).forEach((u) => { [mgr(u), owner(u)].forEach((p) => { if (p) c.push(p); }); }); const e = c.find((p) => p.nik && !activeForNik(p.id)); if (e) W.petaniId = e.id; } S.q.wiz2 = ''; } else if (W.step === 2 && !W.petaniId) return; W.step++; render(true); },
   wizPrev: () => { if (S.W.step === 1) return A.back(); S.W.step--; render(true); },
   wizU: (d) => { const id = Number(d.id), u = unitById(id), W = S.W, s = W.sel, i = s.indexOf(id); if (!u) return; if (i < 0 && W.jenis && u.jenis !== W.jenis) return toast('Satu pengajuan hanya untuk satu jenis alat.'); if (i >= 0) s.splice(i, 1); else s.push(id); W.jenis = s.length ? unitById(s[0]).jenis : ''; rerender(); },
-  newOwnerFromWiz: () => { S.stack = S.stack.filter((x) => x.view !== 'wiz'); openForm({ ownerNew: true }); },
+  newOwnerFromWiz: () => pengSheet(),
+  pengSave: async () => {
+    const s = S.SH, nik = String(s.nik || '').replace(/\D/g, ''), g = Number(s.poktanId) ? grpById(Number(s.poktanId)) : null, desa = g ? g.desa : String(s.desa || '').trim();
+    if (!s.nama.trim()) return toast('Isi nama dulu.'); if (nik.length !== 16) return toast('NIK harus 16 digit.');
+    const dup = DB.petani.find((p) => p.nik === nik); if (dup) return toast('NIK sudah dipakai ' + dup.nama + '.'); if (!desa) return toast('Pilih kelompok tani atau isi desa.');
+    const id = nid(); DB.petani.push({ id, tipe: 'petani', poktanId: g ? g.id : 0, nama: namaCap(s.nama), nik, hp: '', desa, dusun: '', ktp: '' });
+    await saveNow(); closeSheet(); S.W.petaniId = id; S.q.wiz2 = ''; rerender(); toast('Pengelola ditambahkan.');
+  },
   wizSubmit: async () => {
     const W = S.W; if (activeForNik(W.petaniId)) return toast('NIK ini sudah punya pengajuan aktif.'); if (!W.sel.length) return;
     const items = W.sel.map((id) => ({ uid: id })), liter = 0, t = todayISO();
     const ext = DB.pengajuan.some((p) => p.petaniId === W.petaniId && p.jenis === W.jenis && p.status !== 'Ditolak');
+    W.sel.forEach((uid) => { const u = unitById(uid); if (u && u.ownerId !== W.petaniId && !u.pengelolaId && !u.pengelolaNama) u.pengelolaId = W.petaniId; });
     const id = nid(); DB.pengajuan.push({ id, petaniId: W.petaniId, jenis: W.jenis, unitIds: W.sel.slice(), items, tgl: t, until: addDays(t, 30), status: 'Diusulkan', liter, ext, catatan: '' });
     await saveNow(); S.W = null; S.stack = []; S.view = 'pj'; S.id = id; render(true); toast('Pengajuan tercatat. Status: Diusulkan.');
   },
@@ -1155,6 +1171,7 @@ function onField(e) {
   const t = e.target, p = t.dataset && t.dataset.m; if (!p || t.dataset.a) return;
   let v = t.value; if (t.dataset.n === '1') v = Number(v); else if (t.dataset.n === 'f') v = num(v);
   setP(S, p, v);
+  if (p === 'SH.poktanId' && S.SH && S.SH.kind === 'peng') { pengSheet(); return; }
   if (/^(F\.pf|PE)\.desa$/.test(p)) { const root = p.slice(0, -5), P = getP(S, root), g = P.poktanId ? grpById(Number(P.poktanId)) : null; if (g && g.desa !== v) P.poktanId = 0; rerender(); return; }
   if (p.startsWith('DB.') && !(S.view === 'setSub' && p.startsWith('DB.set'))) save();
   if (t.dataset.l && LIVE[t.dataset.l]) LIVE[t.dataset.l](v);
