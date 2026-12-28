@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.2 · 28 Des 17.50';
+const APP_VER = 'v1.3 · 28 Des 18.40';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -948,6 +948,47 @@ async function readExifGps(file) {
   } catch (e) { }
   return null;
 }
+/* ===== baca koordinat yang tercetak di foto (OCR, hanya saat online) ===== */
+let _tess = null;
+function loadTess() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  return _tess || (_tess = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload = () => res(window.Tesseract); s.onerror = () => { _tess = null; rej(new Error('tess')); }; document.head.appendChild(s); }));
+}
+function parseStampGps(t) {
+  const re = /(-?\d{1,3}[.,]\d{4,8})((?:[^\d\-]|5(?!\d)){0,4})/g, a = []; let m;
+  while ((m = re.exec(String(t || ''))) && a.length < 8) a.push({ neg: m[1][0] === '-', n: Math.abs(parseFloat(m[1].replace(',', '.'))), s: m[2].toUpperCase() });
+  for (let i = 0; i < a.length - 1; i++) {
+    let lat = a[i].n, lng = a[i + 1].n;
+    if (a[i].neg || /[S5$]/.test(a[i].s)) lat = -lat; if (a[i + 1].neg || /W/.test(a[i + 1].s)) lng = -lng;
+    if (lat > -11.5 && lat < 6.5 && lng > 94 && lng < 142) return { lat, lng };
+  }
+  return null;
+}
+async function stampCanvas(file, crop, th) {
+  const c0 = await shrinkImg(file, 1600), sy = crop ? Math.floor(c0.height * 0.66) : 0, sw = crop ? Math.floor(c0.width * 0.64) : c0.width, sh = c0.height - sy, k = crop ? 2 : 1;
+  const c = document.createElement('canvas'); c.width = sw * k; c.height = sh * k; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c0, 0, sy, sw, sh, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const v = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2] > th ? 0 : 255; p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255; }
+  x.putImageData(d, 0, 0); return c;
+}
+async function ocrGps(file) {
+  const T = await loadTess(), w = await T.createWorker('eng', 1, { langPath: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int', logger: () => { } });
+  try {
+    for (const [crop, th] of [[true, 210], [true, 190], [true, 230], [false, 210]]) {
+      const r = await w.recognize(await stampCanvas(file, crop, th)), g = parseStampGps(r.data.text); if (g) return g;
+    }
+  } finally { try { await w.terminate(); } catch (e) { } }
+  return null;
+}
+async function ocrFill(f) {
+  if (!navigator.onLine) return toast('Foto ini tidak membawa koordinat. Tekan tombol pin atau ketik manual.');
+  if (S._ocr) return; S._ocr = 1; toast('Membaca koordinat dari tulisan di foto...');
+  let g = null; try { g = await Promise.race([ocrGps(f), new Promise((r) => setTimeout(() => r(null), 90000))]); } catch (e) { }
+  S._ocr = 0; if (!S.F || String(S.F.u.gps || '').trim()) return;
+  if (!g) return toast('Koordinat tidak terbaca di foto. Tekan tombol pin atau ketik manual.');
+  const tt = g.lat.toFixed(5) + ', ' + g.lng.toFixed(5); setP(S, 'F.u.gps', tt); const ge = document.querySelector('input[data-m="F.u.gps"]'); if (ge) ge.value = tt; updLive();
+  toast('Koordinat terbaca dari tulisan di foto. Periksa lagi, boleh diubah.');
+}
 function gpsNow(path) {
   if (!navigator.geolocation) return toast('Perangkat ini tidak mendukung GPS. Ketik koordinat manual.');
   toast('Mengambil lokasi...');
@@ -1091,7 +1132,7 @@ function onField(e) {
   if (t.dataset.l && LIVE[t.dataset.l]) LIVE[t.dataset.l](v);
   else if (S.view === 'form' || S.view === 'petaniEdit') updLive();
 }
-document.addEventListener('input', (e) => { const l = e.target.dataset && e.target.dataset.l; if (l && !e.target.dataset.m && LIVE[l]) LIVE[l](e.target.value); else onField(e); });
+document.addEventListener('input', (e) => { const t0 = e.target; if (t0 && t0.dataset && t0.dataset.cap && typeof t0.value === 'string') { const nv = firstCap(t0.value); if (nv !== t0.value) { const a = t0.selectionStart, b = t0.selectionEnd; t0.value = nv; try { t0.setSelectionRange(a, b); } catch (er) { } } } const l = e.target.dataset && e.target.dataset.l; if (l && !e.target.dataset.m && LIVE[l]) LIVE[l](e.target.value); else onField(e); });
 document.addEventListener('focusout', (e) => {
   const t = e.target; if (!t || !t.dataset || !t.dataset.cap || !t.dataset.m) return;
   const v = t.dataset.cap === '1' ? namaCap(t.value) : firstCap(t.value); if (v !== t.value) { t.value = v; setP(S, t.dataset.m, v); }
@@ -1109,7 +1150,7 @@ async function boot() {
       let gx = null, gset = false; if (S.F && /foto(Mesin|Alat)$/.test(p)) { gx = await readExifGps(f); if (gx && !String(S.F.u.gps || '').trim()) { const tt = gx.lat.toFixed(5) + ', ' + gx.lng.toFixed(5); setP(S, 'F.u.gps', tt); const ge = document.querySelector('input[data-m="F.u.gps"]'); if (ge) ge.value = tt; gset = true; } }
       const g = S.F && parseGps(S.F.u.gps), data = await shrink(f, st ? 'Siap Tani · {t}' + (g ? ' · ' + g.text : '') : '');
       setP(S, p, await putFoto(data)); const w = $('#capw-' + p.replace(/\./g, '-')); if (w) w.outerHTML = capHtml(p, p.endsWith('fotoMesin') ? 'Foto nomor mesin' : p.endsWith('fotoAlat') ? 'Foto alat' : p.endsWith('ktp') ? 'Foto KTP (opsional)' : 'Foto', st); hydrate(); updLive();
-      if (gset) toast('Koordinat terbaca dari foto. Boleh diubah kalau kurang pas.'); else if (!gx && S.F && p.endsWith('fotoMesin') && !String(S.F.u.gps || '').trim()) toast('Foto ini tidak membawa koordinat. Tekan tombol pin atau ketik manual.');
+      if (gset) toast('Koordinat terbaca dari foto. Boleh diubah kalau kurang pas.'); else if (!gx && S.F && /foto(Mesin|Alat)$/.test(p) && !String(S.F.u.gps || '').trim()) ocrFill(f);
     } catch (err) { toast('Foto gagal diproses. Coba lagi.'); }
   });
   const fj = document.createElement('input'); fj.type = 'file'; fj.accept = '.json,application/json'; fj.id = 'fileJson'; fj.hidden = true; document.body.appendChild(fj);
@@ -1352,12 +1393,12 @@ function unitsInfo(us) {
 function setDesaSF(F, desa) { F.desa = desa; F.kode = kodeOf(desa); F.jabatan = 'PPL Desa ' + desa; F.urut = nextUrut(F.kode, F.tgl.slice(0, 4), F.id); }
 function fillSF(F, pe, us, liter) {
   const inf = unitsInfo(us), j = us.length ? jInfo(us[0].jenis) : JENIS[0];
-  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = namaCap(pe.nama.replace(/\s*\(contoh\)\s*/i, '')); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; F.kelompok = inf.names[0] || ''; F.lokasi = joinDan(inf.names);
+  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = namaCap(pe.nama.replace(/\s*\(contoh\)\s*/i, '')); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; const pk = pe.poktanId ? grpById(Number(pe.poktanId)) : null, ids = []; us.forEach((u) => (u.kel || []).forEach((id) => { if (!ids.includes(id)) ids.push(id); })); if (!ids.length && pk) ids.push(pk.id); F.lokSel = ids; F.kelompok = pk ? pk.nama : (inf.names[0] || ''); F.lokasi = joinDan(ids.map(grpById).filter(Boolean).map((g) => g.nama));
   F.luas = inf.luas ? String(Math.round(inf.luas * 100) / 100).replace('.', ',') : ''; F.jenis = JLABEL[j.v] || F.jenis; F.jumlah = String(us.length || 1); F.liter = String(liter != null ? liter : inf.liter); F.kegiatan = KEG[j.k];
   setDesaSF(F, pe.desa);
 }
 function newSF(o) {
-  const t = todayISO(), F = { id: 0, pengajuanId: 0, petaniId: 0, tgl: t, desa: desaList()[0] || '', kode: '', urut: 1, jabatan: '', nama: '', nik: '', kelompok: '', alamat: '', lokasi: '', luas: '', jenis: JLABEL['Pompa air'], jumlah: '1', liter: '', jam: String(DB.set.jam || 12), hari: String(DB.set.hariD || 12), kegiatan: KEG.pump, ttdMode: 'kosong' };
+  const t = todayISO(), F = { id: 0, pengajuanId: 0, petaniId: 0, tgl: t, desa: desaList()[0] || '', kode: '', urut: 1, jabatan: '', nama: '', nik: '', kelompok: '', alamat: '', lokasi: '', lokSel: [], luas: '', jenis: JLABEL['Pompa air'], jumlah: '1', liter: '', jam: String(DB.set.jam || 12), hari: String(DB.set.hariD || 12), kegiatan: KEG.pump, ttdMode: 'kosong' };
   setDesaSF(F, F.desa);
   if (o && o.pj) { const p = o.pj, pe = petById(p.petaniId), us = p.unitIds.map(unitById).filter(Boolean); F.pengajuanId = p.id; if (pe) fillSF(F, pe, us); }
   return F;
@@ -1385,12 +1426,13 @@ function sfSources() {
 function vSuratForm() {
   const F = S.SF, pets = DB.petani.slice().sort((a, b) => a.nama.localeCompare(b.nama)), hasTtd = !!DB.set.ttd, ds = desaList();
   const f = (k, l, o) => fld(l, inp('SF.' + k, Object.assign({ l: 'sfLive' }, o || {})));
+  const grpList = DB.groups.filter((g) => g.desa === F.desa || (F.lokSel || []).includes(g.id) || g.nama === F.kelompok).sort((a, b) => a.nama.localeCompare(b.nama, 'id', { numeric: true }));
   return '<div class="sec"><div class="h3"><i>1</i>Nomor dan tanggal</div><div class="fld"><label class="lbl">Desa binaan</label><div class="wrapc">' + ds.map((d) => '<button type="button" class="chip ' + (F.desa === d ? 'on' : '') + '" data-a="sfDesa" data-v="' + esc(d) + '">' + esc(d) + '</button>').join('') + '</div></div>' +
     fld('Nomor urut', inp('SF.urut', { im: 'numeric', n: '1', l: 'sfLive' }), 'Terisi otomatis dari surat sebelumnya. Ubah kalau sudah ada surat yang dibuat di luar aplikasi.') +
     '<div class="fld"><label class="lbl">Nomor surat</label><div class="mono" id="sfNomor" style="font-weight:800">' + esc(nomorOf(Object.assign({}, F, { tahun: F.tgl.slice(0, 4) }))) + '</div></div>' +
     fld('Tanggal surat', '<input class="inp" type="date" data-m="SF.tgl" data-l="sfLive" value="' + F.tgl + '">') + '</div>' +
     '<div class="sec"><div class="h3"><i>2</i>Data pemohon</div>' + fld('Isi otomatis dari petani', selectM('SF.petaniId', [{ v: 0, l: 'Pilih petani...' }].concat(pets.map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }).replace('data-m="SF.petaniId"', 'data-m="SF.petaniId" data-l="sfPetani"')) +
-    f('nama', 'Nama pemohon') + f('nik', 'NIK', { im: 'numeric', mono: 1 }) + f('kelompok', 'Nama kelompok tani') + f('alamat', 'Alamat pemohon') + f('lokasi', 'Lokasi lahan pertanian', { ph: 'Contoh: Sanghyang Seri III dan Sanghyang Seri VI' }) + f('luas', 'Luas lahan (ha)', { im: 'decimal' }) + '</div>' +
+    f('nama', 'Nama pemohon') + f('nik', 'NIK', { im: 'numeric', mono: 1 }) + fld('Nama kelompok tani', selectM('SF.kelompok', [{ v: '', l: 'Pilih kelompok...' }].concat(grpList.map((g) => ({ v: g.nama, l: g.nama }))).concat(F.kelompok && !grpList.some((g) => g.nama === F.kelompok) ? [{ v: F.kelompok, l: F.kelompok }] : []))) + f('alamat', 'Alamat pemohon') + '<div class="fld"><label class="lbl">Lokasi lahan pertanian</label>' + (grpList.length ? '<div class="wrapc">' + grpList.map((g) => '<button type="button" class="chip s ' + ((F.lokSel || []).includes(g.id) ? 'on' : '') + '" data-a="sfLok" data-id="' + g.id + '">' + esc(g.nama) + '</button>').join('') + '</div>' : '<div class="t2">Belum ada kelompok tani untuk desa ini. Tambah di tab Data, bagian Poktan.</div>') + '<div style="margin-top:8px">' + inp('SF.lokasi', { l: 'sfLive', ph: 'Terisi dari pilihan di atas' }) + '</div></div>' + f('luas', 'Luas lahan (ha)', { im: 'decimal' }) + '</div>' +
     '<div class="sec"><div class="h3"><i>3</i>Alsintan dan kebutuhan BBM</div><div class="fld"><label class="lbl">Jenis alsintan</label><div class="wrapc">' + JENIS.map((j) => '<button type="button" class="chip s ' + (F.jenis === JLABEL[j.v] ? 'on' : '') + '" data-a="sfJenis" data-v="' + j.v + '">' + JLABEL[j.v] + '</button>').join('') + '</div></div>' +
     f('jumlah', 'Jumlah unit', { im: 'numeric' }) + f('jam', 'Jam kerja alat per hari', { im: 'decimal', l: 'sfJam' }) + f('hari', 'Hari kerja per bulan', { im: 'decimal', l: 'sfJam' }) + f('liter', 'Estimasi kebutuhan BBM (liter per bulan)', { im: 'decimal' }) + '<div id="sfCalc">' + sfCalcBox() + '</div>' + fld('Kegiatan', selectM('SF.kegiatan', [...new Set(['Pengairan (Pompanisasi)', 'Pengolahan Lahan', 'Panen', F.kegiatan].filter(Boolean))].map((v) => ({ v, l: v })))) + '</div>' +
     '<div class="sec"><div class="h3"><i>4</i>Penandatangan</div><div class="t2">' + (DB.set.ttdNama ? esc(DB.set.ttdNama) + ' · NIP ' + esc(DB.set.ttdNip) : 'Nama dan NIP belum diisi. Isi di menu <b>Pengaturan</b> bagian Surat keterangan.') + '</div>' + f('jabatan', 'Jabatan') +
@@ -1416,8 +1458,8 @@ function sfSave() {
 const LETTER_CSS = '.lt{width:794px;min-height:1122px;box-sizing:border-box;padding:44px 72px 36px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,"Liberation Serif",serif}.lt *{box-sizing:border-box}' +
   '.lt .kop{display:flex;align-items:center;gap:14px;min-height:88px}.lt .kop img{width:88px;height:88px;object-fit:contain;flex:none}.lt .kt{flex:1;text-align:center;line-height:1.3}.lt .k1{font-size:21px;font-weight:700}.lt .k2{font-size:16px;font-weight:700}.lt .k3{font-size:14px;font-style:italic}' +
   '.lt .gar{border-top:4px solid #000;border-bottom:1.5px solid #000;height:7px;margin:8px 0 20px}.lt h2{font-size:17px;text-align:center;margin:0;text-decoration:underline;font-weight:700}.lt .no{text-align:center;margin:2px 0 16px}' +
-  '.lt table.f{border-collapse:collapse;margin:4px 0 8px 14px;width:calc(100% - 14px)}.lt td{vertical-align:top;padding:1.5px 0}.lt td.a{width:178px}.lt td.b{width:14px}' +
-  '.lt p{text-align:justify;margin:8px 0}.lt p.i{text-indent:34px}.lt .ttd{margin:16px 0 0 auto;width:310px;page-break-inside:avoid;break-inside:avoid}.lt .sig{height:84px;display:flex;align-items:center}.lt .sig img{max-height:84px;max-width:220px}';
+  '.lt table.f{border-collapse:collapse;margin:4px 0 8px 14px;width:calc(100% - 14px)}.lt td{vertical-align:top;padding:1.5px 0}.lt td.a{width:206px;white-space:nowrap}.lt td.b{width:14px}' +
+  '.lt p{text-align:justify;margin:8px 0}.lt p.i{text-indent:34px}.lt .ttd{margin:14px 0 0 auto;width:fit-content;text-align:center;page-break-inside:avoid;break-inside:avoid}.lt .sig{height:70px;justify-content:center;display:flex;align-items:center}.lt .sig img{max-height:84px;max-width:220px}';
 function letterInner(L, logo, ttd) {
   const s = DB.set, row = (a, b) => '<tr><td class="a">' + a + '</td><td class="b">:</td><td>' + b + '</td></tr>', nm = s.ttdNama || '(nama penandatangan)';
   return '<div class="lt"><div class="kop">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div class="kt"><div class="k1">' + esc(s.kop1) + '</div><div class="k2">' + esc(s.kop2) + '</div><div class="k3">' + esc(s.kop3) + '</div></div></div><div class="gar"></div>' +
@@ -1464,6 +1506,7 @@ Object.assign(A, {
   sfFromPj: (d) => { closeSheet(); const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SF = newSF({ pj: p }); S.stack = S.stack.filter((x) => x.view !== 'suratForm'); go('suratForm'); },
   sfManual: () => { closeSheet(); S.SF = newSF(); go('suratForm'); },
   sfDesa: (d) => { setDesaSF(S.SF, d.v); rerender(); },
+  sfLok: (d, t) => { const F = S.SF, id = Number(d.id); F.lokSel = F.lokSel || []; const i = F.lokSel.indexOf(id); if (i >= 0) F.lokSel.splice(i, 1); else F.lokSel.push(id); F.lokasi = joinDan(F.lokSel.map(grpById).filter(Boolean).map((g) => g.nama)); if (t && t.classList) t.classList.toggle('on', F.lokSel.includes(id)); const e = document.querySelector('input[data-m="SF.lokasi"]'); if (e) e.value = F.lokasi; },
   sfJenis: (d) => { const j = jInfo(d.v); S.SF.jenis = JLABEL[d.v]; S.SF.kegiatan = KEG[j.k]; rerender(); },
   sfSave, openSurat: (d) => go('suratView', { id: Number(d.id) }),
   sfEdit: (d) => { S.SF = JSON.parse(JSON.stringify(DB.surat.find((x) => x.id === Number(d.id)))); go('suratForm'); },
