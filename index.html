@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.1 · 28 Des 14.30';
+const APP_VER = 'v1.2 · 28 Des 17.50';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -399,8 +399,10 @@ const desaList = () => [...new Set(DB.groups.map((g) => g.desa))];
 const kelTotal = (u) => (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luasBulan));
 const haIn = (u, gid) => { const k = u.kel || []; if (k.length < 2) return kelTotal(u); const v = u.kelLuas && u.kelLuas[gid]; return v !== undefined && String(v).trim() !== '' ? num(v) : kelTotal(u) / k.length; };
 /* nama orang/tempat: huruf awal tiap kata kapital. Kata yang semuanya kapital jadi Title, kata campuran (M.Si, S.P.) dibiarkan */
+const firstCap = (s) => String(s || '').replace(/(^|[\s(])(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase());
 const namaCap = (s) => String(s || '').replace(/\s+/g, ' ').trim().split(' ').map((w) => {
   if (!w) return w;
+  if (/^(X{0,2})(IX|IV|V?I{0,3})$/.test(w)) return w;
   if (w.includes('.') || /[a-z][A-Z]/.test(w)) return w.charAt(0).toUpperCase() + w.slice(1);
   return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 }).join(' ');
@@ -662,7 +664,7 @@ function newForm(o) {
     u: { jenis: o.jenis || 'Pompa air', ownerId: o.ownerId || 0, pengelolaId: 0, pengelolaNama: '', mesin: '', rangka: '', merk: '', hp: '', bbm: 'Solar', inci: 6, kel: [], kelLuas: {}, sumber: 'Sungai', gpsAir: '', luasP: '', panjang: '', tinggi: '', impl: 'Rotari', luasBulan: '', gps: '', fotoMesin: '', fotoAlat: '', catatan: '' }
   };
 }
-const inp = (path, o) => { o = o || {}; return '<input class="inp' + (o.mono ? ' mono' : '') + '" data-m="' + path + '"' + (o.l ? ' data-l="' + o.l + '"' : '') + (o.n ? ' data-n="' + o.n + '"' : '') + ' value="' + esc(getP(S, path)) + '" placeholder="' + esc(o.ph || '') + '" type="' + (o.type || 'text') + '"' + (o.im ? ' inputmode="' + o.im + '"' : '') + ' autocomplete="off"' + (o.cap ? ' autocapitalize="words" data-cap="1"' : '') + (o.up ? ' style="text-transform:uppercase"' : '') + '>'; };
+const inp = (path, o) => { o = o || {}; const capMode = o.cap ? '1' : (o.up || o.mono || o.im || (o.type && o.type !== 'text') || /\.(nik|kode|kodeBpp|ttdNip|ttdNama|kop[123]|unit)$|\.kode\./.test(path) || o.cap === 0) ? '' : '2'; return '<input class="inp' + (o.mono ? ' mono' : '') + '" data-m="' + path + '"' + (o.l ? ' data-l="' + o.l + '"' : '') + (o.n ? ' data-n="' + o.n + '"' : '') + ' value="' + esc(getP(S, path)) + '" placeholder="' + esc(o.ph || '') + '" type="' + (o.type || 'text') + '"' + (o.im ? ' inputmode="' + o.im + '"' : '') + ' autocomplete="off"' + (capMode ? ' autocapitalize="words" data-cap="' + capMode + '"' : '') + (o.up ? ' style="text-transform:uppercase"' : '') + '>'; };
 const fld = (l, inner, hint) => '<div class="fld"><label class="lbl">' + l + '</label>' + inner + (hint ? '<div class="mut" style="margin-top:5px">' + hint + '</div>' : '') + '</div>';
 const chip = (path, val, label, o) => { o = o || {}; const on = String(getP(S, path)) === String(val); return '<button type="button" class="chip ' + (on ? 'on' : '') + '" data-a="chip" data-m="' + path + '" data-v="' + esc(val) + '"' + (o.n ? ' data-n="1"' : '') + (o.r ? ' data-r="1"' : '') + '>' + esc(label) + '</button>'; };
 const selectM = (path, opts, o) => { o = o || {}; const cur = String(getP(S, path)); return '<select class="inp" data-m="' + path + '"' + (o.n ? ' data-n="1"' : '') + '>' + opts.map((x) => '<option value="' + esc(x.v) + '"' + (String(x.v) === cur ? ' selected' : '') + '>' + esc(x.l) + '</option>').join('') + '</select>'; };
@@ -735,7 +737,7 @@ function vForm() {
     '<div id="kelSplit">' + kelSplitBox(u) + '</div>' +
     ((F.ownerNew ? isUsaha(F.pf) : isUsaha(petById(u.ownerId))) ? fld('Nama pengelola (opsional)', inp('F.u.pengelolaNama', { ph: 'Orang yang mengoperasikan atau mengelola alat', l: 'live', cap: 1 }), 'Isi nama pengelola alat milik pengusaha ini.') : '') +
     fld('Pengelola Terdata (opsional)', selectM('F.u.pengelolaId', [{ v: 0, l: 'Tidak ada, dikelola pemilik' }].concat(pets.filter((p) => !(F.ownerNew ? false : p.id === u.ownerId)).map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }), 'Pilih kalau pengelolanya sudah terdata sebagai petani. Dia yang akan mengajukan barcode.') +
-    fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan">' + esc(u.catatan) + '</textarea>') + '</div>';
+    fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan" autocapitalize="words" data-cap="2">' + esc(u.catatan) + '</textarea>') + '</div>';
   h += '<div class="stack"><div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button></div>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lainnya</button>') + '</div>';
   return h;
 }
@@ -921,6 +923,31 @@ async function shrink(file, stamp) {
   if (stamp) { const fs = Math.max(13, Math.round(w / 38)), d = new Date(); x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, h - fs * 1.9, w, fs * 1.9); x.fillStyle = '#fff'; x.font = '600 ' + fs + 'px sans-serif'; x.textBaseline = 'middle'; x.fillText(stamp.replace('{t}', tglId(todayISO()) + ' ' + pad(d.getHours()) + '.' + pad(d.getMinutes())), fs * 0.6, h - fs * 0.95); }
   return c.toDataURL('image/jpeg', 0.72);
 }
+/* ===== koordinat dari foto (EXIF GPS, khusus JPEG) ===== */
+function gpsFromTiff(v, t) {
+  const le = v.getUint16(t) === 0x4949, u16 = (p) => v.getUint16(p, le), u32 = (p) => v.getUint32(p, le);
+  const ifd = (off) => { const n = u16(t + off), r = {}; for (let i = 0; i < n; i++) { const e = t + off + 2 + i * 12; r[u16(e)] = { val: e + 8 }; } return r; };
+  const i0 = ifd(u32(t + 4)); if (!i0[0x8825]) return null;
+  const g = ifd(u32(i0[0x8825].val)); if (!g[2] || !g[4]) return null;
+  const rat = (e) => { const p = t + u32(e.val); let s = 0; for (let i = 0; i < 3; i++) { const d = u32(p + i * 8 + 4); s += (d ? u32(p + i * 8) / d : 0) / Math.pow(60, i); } return s; };
+  let lat = rat(g[2]), lng = rat(g[4]);
+  if (g[1] && String.fromCharCode(v.getUint8(g[1].val)) === 'S') lat = -lat;
+  if (g[3] && String.fromCharCode(v.getUint8(g[3].val)) === 'W') lng = -lng;
+  if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat, lng };
+}
+async function readExifGps(file) {
+  try {
+    const v = new DataView(await file.slice(0, 262144).arrayBuffer()); if (v.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while (o + 4 < v.byteLength) {
+      const mk = v.getUint16(o), len = v.getUint16(o + 2);
+      if (mk === 0xFFE1 && v.getUint32(o + 4) === 0x45786966) return gpsFromTiff(v, o + 10);
+      if ((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA) break; o += 2 + len;
+    }
+  } catch (e) { }
+  return null;
+}
 function gpsNow(path) {
   if (!navigator.geolocation) return toast('Perangkat ini tidak mendukung GPS. Ketik koordinat manual.');
   toast('Mengambil lokasi...');
@@ -1066,8 +1093,8 @@ function onField(e) {
 }
 document.addEventListener('input', (e) => { const l = e.target.dataset && e.target.dataset.l; if (l && !e.target.dataset.m && LIVE[l]) LIVE[l](e.target.value); else onField(e); });
 document.addEventListener('focusout', (e) => {
-  const t = e.target; if (!t || !t.dataset || t.dataset.cap !== '1' || !t.dataset.m) return;
-  const v = namaCap(t.value); if (v !== t.value) { t.value = v; setP(S, t.dataset.m, v); }
+  const t = e.target; if (!t || !t.dataset || !t.dataset.cap || !t.dataset.m) return;
+  const v = t.dataset.cap === '1' ? namaCap(t.value) : firstCap(t.value); if (v !== t.value) { t.value = v; setP(S, t.dataset.m, v); }
 });
 document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT' || e.target.type === 'date') onField(e); });
 window.addEventListener('popstate', () => { if (S.stack.length) back(); else if (S.view !== 'home') nav('home'); });
@@ -1079,8 +1106,10 @@ async function boot() {
     const f = fi.files && fi.files[0]; if (!f || !S.ft) return; const { p, st, sp } = S.ft;
     if (sp) { try { const id = await putFoto(sp === 'ttd' ? await shrinkSig(f) : await shrinkLogo(f)); DB.set[sp] = id; await saveNow(); rerender(); toast(sp === 'ttd' ? 'Tanda tangan tersimpan.' : 'Logo tersimpan.'); } catch (e) { toast('Gambar gagal diproses.'); } return; }
     try {
+      let gx = null, gset = false; if (S.F && /foto(Mesin|Alat)$/.test(p)) { gx = await readExifGps(f); if (gx && !String(S.F.u.gps || '').trim()) { const tt = gx.lat.toFixed(5) + ', ' + gx.lng.toFixed(5); setP(S, 'F.u.gps', tt); const ge = document.querySelector('input[data-m="F.u.gps"]'); if (ge) ge.value = tt; gset = true; } }
       const g = S.F && parseGps(S.F.u.gps), data = await shrink(f, st ? 'Siap Tani · {t}' + (g ? ' · ' + g.text : '') : '');
       setP(S, p, await putFoto(data)); const w = $('#capw-' + p.replace(/\./g, '-')); if (w) w.outerHTML = capHtml(p, p.endsWith('fotoMesin') ? 'Foto nomor mesin' : p.endsWith('fotoAlat') ? 'Foto alat' : p.endsWith('ktp') ? 'Foto KTP (opsional)' : 'Foto', st); hydrate(); updLive();
+      if (gset) toast('Koordinat terbaca dari foto. Boleh diubah kalau kurang pas.'); else if (!gx && S.F && p.endsWith('fotoMesin') && !String(S.F.u.gps || '').trim()) toast('Foto ini tidak membawa koordinat. Tekan tombol pin atau ketik manual.');
     } catch (err) { toast('Foto gagal diproses. Coba lagi.'); }
   });
   const fj = document.createElement('input'); fj.type = 'file'; fj.accept = '.json,application/json'; fj.id = 'fileJson'; fj.hidden = true; document.body.appendChild(fj);
@@ -1089,6 +1118,7 @@ async function boot() {
   DB = (await Store.get('kv', 'db')) || freshDB();
   DB.set = Object.assign({}, DEF_SET, DB.set, { lha: Object.assign({}, DEF_SET.lha, (DB.set || {}).lha) });
   DB.surat = DB.surat || []; DB.set.kode = Object.assign({}, DEF_SET.kode, DB.set.kode);
+  if (!DB.set.capv1) { let ch = 0; DB.petani.forEach((p) => { if (p.tipe === 'pengusaha') return; ['nama', 'dusun'].forEach((k) => { if (p[k]) { const v = namaCap(p[k].replace(/\s*\(contoh\)\s*$/i, (m) => m)); if (v !== p[k]) { p[k] = v; ch++; } } }); }); DB.units.forEach((x) => { if (x.pengelolaNama) { const v = namaCap(x.pengelolaNama); if (v !== x.pengelolaNama) { x.pengelolaNama = v; ch++; } } }); DB.set.capv1 = 1; if (ch) await saveNow(); }
   Auth.load(); Sync.meta();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if (/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => { });
@@ -1322,7 +1352,7 @@ function unitsInfo(us) {
 function setDesaSF(F, desa) { F.desa = desa; F.kode = kodeOf(desa); F.jabatan = 'PPL Desa ' + desa; F.urut = nextUrut(F.kode, F.tgl.slice(0, 4), F.id); }
 function fillSF(F, pe, us, liter) {
   const inf = unitsInfo(us), j = us.length ? jInfo(us[0].jenis) : JENIS[0];
-  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = pe.nama.replace(/\s*\(contoh\)\s*/i, '').toUpperCase(); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; F.kelompok = inf.names[0] || ''; F.lokasi = joinDan(inf.names);
+  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = namaCap(pe.nama.replace(/\s*\(contoh\)\s*/i, '')); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; F.kelompok = inf.names[0] || ''; F.lokasi = joinDan(inf.names);
   F.luas = inf.luas ? String(Math.round(inf.luas * 100) / 100).replace('.', ',') : ''; F.jenis = JLABEL[j.v] || F.jenis; F.jumlah = String(us.length || 1); F.liter = String(liter != null ? liter : inf.liter); F.kegiatan = KEG[j.k];
   setDesaSF(F, pe.desa);
 }
@@ -1383,11 +1413,11 @@ function sfSave() {
 }
 
 /* ---- tampilan surat (A4) ---- */
-const LETTER_CSS = '.lt{width:794px;min-height:1122px;box-sizing:border-box;padding:52px 72px 48px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,"Liberation Serif",serif}.lt *{box-sizing:border-box}' +
+const LETTER_CSS = '.lt{width:794px;min-height:1122px;box-sizing:border-box;padding:44px 72px 36px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,"Liberation Serif",serif}.lt *{box-sizing:border-box}' +
   '.lt .kop{display:flex;align-items:center;gap:14px;min-height:88px}.lt .kop img{width:88px;height:88px;object-fit:contain;flex:none}.lt .kt{flex:1;text-align:center;line-height:1.3}.lt .k1{font-size:21px;font-weight:700}.lt .k2{font-size:16px;font-weight:700}.lt .k3{font-size:14px;font-style:italic}' +
   '.lt .gar{border-top:4px solid #000;border-bottom:1.5px solid #000;height:7px;margin:8px 0 20px}.lt h2{font-size:17px;text-align:center;margin:0;text-decoration:underline;font-weight:700}.lt .no{text-align:center;margin:2px 0 16px}' +
   '.lt table.f{border-collapse:collapse;margin:4px 0 8px 14px;width:calc(100% - 14px)}.lt td{vertical-align:top;padding:1.5px 0}.lt td.a{width:178px}.lt td.b{width:14px}' +
-  '.lt p{text-align:justify;margin:9px 0}.lt p.i{text-indent:34px}.lt .ttd{margin:20px 0 0 auto;width:310px}.lt .sig{height:84px;display:flex;align-items:center}.lt .sig img{max-height:84px;max-width:220px}';
+  '.lt p{text-align:justify;margin:8px 0}.lt p.i{text-indent:34px}.lt .ttd{margin:16px 0 0 auto;width:310px;page-break-inside:avoid;break-inside:avoid}.lt .sig{height:84px;display:flex;align-items:center}.lt .sig img{max-height:84px;max-width:220px}';
 function letterInner(L, logo, ttd) {
   const s = DB.set, row = (a, b) => '<tr><td class="a">' + a + '</td><td class="b">:</td><td>' + b + '</td></tr>', nm = s.ttdNama || '(nama penandatangan)';
   return '<div class="lt"><div class="kop">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div class="kt"><div class="k1">' + esc(s.kop1) + '</div><div class="k2">' + esc(s.kop2) + '</div><div class="k3">' + esc(s.kop3) + '</div></div></div><div class="gar"></div>' +
@@ -1398,7 +1428,7 @@ function letterInner(L, logo, ttd) {
     '<p class="i">BBM Solar Bersubsidi tersebut sangat diperlukan untuk menunjang operasional Alat dan Mesin Pertanian (Alsintan) pada kegiatan <b>' + esc(L.kegiatan) + '</b> dengan rincian peralatan sebagai berikut:</p>' +
     '<table class="f">' + row('Jenis Alsintan', esc(L.jenis)) + row('Jumlah Unit', esc(L.jumlah)) + row('Estimasi Kebutuhan BBM', esc(L.liter) + ' Liter') + '</table>' +
     '<p class="i">Demikian surat keterangan ini dibuat dengan sebenarnya dan penuh tanggung jawab untuk dipergunakan sebagaimana mestinya sebagai kelengkapan administrasi pengurusan Surat Rekomendasi Pembelian BBM Bersubsidi pada instansi terkait di Kabupaten Wajo.</p>' +
-    '<div class="ttd"><div>' + esc(s.tempat) + ', ' + tglLong(L.tgl) + '</div><div><b>Penyuluh Pertanian Lapangan (PPL)</b></div><div class="sig">' + (ttd ? '<img src="' + ttd + '" alt="">' : '') + '</div><div>' + esc(nm) + '</div><div>NIP. ' + esc(s.ttdNip || '-') + '</div></div></div>';
+    '<div class="ttd"><div>' + esc(s.tempat) + ', ' + tglLong(L.tgl) + '</div><div><b>Penyuluh Pertanian Lapangan (PPL)</b></div><div class="sig">' + (ttd ? '<img src="' + ttd + '" alt="">' : '') + '</div><div style="text-decoration:underline">' + esc(nm) + '</div><div>NIP. ' + esc(s.ttdNip || '-') + '</div></div></div>';
 }
 function vSuratView() {
   const L = DB.surat.find((x) => x.id === S.id); if (!L) return empty('edit', 'Surat tidak ditemukan');
@@ -1418,14 +1448,14 @@ async function letterDoc(L, toolbar) {
   const logo = DB.set.logo ? await getFoto(DB.set.logo) : '', ttd = L.ttdMode === 'digital' && DB.set.ttd ? await getFoto(DB.set.ttd) : '';
   return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surat ' + esc(L.nomor.replace(/\//g, '-')) + '</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#eee}' + LETTER_CSS +
     (toolbar ? '.tb{position:sticky;top:0;background:#292D32;color:#fff;padding:10px;text-align:center;font:600 14px sans-serif}.tb button{font:700 15px sans-serif;padding:10px 18px;border:0;border-radius:10px;background:#F5BB00;color:#2B1C00;margin-left:8px}.pg{overflow:auto}@media print{.tb{display:none}html,body{background:#fff}}' : '') +
-    '</style></head><body>' + (toolbar ? '<div class="tb">Jika jendela cetak tidak muncul sendiri <button onclick="print()">Cetak atau simpan PDF</button></div><div class="pg">' : '') + letterInner(L, logo, ttd) + (toolbar ? '</div>' : '') + '</body></html>';
+    '</style></head><body>' + (toolbar ? '<div class="tb">Jika jendela cetak tidak muncul sendiri <button onclick="print()">Cetak atau simpan PDF</button></div><div class="pg">' : '') + letterInner(L, logo, ttd) + (toolbar ? '</div>' : '') + '<script>(function(){function f(){var e=document.querySelector(".lt");if(!e)return;e.style.minHeight="0";e.style.zoom="";e.style.width="794px";var h=e.scrollHeight,m=1116;if(h>m){var z=Math.max(.7,m/h);e.style.width=(794/z)+"px";e.style.zoom=z}}f();window.addEventListener("load",f);window.addEventListener("beforeprint",f)}())<\/script></body></html>';
 }
 function suratSettings() {
   const s = DB.set, img = (k, lbl, hint) => '<div class="fld"><label class="lbl">' + lbl + '</label>' + (s[k] ? '<div class="photo" style="min-height:80px;background:#fff;padding:8px;max-width:240px"><img data-foto="' + s[k] + '" style="cursor:default;max-height:110px;object-fit:contain" alt=""></div>' : '<div class="mut">Belum ada.</div>') +
     '<div class="row" style="margin-top:8px"><button class="btn sm" data-a="upImg" data-k="' + k + '">' + ic('img') + (s[k] ? 'Ganti' : 'Unggah') + '</button>' + (s[k] ? '<button class="btn sm dan" data-a="delImg" data-k="' + k + '">Hapus</button>' : '') + '</div><div class="mut" style="margin-top:4px">' + hint + '</div></div>';
-  return '<div class="sec"><div class="h3">Surat keterangan perpanjangan</div>' + fld('Nama penandatangan (PPL)', inp('DB.set.ttdNama', { ph: 'Contoh: AFRADILLAH, S.P.' })) + fld('NIP', inp('DB.set.ttdNip', { im: 'text', mono: 1 })) + fld('Unit kerja', inp('DB.set.unit')) + fld('Tempat surat', inp('DB.set.tempat')) +
+  return '<div class="sec"><div class="h3">Surat keterangan perpanjangan</div>' + fld('Nama penandatangan (PPL)', inp('DB.set.ttdNama', { ph: 'Contoh: AFRADILLAH, S.P.' })) + fld('NIP', inp('DB.set.ttdNip', { im: 'text', mono: 1 })) + fld('Unit kerja', inp('DB.set.unit', { cap: 0 })) + fld('Tempat surat', inp('DB.set.tempat')) +
     fld('Kode instansi pada nomor surat', inp('DB.set.kodeBpp', { up: 1 }), 'Contoh nomor: 010/SK-BBM/MMS/<b>BPP-GIL</b>/2026') + desaList().map((d) => fld('Kode surat Desa ' + d, inp('DB.set.kode.' + d, { up: 1, ph: 'Contoh: MMS' }))).join('') +
-    fld('Kop surat baris 1', inp('DB.set.kop1')) + fld('Kop surat baris 2', inp('DB.set.kop2')) + fld('Kop surat baris 3 (alamat)', inp('DB.set.kop3')) +
+    fld('Kop surat baris 1', inp('DB.set.kop1', { cap: 0 })) + fld('Kop surat baris 2', inp('DB.set.kop2', { cap: 0 })) + fld('Kop surat baris 3 (alamat)', inp('DB.set.kop3', { cap: 0 })) +
     img('logo', 'Logo kop surat (opsional)', 'Unggah logo instansi dari file milikmu. Tanpa logo, kop hanya berisi teks.') + img('ttd', 'Tanda tangan digital (opsional)', 'Foto tanda tangan di kertas putih dengan cahaya merata. Latar putihnya dihapus otomatis.') + '</div>';
 }
 
