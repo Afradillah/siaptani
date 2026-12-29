@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v2.3 · 29 Des 14.20';
+const APP_VER = 'v2.3.1 · 29 Des 14.30';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -400,7 +400,8 @@ const desaList = () => [...new Set(DB.groups.map((g) => g.desa))];
 const kelTotal = (u) => (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luasBulan));
 const haIn = (u, gid) => { const k = u.kel || []; if (k.length < 2) return kelTotal(u); const v = u.kelLuas && u.kelLuas[gid]; return v !== undefined && String(v).trim() !== '' ? num(v) : kelTotal(u) / k.length; };
 /* nama orang/tempat: huruf awal tiap kata kapital. Kata yang semuanya kapital jadi Title, kata campuran (M.Si, S.P.) dibiarkan */
-const firstCap = (s) => String(s || '').replace(/(^|[\s(])(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase());
+const KECIL = ['dan', 'di', 'ke', 'dari', 'yang', 'atau', 'untuk', 'dengan', 'pada', 'dalam', 'serta'];
+const firstCap = (s, live) => { s = String(s || ''); return s.replace(/(^|[\s(])(\p{Ll})(\p{L}*)/gu, (m, a, c, r, off) => { const w = c + r; if (a !== '' && a !== '(') { if (KECIL.includes(w)) return m; if (live && off + m.length === s.length && KECIL.some((k) => k.startsWith(w))) return m; } return a + c.toUpperCase() + r; }); };
 const namaCap = (s) => String(s || '').replace(/\s+/g, ' ').trim().split(' ').map((w) => {
   if (!w) return w;
   if (/^(X{0,2})(IX|IV|V?I{0,3})$/.test(w)) return w;
@@ -1184,7 +1185,7 @@ function onField(e) {
   if (t.dataset.l && LIVE[t.dataset.l]) LIVE[t.dataset.l](v);
   else if (S.view === 'form' || S.view === 'petaniEdit') updLive();
 }
-document.addEventListener('input', (e) => { const t0 = e.target; if (t0 && t0.dataset && t0.dataset.cap && typeof t0.value === 'string') { const nv = firstCap(t0.value); if (nv !== t0.value) { const a = t0.selectionStart, b = t0.selectionEnd; t0.value = nv; try { t0.setSelectionRange(a, b); } catch (er) { } } } const l = e.target.dataset && e.target.dataset.l; if (l && !e.target.dataset.m && LIVE[l]) LIVE[l](e.target.value); else onField(e); });
+document.addEventListener('input', (e) => { const t0 = e.target; if (t0 && t0.dataset && t0.dataset.cap && typeof t0.value === 'string') { const nv = firstCap(t0.value, true); if (nv !== t0.value) { const a = t0.selectionStart, b = t0.selectionEnd; t0.value = nv; try { t0.setSelectionRange(a, b); } catch (er) { } } } const l = e.target.dataset && e.target.dataset.l; if (l && !e.target.dataset.m && LIVE[l]) LIVE[l](e.target.value); else onField(e); });
 document.addEventListener('focusout', (e) => {
   const t = e.target; if (!t || !t.dataset || !t.dataset.cap || !t.dataset.m) return;
   const v = t.dataset.cap === '1' ? namaCap(t.value) : firstCap(t.value); if (v !== t.value) { t.value = v; setP(S, t.dataset.m, v); }
