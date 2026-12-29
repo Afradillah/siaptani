@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v2.3.1 · 29 Des 14.30';
+const APP_VER = 'v2.3.2 · 29 Des 14.50';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -401,7 +401,11 @@ const kelTotal = (u) => (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luas
 const haIn = (u, gid) => { const k = u.kel || []; if (k.length < 2) return kelTotal(u); const v = u.kelLuas && u.kelLuas[gid]; return v !== undefined && String(v).trim() !== '' ? num(v) : kelTotal(u) / k.length; };
 /* nama orang/tempat: huruf awal tiap kata kapital. Kata yang semuanya kapital jadi Title, kata campuran (M.Si, S.P.) dibiarkan */
 const KECIL = ['dan', 'di', 'ke', 'dari', 'yang', 'atau', 'untuk', 'dengan', 'pada', 'dalam', 'serta'];
-const firstCap = (s, live) => { s = String(s || ''); return s.replace(/(^|[\s(])(\p{Ll})(\p{L}*)/gu, (m, a, c, r, off) => { const w = c + r; if (a !== '' && a !== '(') { if (KECIL.includes(w)) return m; if (live && off + m.length === s.length && KECIL.some((k) => k.startsWith(w))) return m; } return a + c.toUpperCase() + r; }); };
+const ROM = /^(x{0,2})(ix|iv|v?i{0,3})$/i;
+const firstCap = (s, live) => { s = String(s || ''); return s.replace(/(^|[\s(])(\p{L})(\p{L}*)/gu, (m, a, c, r, off) => { const w = c + r, lw = w.toLowerCase(), end = off + m.length === s.length, start = a === '' || a === '(';
+  if (!start && KECIL.includes(lw)) { if (live && end) return KECIL.some((k) => k.startsWith(lw)) ? (w === lw ? m : a + lw) : m; return a + lw; }
+  if (ROM.test(w) && !(live && end)) return a + w.toUpperCase();
+  return c !== c.toUpperCase() ? a + c.toUpperCase() + r : m; }); };
 const namaCap = (s) => String(s || '').replace(/\s+/g, ' ').trim().split(' ').map((w) => {
   if (!w) return w;
   if (/^(X{0,2})(IX|IV|V?I{0,3})$/.test(w)) return w;
@@ -673,7 +677,7 @@ function newForm(o) {
     u: { jenis: o.jenis || 'Pompa air', ownerId: o.ownerId || 0, pengelolaId: 0, pengelolaNama: '', milikStatus: 'Milik sendiri', mesin: '', rangka: '', merk: '', hp: '', bbm: 'Solar', inci: 6, kel: [], kelLuas: {}, sumber: 'Sungai', gpsAir: '', luasP: '', panjang: '', tinggi: '', impl: 'Rotari', luasBulan: '', gps: '', fotoMesin: '', fotoAlat: '', catatan: '' }
   };
 }
-const inp = (path, o) => { o = o || {}; const capMode = o.cap ? '1' : (o.up || o.mono || o.im || (o.type && o.type !== 'text') || /\.(nik|kode|kodeBpp|ttdNip|ttdNama|kop[123]|unit)$|\.kode\./.test(path) || o.cap === 0) ? '' : '2'; return '<input class="inp' + (o.mono ? ' mono' : '') + '" data-m="' + path + '"' + (o.l ? ' data-l="' + o.l + '"' : '') + (o.n ? ' data-n="' + o.n + '"' : '') + ' value="' + esc(getP(S, path)) + '" placeholder="' + esc(o.ph || '') + '" type="' + (o.type || 'text') + '"' + (o.im ? ' inputmode="' + o.im + '"' : '') + ' autocomplete="off"' + (capMode ? ' autocapitalize="words" data-cap="' + capMode + '"' : '') + (o.up ? ' style="text-transform:uppercase"' : '') + '>'; };
+const inp = (path, o) => { o = o || {}; const capMode = o.cap ? '1' : (o.up || o.mono || o.im || (o.type && o.type !== 'text') || /\.(nik|kode|kodeBpp|ttdNip|ttdNama|kop[123]|unit)$|\.kode\./.test(path) || o.cap === 0) ? '' : '2'; return '<input class="inp' + (o.mono ? ' mono' : '') + '" data-m="' + path + '"' + (o.l ? ' data-l="' + o.l + '"' : '') + (o.n ? ' data-n="' + o.n + '"' : '') + ' value="' + esc(getP(S, path)) + '" placeholder="' + esc(o.ph || '') + '" type="' + (o.type || 'text') + '"' + (o.im ? ' inputmode="' + o.im + '"' : '') + ' autocomplete="off"' + (capMode ? ' autocapitalize="' + (capMode === '1' ? 'words' : 'none') + '" data-cap="' + capMode + '"' : '') + (o.up ? ' style="text-transform:uppercase"' : '') + '>'; };
 const fld = (l, inner, hint) => '<div class="fld"><label class="lbl">' + l + '</label>' + inner + (hint ? '<div class="mut" style="margin-top:5px">' + hint + '</div>' : '') + '</div>';
 const chip = (path, val, label, o) => { o = o || {}; const on = String(getP(S, path)) === String(val); return '<button type="button" class="chip ' + (on ? 'on' : '') + '" data-a="chip" data-m="' + path + '" data-v="' + esc(val) + '"' + (o.n ? ' data-n="1"' : '') + (o.r ? ' data-r="1"' : '') + '>' + esc(label) + '</button>'; };
 const selectM = (path, opts, o) => { o = o || {}; const cur = String(getP(S, path)); return '<select class="inp" data-m="' + path + '"' + (o.n ? ' data-n="1"' : '') + '>' + opts.map((x) => '<option value="' + esc(x.v) + '"' + (String(x.v) === cur ? ' selected' : '') + '>' + esc(x.l) + '</option>').join('') + '</select>'; };
@@ -746,7 +750,7 @@ function vForm() {
     '<div id="kelSplit">' + kelSplitBox(u) + '</div>' +
     ((F.ownerNew ? isUsaha(F.pf) : isUsaha(petById(u.ownerId))) ? fld('Nama pemohon (opsional)', inp('F.u.pengelolaNama', { ph: 'Orang yang mengajukan barcode alat ini', l: 'live', cap: 1 }), 'Isi nama pemohon barcode untuk alat milik pengusaha ini.') : '') +
     fld('Pemohon Terdata (opsional)', selectM('F.u.pengelolaId', [{ v: 0, l: 'Diajukan oleh pemilik' }].concat(pets.filter((p) => !(F.ownerNew ? false : p.id === u.ownerId)).map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }), 'Pilih kalau pemohonnya sudah terdata sebagai petani. Dia yang akan mengajukan barcode.') +
-    fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan" autocapitalize="words" data-cap="2">' + esc(u.catatan) + '</textarea>') + '</div>';
+    fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan" autocapitalize="none" data-cap="2">' + esc(u.catatan) + '</textarea>') + '</div>';
   h += '<div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lainnya</button>') + '</div>';
   return h;
 }
@@ -1530,7 +1534,7 @@ function letterInner(L, logo, ttd) {
   return '<div class="lt"><div class="kop">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div class="kt"><div class="k1">' + esc(s.kop1) + '</div><div class="k2">' + esc(s.kop2) + '</div><div class="k3">' + esc(s.kop3) + '</div></div></div><div class="gar"></div>' +
     '<h2>SURAT KETERANGAN KEBUTUHAN PERPANJANGAN BBM BERSUBSIDI</h2><div class="no">Nomor: ' + esc(L.nomor) + '</div>' +
     '<p>Yang bertanda tangan di bawah ini:</p><table class="f">' + row('Nama', esc(nm)) + row('NIP', esc(s.ttdNip || '-')) + row('Jabatan', esc(L.jabatan)) + row('Unit Kerja', esc(s.unit)) + '</table>' +
-    '<p>Dengan ini menerangkan dengan sebenarnya bahwa:</p><table class="f">' + row('Nama Pemohon', esc(L.nama)) + row('NIK', esc(L.nik)) + row('Nama Kelompok Tani', esc(L.kelompok)) + row('Alamat Pemohon', esc(L.alamat)) + row('Lokasi Lahan Pertanian', esc(L.lokasi)) + row('Luas Lahan', esc(L.luas) + ' Ha') + '</table>' +
+    '<p>Dengan ini menerangkan dengan sebenarnya bahwa:</p><table class="f">' + row('Nama Pemohon', esc(L.nama)) + row('NIK', esc(L.nik)) + row('Nama Kelompok Tani', esc(L.kelompok)) + row('Alamat Pemohon', esc(L.alamat)) + row('Lokasi Lahan Pertanian', esc(firstCap(L.lokasi))) + row('Luas Lahan', esc(L.luas) + ' Ha') + '</table>' +
     '<p class="i">Berdasarkan hasil peninjauan dan verifikasi lapangan yang telah dilakukan, benar bahwa lokasi lahan pertanian tersebut di atas saat ini aktif melaksanakan kegiatan usaha tani dan <b>benar-benar masih membutuhkan Bahan Bakar Minyak (BBM) jenis Solar Bersubsidi</b>.</p>' +
     '<p class="i">BBM Solar Bersubsidi tersebut sangat diperlukan untuk menunjang operasional Alat dan Mesin Pertanian (Alsintan) pada kegiatan <b>' + esc(L.kegiatan) + '</b> dengan rincian peralatan sebagai berikut:</p>' +
     '<table class="f">' + row('Jenis Alsintan', esc(L.jenis)) + row('Jumlah Unit', esc(L.jumlah)) + row('Estimasi Kebutuhan BBM', esc(L.liter) + ' Liter') + '</table>' +
