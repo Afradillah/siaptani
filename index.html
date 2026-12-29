@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v1.7 · 29 Des 10.30';
+const APP_VER = 'v1.9.2 · 29 Des 12.55';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -522,6 +522,8 @@ function unitKurang(u) {
   return k;
 }
 const hasLuas = (u) => (jInfo(u.jenis).k === 'pump' ? num(u.luasP) : num(u.luasBulan)) > 0;
+const pemNama = (u) => { const m = u.pengelolaId ? petById(u.pengelolaId) : null; return m ? m.nama : (u.pengelolaNama || ''); };
+const pemLine = (u) => { const o = petById(u.ownerId), pm = pemNama(u); return pm ? '<b>' + esc(pm) + '</b> - Pemilik: ' + esc(o ? o.nama : '-') : '<b>' + esc(o ? o.nama : '-') + '</b>'; };
 const owner = (u) => petById(u.ownerId), mgr = (u) => (u.pengelolaId ? petById(u.pengelolaId) : null);
 
 function unitCard(u) {
@@ -529,7 +531,7 @@ function unitCard(u) {
   return '<div class="card tap item" data-a="openAlat" data-id="' + u.id + '"><div class="ph jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow stack" style="gap:3px">' +
     '<div class="sp"><div class="t1">' + esc(u.merk || u.jenis) + '</div></div><div class="t2">' + esc(u.jenis) + (jInfo(u.jenis).k === 'pump' ? ' ' + u.inci + '"' : '') + ' · ' + fmt(num(u.hp)) + ' HP</div>' +
     '<div class="mono" style="font-size:13px;font-weight:700">' + esc(u.mesin) + '</div>' +
-    '<div class="t2">' + esc(o ? o.nama : '-') + (m ? ' · dikelola ' + esc(m.nama) : '') + '</div><div>' + badge(st) + '</div></div></div>';
+    '<div class="t2">' + pemLine(u) + (u.milikStatus && u.milikStatus !== 'Milik sendiri' ? ' · ' + esc(u.milikStatus) : '') + '</div><div>' + badge(st) + '</div></div></div>';
 }
 function petaniCard(p) {
   const us = DB.units.filter((u) => u.ownerId === p.id), md = DB.units.filter((u) => u.pengelolaId === p.id), a = activeForNik(p.id);
@@ -542,7 +544,7 @@ const pjCard = (p) => {
   const ow = p.unitIds.map(unitById).filter(Boolean).filter((u) => u.ownerId !== p.petaniId);
   return '<div class="card tap stack" data-a="openPj" data-id="' + p.id + '" style="gap:8px"><div class="sp"><div class="row" style="flex-wrap:nowrap">' + jicon(p.jenis) + '<div><div class="t1">' + esc(pe ? pe.nama : '-') + '</div><div class="t2">' + esc(p.jenis) + ' · ' + p.unitIds.length + ' alat</div></div></div>' + badge(st) + '</div>' +
     '<div class="sp t2"><span>' + tglId(p.tgl) + ' – ' + tglId(p.until) + '</span>' + (p.jatah != null ? '<b style="color:var(--ink)">' + fJ(p.jatah) + ' L</b>' : '') + '</div>' +
-    (ow.length ? '<div class="t2">Sebagai pengelola alat milik ' + esc([...new Set(ow.map((u) => owner(u) && owner(u).nama))].join(', ')) + '</div>' : '') +
+    (ow.length ? '<div class="t2">Sebagai pemohon alat milik ' + esc([...new Set(ow.map((u) => owner(u) && owner(u).nama))].join(', ')) + '</div>' : '') +
     (st === 'Berlaku' && d >= 0 && d <= 7 ? '<div class="alert warn" style="padding:8px 10px">Berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Siapkan suket perpanjangan dari PPL.</div>' : '') + '</div>';
 };
 
@@ -631,7 +633,7 @@ function vPetani() {
   h += a ? alertBox('warn', 'NIK ini sudah diusulkan untuk <b>' + esc(a.jenis) + '</b> dan berlaku sampai <b>' + tglId(a.until) + '</b>. Satu NIK hanya bisa diajukan sekali dalam sebulan.') : alertBox('ok', 'NIK ini belum punya pengajuan aktif. Boleh diajukan barcode.');
   h += '<div class="row"><button class="btn pri grow" data-a="addAlatFor" data-id="' + p.id + '">' + ic('plus') + 'Tambah alat</button><button class="btn sun grow ' + (a ? 'off' : '') + '" data-a="newPjFor" data-id="' + p.id + '">' + ic('qr') + 'Ajukan barcode</button></div>';
   h += '<div class="h3">Alat milik (' + own.length + ')</div>' + (own.map(unitCard).join('') || '<div class="card t2">Belum ada alat.</div>');
-  if (md.length) h += '<div class="h3">Alat yang dikelola (' + md.length + ')</div>' + md.map((u) => '<div class="t2" style="margin:-4px 0 -6px 4px">Milik ' + esc(owner(u) ? owner(u).nama : '-') + ', dikelola ' + esc(p.nama) + '</div>' + unitCard(u)).join('');
+  if (md.length) h += '<div class="h3">Alat yang diajukan (' + md.length + ')</div>' + md.map(unitCard).join('');
   const pjs = DB.pengajuan.filter((x) => x.petaniId === p.id).sort((x, y) => (x.tgl < y.tgl ? 1 : -1));
   if (pjs.length) h += '<div class="h3">Riwayat pengajuan</div>' + pjs.map(pjCard).join('');
   return h;
@@ -645,9 +647,9 @@ function vAlat() {
   let h = '<div class="card stack"><div class="sp"><div class="row" style="flex-wrap:nowrap">' + jicon(u.jenis) + '<div><div class="h2" style="margin:0">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + '</div></div></div>' + badge(st) + '</div>' +
     '<div class="mono" style="font-size:20px;font-weight:800">' + esc(u.mesin) + '</div></div>';
   const kr = unitKurang(u); if (kr.length) h += '<div class="alert warn">' + ic('warn') + '<div>Data belum lengkap: ' + esc(kr.join(', ')) + '.<br><a href="#" data-a="editAlat" data-id="' + u.id + '">Lengkapi sekarang</a></div></div>';
-  if (m) h += alertBox('info', 'Milik <b>' + esc(o ? o.nama : '-') + '</b>, dikelola oleh <b>' + esc(m.nama) + '</b>. Barcode diajukan atas nama pengelola.');
+  if (m) h += alertBox('info', '<b>' + esc(m.nama) + '</b> - Pemilik: ' + esc(o ? o.nama : '-') + '. Barcode diajukan atas nama pemohon.');
   h += '<div class="card stack">' + ph('fotoMesin', 'Foto nomor mesin') + ph('fotoAlat', 'Foto alat') + '</div>';
-  h += '<div class="card"><dl class="kv"><dt>Pemilik</dt><dd><a href="#" data-a="openPetani" data-id="' + (o ? o.id : '') + '">' + esc(o ? o.nama : '-') + '</a></dd>' + (m ? '<dt>Pengelola</dt><dd><a href="#" data-a="openPetani" data-id="' + m.id + '">' + esc(m.nama) + '</a></dd>' : (u.pengelolaNama ? '<dt>Pengelola</dt><dd>' + esc(u.pengelolaNama) + '</dd>' : '')) +
+  h += '<div class="card"><dl class="kv"><dt>Pemilik</dt><dd><a href="#" data-a="openPetani" data-id="' + (o ? o.id : '') + '">' + esc(o ? o.nama : '-') + '</a></dd>' + (u.milikStatus ? '<dt>Status alat</dt><dd>' + esc(u.milikStatus) + '</dd>' : '') + (m ? '<dt>Pemohon</dt><dd><a href="#" data-a="openPetani" data-id="' + m.id + '">' + esc(m.nama) + '</a></dd>' : (u.pengelolaNama ? '<dt>Pemohon</dt><dd>' + esc(u.pengelolaNama) + '</dd>' : '')) +
     (u.rangka ? '<dt>No. rangka</dt><dd class="mono">' + esc(u.rangka) + '</dd>' : '') + '<dt>Daya</dt><dd>' + fmt(num(u.hp)) + ' HP · ' + esc(u.bbm || 'Solar') + '</dd>' +
     (j.k === 'pump' ? '<dt>Pipa</dt><dd>' + u.inci + ' inci' + (num(u.panjang) ? ', ' + fmt(num(u.panjang)) + ' m' : '') + (num(u.tinggi) ? ', naik ' + fmt(num(u.tinggi)) + ' m' : '') + '</dd><dt>Luas dialiri</dt><dd>' + fmt(num(u.luasP)) + ' ha</dd><dt>Sumber air</dt><dd>' + esc(u.sumber || '-') + '</dd>'
       : '<dt>Luas/bulan</dt><dd>' + fmt(num(u.luasBulan)) + ' ha' + (u.impl ? ' · ' + esc(u.impl) : '') + '</dd>') +
@@ -666,7 +668,7 @@ function newForm(o) {
   o = o || {};
   return {
     mode: 'new', uid: 0, ownerNew: !!o.ownerNew || (!o.ownerId && !DB.petani.length), pf: { tipe: 'petani', poktanId: 0, nama: '', nik: '', hp: '', desa: desaList()[0] || '', dusun: '', ktp: '' },
-    u: { jenis: o.jenis || 'Pompa air', ownerId: o.ownerId || 0, pengelolaId: 0, pengelolaNama: '', mesin: '', rangka: '', merk: '', hp: '', bbm: 'Solar', inci: 6, kel: [], kelLuas: {}, sumber: 'Sungai', gpsAir: '', luasP: '', panjang: '', tinggi: '', impl: 'Rotari', luasBulan: '', gps: '', fotoMesin: '', fotoAlat: '', catatan: '' }
+    u: { jenis: o.jenis || 'Pompa air', ownerId: o.ownerId || 0, pengelolaId: 0, pengelolaNama: '', milikStatus: 'Milik sendiri', mesin: '', rangka: '', merk: '', hp: '', bbm: 'Solar', inci: 6, kel: [], kelLuas: {}, sumber: 'Sungai', gpsAir: '', luasP: '', panjang: '', tinggi: '', impl: 'Rotari', luasBulan: '', gps: '', fotoMesin: '', fotoAlat: '', catatan: '' }
   };
 }
 const inp = (path, o) => { o = o || {}; const capMode = o.cap ? '1' : (o.up || o.mono || o.im || (o.type && o.type !== 'text') || /\.(nik|kode|kodeBpp|ttdNip|ttdNama|kop[123]|unit)$|\.kode\./.test(path) || o.cap === 0) ? '' : '2'; return '<input class="inp' + (o.mono ? ' mono' : '') + '" data-m="' + path + '"' + (o.l ? ' data-l="' + o.l + '"' : '') + (o.n ? ' data-n="' + o.n + '"' : '') + ' value="' + esc(getP(S, path)) + '" placeholder="' + esc(o.ph || '') + '" type="' + (o.type || 'text') + '"' + (o.im ? ' inputmode="' + o.im + '"' : '') + ' autocomplete="off"' + (capMode ? ' autocapitalize="words" data-cap="' + capMode + '"' : '') + (o.up ? ' style="text-transform:uppercase"' : '') + '>'; };
@@ -721,7 +723,7 @@ function vForm() {
     fld(pump ? 'Nomor rangka (opsional)' : 'Nomor rangka', inp('F.u.rangka', { l: 'live', mono: 1, up: 1, ph: pump ? 'Boleh dikosongkan' : 'Sesuai plat di rangka' }) + '<div id="rangkaMsg" style="margin-top:6px"></div>') +
     fld('Merk dan tipe', inp('F.u.merk', { ph: pump ? 'Contoh: Dong Feng R175' : 'Contoh: Kubota L4508', l: 'live' })) +
     fld('Daya mesin (HP)', inp('F.u.hp', { im: 'decimal', ph: 'Contoh: 18', l: 'live' })) +
-    '<div class="fld"><label class="lbl">Bahan bakar</label><div class="wrapc">' + ['Solar', 'Bensin'].map((x) => chip('F.u.bbm', x, x)).join('') + '</div></div></div>';
+    '<div class="fld"><label class="lbl">Bahan bakar</label><div class="wrapc">' + ['Solar', 'Bensin'].map((x) => chip('F.u.bbm', x, x)).join('') + '</div></div><div class="fld"><label class="lbl">Status alat</label><div class="wrapc">' + ['Milik sendiri', 'Sewa', 'Hibah/bantuan'].map((x) => chip('F.u.milikStatus', x, x)).join('') + '</div></div></div>';
   /* 3 foto & lokasi */
   h += '<div class="sec"><div class="h3"><i>3</i>Foto dan lokasi</div>' + capHtml('F.u.fotoMesin', 'Foto nomor mesin', true) + capHtml('F.u.fotoAlat', 'Foto alat', true) + gpsFld('F.u.gps', 'Koordinat alat', 'gpsMsg') +
     '<div class="mut">Hanya pemilik, nomor mesin, dan daya yang wajib. Sisanya bisa dilengkapi nanti lewat tombol Ubah. Foto diberi cap tanggal, jam, dan koordinat supaya mudah dicocokkan di lapangan.</div></div>';
@@ -737,13 +739,13 @@ function vForm() {
       (j.k === 'combine' ? '' : '<div class="fld"><label class="lbl">Implemen</label><div class="wrapc">' + IMPL.map((x) => chip('F.u.impl', x, x)).join('') + '</div></div>') + '</div>';
   }
   /* 5 poktan & pengelola */
-  h += '<div class="sec"><div class="h3"><i>5</i>Kelompok tani dan pengelola</div><div class="fld"><label class="lbl">' + (pump ? 'Kelompok tani yang dialiri' : 'Kelompok tani yang dilayani') + ' <span class="mut">(boleh lebih dari satu)</span></label>' +
+  h += '<div class="sec"><div class="h3"><i>5</i>Kelompok tani dan pemohon</div><div class="fld"><label class="lbl">' + (pump ? 'Kelompok tani yang dialiri' : 'Kelompok tani yang dilayani') + ' <span class="mut">(boleh lebih dari satu)</span></label>' +
     desaList().map((d) => '<div class="mut" style="margin:6px 0">Desa ' + esc(d) + '</div><div class="wrapc">' + DB.groups.filter((g) => g.desa === d).map((g) => '<button type="button" class="chip s ' + (u.kel.includes(g.id) ? 'on' : '') + '" data-a="mchip" data-v="' + g.id + '">' + esc(g.nama) + '</button>').join('') + '</div>').join('') + '</div>' +
     '<div id="kelSplit">' + kelSplitBox(u) + '</div>' +
-    ((F.ownerNew ? isUsaha(F.pf) : isUsaha(petById(u.ownerId))) ? fld('Nama pengelola (opsional)', inp('F.u.pengelolaNama', { ph: 'Orang yang mengoperasikan atau mengelola alat', l: 'live', cap: 1 }), 'Isi nama pengelola alat milik pengusaha ini.') : '') +
-    fld('Pengelola Terdata (opsional)', selectM('F.u.pengelolaId', [{ v: 0, l: 'Tidak ada, dikelola pemilik' }].concat(pets.filter((p) => !(F.ownerNew ? false : p.id === u.ownerId)).map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }), 'Pilih kalau pengelolanya sudah terdata sebagai petani. Dia yang akan mengajukan barcode.') +
+    ((F.ownerNew ? isUsaha(F.pf) : isUsaha(petById(u.ownerId))) ? fld('Nama pemohon (opsional)', inp('F.u.pengelolaNama', { ph: 'Orang yang mengajukan barcode alat ini', l: 'live', cap: 1 }), 'Isi nama pemohon barcode untuk alat milik pengusaha ini.') : '') +
+    fld('Pemohon Terdata (opsional)', selectM('F.u.pengelolaId', [{ v: 0, l: 'Diajukan oleh pemilik' }].concat(pets.filter((p) => !(F.ownerNew ? false : p.id === u.ownerId)).map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }), 'Pilih kalau pemohonnya sudah terdata sebagai petani. Dia yang akan mengajukan barcode.') +
     fld('Catatan (opsional)', '<textarea class="inp" aria-label="Catatan" data-m="F.u.catatan" autocapitalize="words" data-cap="2">' + esc(u.catatan) + '</textarea>') + '</div>';
-  h += '<div class="stack"><div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button></div>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lainnya</button>') + '</div>';
+  h += '<div id="saveMsg"></div><div class="abar"><button class="btn pri full" data-a="saveForm">' + ic('chk') + (edit ? 'Simpan perubahan' : 'Simpan ke database') + '</button>' + (edit ? '' : '<button class="btn full" data-a="saveMore">Simpan dan tambah alat lainnya</button>') + '</div>';
   return h;
 }
 function fstate() {
@@ -794,8 +796,8 @@ async function saveForm(more) {
 }
 function vPetaniEdit() {
   const P = S.PE, can = !DB.units.some((u) => u.ownerId === P.id || u.pengelolaId === P.id) && !DB.pengajuan.some((x) => x.petaniId === P.id);
-  return '<div class="sec">' + petaniFields('PE') + '</div><div class="stack"><div id="saveMsg"></div><button class="btn pri full" data-a="savePetani">' + ic('chk') + 'Simpan perubahan</button>' +
-    '<button class="btn dan full ' + (can ? '' : 'off') + '" data-a="delPetani">' + ic('trash') + 'Hapus pemilik</button>' + (can ? '' : '<div class="mut">Petani yang masih punya alat atau riwayat pengajuan tidak bisa dihapus.</div>') + '</div>';
+  return '<div class="sec">' + petaniFields('PE') + '</div><div id="saveMsg"></div><div class="stack">' +
+    '<button class="btn dan full ' + (can ? '' : 'off') + '" data-a="delPetani">' + ic('trash') + 'Hapus pemilik</button>' + (can ? '' : '<div class="mut">Petani yang masih punya alat atau riwayat pengajuan tidak bisa dihapus.</div>') + '</div><div class="abar"><button class="btn pri full" data-a="savePetani">' + ic('chk') + 'Simpan perubahan</button></div>';
 }
 
 /* ===== PENGAJUAN ===== */
@@ -821,7 +823,7 @@ function wizAlatList() {
   return L.map((u) => {
     const on = W.sel.includes(u.id), o = owner(u), mm = mgr(u), oth = W.jenis && u.jenis !== W.jenis;
     return '<div class="card tap pick ' + (on ? 'on' : '') + (oth ? ' dis' : '') + '" data-a="wizU" data-id="' + u.id + '"><span class="ck">' + (on ? ic('chk') : '') + '</span><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' +
-      '<div class="t2">Milik <b>' + esc(o ? o.nama : (u.pengelolaNama || '-')) + '</b>' + (mm && mm !== o ? ' · dikelola ' + esc(mm.nama) : '') + '</div>' + warnApp(u.id) + '</div></div>';
+      '<div class="t2">' + pemLine(u) + '</div>' + warnApp(u.id) + '</div></div>';
   }).join('');
 }
 function wizPetList() {
@@ -844,7 +846,7 @@ function vWiz() {
       '<div class="abar"><button class="btn pri full ' + (W.sel.length ? '' : 'off') + '" data-a="wizNext">Lanjut (' + W.sel.length + ')</button></div>';
   } else if (W.step === 2) {
     h += '<div class="h2">Diajukan atas nama siapa?</div><div class="t2">Satu NIK hanya bisa mengajukan sekali dalam sebulan. NIK yang masih aktif tidak bisa dipilih. Satu alat sebaiknya hanya diajukan satu orang.</div>' + searchBox('qw2', 'Cari nama atau NIK', 'qWiz2', S.q.wiz2 || '') + '<div class="stack" id="wlist">' + wizPetList() + '</div>' +
-      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Belum terdata? Tambah pengelola</button></div><div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div></div>';
+      '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Belum terdata? Tambah pemohon</button></div><div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div></div>';
   } else {
     const a = petById(W.petaniId);
     h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + ' · ' + esc(W.jenis) + ' · ' + W.sel.length + ' alat</div></div></div>' +
@@ -859,7 +861,7 @@ function assumpFields() {
 }
 function wizCalc() {
   const W = S.W;
-  const cards = W.sel.map(unitById).filter(Boolean).map((u) => { const o = owner(u); return '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div><div class="t2">Milik ' + esc(o ? o.nama : (u.pengelolaNama || '-')) + '</div>' + warnApp(u.id, W.petaniId) + '</div></div>'; }).join('');
+  const cards = W.sel.map(unitById).filter(Boolean).map((u) => { const o = owner(u); return '<div class="card item"><div class="jicon jc' + jInfo(u.jenis).c + '">' + ic(jInfo(u.jenis).ic) + '</div><div class="grow"><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div><div class="t2">' + pemLine(u) + '</div>' + warnApp(u.id, W.petaniId) + '</div></div>'; }).join('');
   return cards + '<div class="alert info">' + ic('info') + '<div>Jatah solar ditetapkan oleh dinas. Estimasi kebutuhan dihitung nanti di menu <b>Surat Perpanjangan</b>.</div></div>';
 }
 function startWiz(petaniId, jenis, sel, step) {
@@ -873,7 +875,7 @@ function startWiz(petaniId, jenis, sel, step) {
 function pjText(p) {
   const pe = petById(p.petaniId), us = p.unitIds.map(unitById).filter(Boolean);
   return '*Pengajuan barcode BBM solar*\nPemohon: ' + (pe ? pe.nama : '-') + (pe && pe.nik ? ' (NIK ' + pe.nik + ')' : '') + '\nJenis: ' + p.jenis + '\nPeriode: ' + tglId(p.tgl) + ' sampai ' + tglId(p.until) + '\nAlat:\n' +
-    us.map((u, i) => (i + 1) + '. ' + (u.merk || u.jenis) + ' ' + fmt(num(u.hp)) + ' HP, mesin ' + u.mesin + (u.ownerId !== p.petaniId ? ' (milik ' + (owner(u) ? owner(u).nama : '-') + ')' : '') ).join('\n') +
+    us.map((u, i) => (i + 1) + '. ' + (u.merk || u.jenis) + ' ' + fmt(num(u.hp)) + ' HP, mesin ' + u.mesin + (u.ownerId !== p.petaniId ? ' (pemilik ' + (owner(u) ? owner(u).nama : '-') + ')' : '') ).join('\n') +
     (p.jatah != null ? '\nJatah solar: ' + fJ(p.jatah) + ' liter per bulan' : '') + '\n' + (DB.set.ppl ? 'PPL: ' + DB.set.ppl + '\n' : '') + 'BPP Kec. Gilireng';
 }
 function vPj() {
@@ -884,7 +886,7 @@ function vPj() {
   h += pjTimeline(p, st, d);
   if (st === 'Berlaku' && d <= 7 && d >= 0) h += alertBox('warn', 'Barcode berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Minta suket kebutuhan perpanjangan ke PPL.');
   h += '<div class="h3">Alat dalam pengajuan</div>' +
-    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + '<div class="t2">Milik ' + esc(owner(u) ? owner(u).nama : '-') + '</div>' + (pjActive(p) ? warnApp(u.id).replace(/^<div class="t2" style="color:var\(--red\);font-weight:700">Sudah diajukan atas nama[^<]*<\/div>$/, '') : '') + '</div></div>' : ''; }).join('');
+    p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + '<div class="t2">' + pemLine(u) + '</div>' + (pjActive(p) ? warnApp(u.id).replace(/^<div class="t2" style="color:var\(--red\);font-weight:700">Sudah diajukan atas nama[^<]*<\/div>$/, '') : '') + '</div></div>' : ''; }).join('');
   h += '<div class="stack">';
   if (st === 'Diusulkan') h += '<button class="btn pri full" data-a="pjTerbit" data-id="' + p.id + '">' + ic('ok') + 'Barcode sudah terbit</button><button class="btn full" data-a="pjTolak" data-id="' + p.id + '">Pengajuan ditolak</button>';
   if (st === 'Berlaku') h += '<button class="btn full" data-a="pjTerbit" data-id="' + p.id + '">Ubah masa berlaku dan jatah</button>';
@@ -1041,7 +1043,7 @@ function grpInfo(id) {
 function pengSheet() {
   const gs = DB.groups.slice().sort((a, b) => (a.desa + a.nama).localeCompare(b.desa + b.nama)), cur = S.SH && S.SH.kind === 'peng' ? S.SH : { kind: 'peng', nama: '', nik: '', poktanId: '0', desa: '' };
   S.SH = cur; const g = Number(cur.poktanId) ? grpById(Number(cur.poktanId)) : null; if (g) cur.desa = g.desa; else if (!cur.desa) cur.desa = desaList()[0] || '';
-  sheet('<div class="h2">Tambah pengelola</div><div class="t2">Cukup data pengaju. Data alat dan peruntukannya sudah tercatat.</div>' + fld('Nama', inp('SH.nama', { cap: 1 })) + fld('NIK', inp('SH.nik', { ph: '16 digit', im: 'numeric', mono: 1 })) +
+  sheet('<div class="h2">Tambah pemohon</div><div class="t2">Cukup data pengaju. Data alat dan peruntukannya sudah tercatat.</div>' + fld('Nama', inp('SH.nama', { cap: 1 })) + fld('NIK', inp('SH.nik', { ph: '16 digit', im: 'numeric', mono: 1 })) +
     fld('Kelompok tani', selectM('SH.poktanId', [{ v: '0', l: 'Belum tergabung' }].concat(gs.map((x) => ({ v: String(x.id), l: x.nama + ' (Desa ' + x.desa + ')' }))))) +
     (g ? '' : fld('Desa', '<input class="inp" list="dl-desa" data-m="SH.desa" value="' + esc(cur.desa) + '"><datalist id="dl-desa">' + desaList().map((d) => '<option value="' + esc(d) + '">').join('') + '</datalist>')) +
     '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="pengSave">Simpan</button></div>');
@@ -1069,8 +1071,8 @@ async function importJson(file) {
 }
 function exportCsv() {
   const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const rows = [['Jenis', 'Nomor mesin', 'Merk', 'HP', 'Pemilik', 'NIK pemilik', 'Desa', 'Pengelola', 'Kelompok dialiri', 'Koordinat', 'Luas (ha)', 'Sumber air', 'Status barcode', 'Perkiraan solar rumus dinas (L/bulan)', 'Pembagian luas per kelompok', 'Poktan pemilik']];
-  DB.units.forEach((u) => { const o = owner(u) || {}, m = mgr(u); rows.push([u.jenis, u.mesin, u.merk, u.hp, o.nama, "'" + (o.nik || ''), o.desa, m ? m.nama : (u.pengelolaNama || ''), kelText(u.kel), u.gps, jInfo(u.jenis).k === 'pump' ? u.luasP : u.luasBulan, u.sumber, unitStatus(u.id), calcDinas(u).liter, kelSplitText(u), poktanOf(o)]); });
+  const rows = [['Jenis', 'Nomor mesin', 'Merk', 'HP', 'Pemilik', 'NIK pemilik', 'Desa', 'Pemohon', 'Status alat', 'Kelompok dialiri', 'Koordinat', 'Luas (ha)', 'Sumber air', 'Status barcode', 'Perkiraan solar rumus dinas (L/bulan)', 'Pembagian luas per kelompok', 'Poktan pemilik']];
+  DB.units.forEach((u) => { const o = owner(u) || {}, m = mgr(u); rows.push([u.jenis, u.mesin, u.merk, u.hp, o.nama, "'" + (o.nik || ''), o.desa, m ? m.nama : (u.pengelolaNama || ''), u.milikStatus || '', kelText(u.kel), u.gps, jInfo(u.jenis).k === 'pump' ? u.luasP : u.luasBulan, u.sumber, unitStatus(u.id), calcDinas(u).liter, kelSplitText(u), poktanOf(o)]); });
   download(new Blob(['\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'daftar-alsintan-' + todayISO() + '.csv'); toast('Daftar alat diunduh.');
 }
 function loadDemo() {
@@ -1135,7 +1137,7 @@ const A = {
     if (!s.nama.trim()) return toast('Isi nama dulu.'); if (nik.length !== 16) return toast('NIK harus 16 digit.');
     const dup = DB.petani.find((p) => p.nik === nik); if (dup) return toast('NIK sudah dipakai ' + dup.nama + '.'); if (!desa) return toast('Pilih kelompok tani atau isi desa.');
     const id = nid(); DB.petani.push({ id, tipe: 'petani', poktanId: g ? g.id : 0, nama: namaCap(s.nama), nik, hp: '', desa, dusun: '', ktp: '' });
-    await saveNow(); closeSheet(); S.W.petaniId = id; S.q.wiz2 = ''; rerender(); toast('Pengelola ditambahkan.');
+    await saveNow(); closeSheet(); S.W.petaniId = id; S.q.wiz2 = ''; rerender(); toast('Pemohon ditambahkan.');
   },
   wizSubmit: async () => {
     const W = S.W; if (activeForNik(W.petaniId)) return toast('NIK ini sudah punya pengajuan aktif.'); if (!W.sel.length) return;
@@ -1484,7 +1486,7 @@ function vSuratForm() {
     '<div class="sec"><div class="h3"><i>4</i>Penandatangan</div><div class="t2">' + (DB.set.ttdNama ? esc(DB.set.ttdNama) + ' · NIP ' + esc(DB.set.ttdNip) : 'Nama dan NIP belum diisi. Isi di menu <b>Pengaturan</b> bagian Surat keterangan.') + '</div>' + f('jabatan', 'Jabatan') +
     '<div class="fld"><label class="lbl">Tanda tangan</label><div class="wrapc">' + [['kosong', 'Kosong, tanda tangan basah'], ['digital', 'Tanda tangan digital']].map((x) => '<button type="button" class="chip ' + (F.ttdMode === x[0] ? 'on' : '') + '" data-a="chip" data-m="SF.ttdMode" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' +
     (hasTtd ? '' : '<div class="mut" style="margin-top:6px">Tanda tangan digital belum diunggah. <a href="#" data-a="upImg" data-k="ttd">Unggah sekarang</a></div>') + '</div></div>' +
-    '<div class="stack"><button class="btn full" data-a="sfPreview">' + ic('eye') + 'Pratinjau surat</button><button class="btn pri full" data-a="sfSave">' + ic('chk') + 'Simpan dan lihat surat</button></div>';
+    '<div class="abar"><button class="btn full" data-a="sfPreview">' + ic('eye') + 'Pratinjau surat</button><button class="btn pri full" data-a="sfSave">' + ic('chk') + 'Simpan dan lihat surat</button></div>';
 }
 Object.assign(LIVE, {
   sfJam: () => sfRecalc(),
