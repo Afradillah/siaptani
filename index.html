@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v2.3.2 · 29 Des 14.50';
+const APP_VER = 'v2.4 · 29 Des 20.10';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -523,7 +523,7 @@ function parseGps(s) {
 function unitKurang(u) {
   const k = [], pump = jInfo(u.jenis).k === 'pump';
   if (!pump && String(u.rangka || '').trim().length < 5) k.push('nomor rangka');
-  if (!u.fotoMesin) k.push('foto nomor mesin'); if (!u.fotoAlat) k.push('foto alat'); if (!parseGps(u.gps)) k.push('koordinat'); if (!(u.merk || '').trim()) k.push('merk');
+  if (String(u.mesin || '').trim().length < 5) k.push('nomor mesin'); if (!u.fotoMesin) k.push('foto nomor mesin'); if (!u.fotoAlat) k.push('foto alat'); if (!parseGps(u.gps)) k.push('koordinat'); if (!(u.merk || '').trim()) k.push('merk');
   if (pump ? !num(u.luasP) : !num(u.luasBulan)) k.push(pump ? 'luas area' : 'luas garapan'); if (!(u.kel || []).length) k.push('kelompok yang dialiri');
   return k;
 }
@@ -764,7 +764,7 @@ function fstate() {
   const nm = normMesin(u.mesin), dupU = nm.length >= 5 ? DB.units.find((x) => normMesin(x.mesin) === nm && x.id !== F.uid) : null;
   if (dupU) { const o = owner(dupU); r.mesin = ['bad', 'Sudah terdata: <b>' + esc(dupU.jenis) + '</b> milik <b>' + esc(o ? o.nama : '-') + '</b>. Status: ' + esc(unitStatus(dupU.id)) + '. Tidak bisa didaftarkan dua kali.']; }
   else if (nm.length >= 5) r.mesin = ['ok', 'Nomor mesin belum pernah didata.']; else if (nm.length) r.mesin = ['warn', 'Nomor mesin terlalu pendek.'];
-  if (nm.length < 5 || dupU) miss.push('nomor mesin');
+  if (dupU) miss.push('nomor mesin');
   const nr = normMesin(u.rangka || ''), dupR = nr.length >= 5 ? DB.units.find((x) => normMesin(x.rangka || '') === nr && x.id !== F.uid) : null;
   if (dupR) r.rangka = ['bad', 'Nomor rangka ini sudah terdata pada <b>' + esc(dupR.jenis) + '</b> milik <b>' + esc((owner(dupR) || {}).nama || '-') + '</b>.']; else if (nr.length >= 5) r.rangka = ['ok', 'Nomor rangka belum pernah didata.']; else if (nr.length) r.rangka = ['warn', 'Nomor rangka terlalu pendek.'];
   if (dupR || (!pump && nr.length < 5)) miss.push('nomor rangka');
@@ -1345,9 +1345,9 @@ function updPill() { const e = $('#pill'); if (e) e.outerHTML = pillHtml(); }
 function showLogin(msg) {
   const old = $('#login'); if (old) old.remove();
   const d = document.createElement('div'); d.id = 'login'; d.style.cssText = 'position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;justify-content:center;overflow:auto';
-  d.innerHTML = '<div style="width:100%;max-width:420px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="hero" style="text-align:center"><div style="font-size:30px;font-weight:900;letter-spacing:.5px;position:relative">Siap Tani</div><div class="hi" style="position:relative">Sistem Informasi Alsintan dan Pengajuan Barcode<br>BPP Kecamatan Gilireng, Kabupaten Wajo</div></div>' +
+  d.innerHTML = '<div style="width:100%;max-width:420px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="hero" style="text-align:center;padding:34px 18px 96px"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true"><circle cx="296" cy="132" r="22" fill="#E0A030"/><circle cx="296" cy="132" r="32" fill="#E0A030" opacity=".2"/><path d="M0 150 Q60 118 130 144 T260 136 T360 142 V200 H0Z" fill="#2E7D4F" opacity=".55"/><path d="M0 172 Q80 146 160 168 T360 160 V200 H0Z" fill="#3D9A60" opacity=".5"/><path d="M0 188 Q90 170 180 186 T360 180 V200 H0Z" fill="#7CC38E" opacity=".45"/><g stroke="#F3D98A" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"><path d="M28 196 Q30 150 22 120"/><path d="M42 196 Q44 156 40 132"/><path d="M332 196 Q330 150 338 118"/><path d="M318 196 Q316 158 320 134"/></g><g fill="#F3D98A" opacity=".95"><ellipse cx="22" cy="116" rx="3.2" ry="7" transform="rotate(-12 22 116)"/><ellipse cx="16" cy="126" rx="3" ry="6.5" transform="rotate(-32 16 126)"/><ellipse cx="28" cy="126" rx="3" ry="6.5" transform="rotate(14 28 126)"/><ellipse cx="40" cy="128" rx="3.2" ry="7" transform="rotate(-8 40 128)"/><ellipse cx="46" cy="138" rx="3" ry="6.5" transform="rotate(16 46 138)"/><ellipse cx="338" cy="114" rx="3.2" ry="7" transform="rotate(12 338 114)"/><ellipse cx="344" cy="124" rx="3" ry="6.5" transform="rotate(30 344 124)"/><ellipse cx="332" cy="124" rx="3" ry="6.5" transform="rotate(-14 332 124)"/><ellipse cx="320" cy="130" rx="3.2" ry="7" transform="rotate(8 320 130)"/><ellipse cx="314" cy="140" rx="3" ry="6.5" transform="rotate(-16 314 140)"/></g><circle cx="70" cy="36" r="3" fill="#fff" opacity=".35"/><circle cx="96" cy="62" r="2" fill="#fff" opacity=".3"/><circle cx="250" cy="70" r="2.5" fill="#fff" opacity=".3"/></svg><div style="font-size:34px;font-weight:900;letter-spacing:.5px;position:relative">Siap Tani</div><div style="position:relative;display:inline-block;margin:8px 0 10px;padding:3px 12px;border-radius:99px;background:rgba(224,160,48,.95);color:#1c3b2a;font-size:12px;font-weight:800">Alsintan Terdata, Pengajuan Tertata</div><div class="hi" style="position:relative">Sistem Informasi Alsintan dan Pengajuan Barcode<br>BPP Kecamatan Gilireng, Kabupaten Wajo</div></div>' +
     '<div class="sec"><div class="h3">Masuk petugas</div>' + (msg ? '<div class="alert warn">' + ic('warn') + '<div>' + esc(msg) + '</div></div>' : '') + '<div class="fld"><label class="lbl">Email</label><input class="inp" id="lg-e" type="email" autocomplete="username"></div><div class="fld"><label class="lbl">Kata sandi</label><input class="inp" id="lg-p" type="password" autocomplete="current-password"></div><div id="lg-t" style="display:flex;justify-content:center;min-height:0"></div><div id="lg-m"></div><button class="btn pri full" id="lg-b">Masuk</button></div>' +
-    '<div class="mut" style="text-align:center">Akun dibuat oleh admin. Data petugas tersinkron otomatis.</div></div>';
+    '<div class="mut" style="text-align:center">Akun Dibuat Oleh Admin</div><div class="mut" style="text-align:center;margin-top:-8px">Data Tersinkron Otomatis</div></div>';
   document.body.appendChild(d);
   /* kunci akses: semua isi aplikasi di belakang halaman masuk dimatikan */
   [...document.body.children].forEach((c) => { if (c !== d && c.tagName !== 'SCRIPT') c.setAttribute('inert', ''); });
@@ -1630,7 +1630,7 @@ function vMap() {
 }
 function popupHtml(u) {
   const o = owner(u), m = mgr(u), g = parseGps(u.gps);
-  return '<div style="font:14px/1.4 system-ui,sans-serif;min-width:180px"><b>' + esc(u.merk || u.jenis) + '</b> · ' + fmt(num(u.hp)) + ' HP<br><span style="font-family:ui-monospace,monospace">' + esc(u.mesin) + '</span><br>' + esc(o ? o.nama : '-') + (m ? ' (Dikelola ' + esc(m.nama) + ')' : '') + '<br>' + esc(unitStatus(u.id)) +
+  return '<div style="font:14px/1.4 system-ui,sans-serif;min-width:180px"><b>' + esc(u.merk || u.jenis) + '</b> · ' + fmt(num(u.hp)) + ' HP<br><span style="font-family:ui-monospace,monospace">' + esc(u.mesin) + '</span><br>' + esc(o ? o.nama : '-') + (m ? ' (Diusulkan oleh ' + esc(m.nama) + ')' : '') + '<br>' + esc(unitStatus(u.id)) +
     '<div style="margin-top:8px"><a href="#" data-a="openAlat" data-id="' + u.id + '">Lihat Detail</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lng + '">Rute</a></div></div>';
 }
 function mapFallback(pts) {
