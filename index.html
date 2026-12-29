@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v2.1 · 29 Des 13.30';
+const APP_VER = 'v2.2 · 29 Des 14.00';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -850,8 +850,8 @@ function vWiz() {
       '<div class="row"><button class="btn grow" data-a="newOwnerFromWiz">Belum terdata? Tambah pemohon</button></div><div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow ' + (W.petaniId ? '' : 'off') + '" data-a="wizNext">Lanjut</button></div></div>';
   } else {
     const a = petById(W.petaniId);
-    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + ' · ' + esc(W.jenis) + ' · ' + W.sel.length + ' alat' + (W.ke ? ' · Perpanjangan ke-' + W.ke : '') + '</div></div></div>' +
-      '<div class="stack" id="calcArea">' + wizCalc() + '</div><div class="alert info">' + ic('info') + '<div>Barcode berlaku satu bulan sejak terbit. Perpanjangan memakai suket kebutuhan yang ditandatangani PPL. Pengajuan akan tercatat sejak <b>' + tglId(todayISO()) + '</b> dengan perkiraan berlaku sampai <b>' + tglId(addDays(todayISO(), 30)) + '</b>.</div></div>' +
+    h += '<div class="card item"><div class="ava">' + esc(initials(a.nama)) + '</div><div class="grow"><div class="t1">' + esc(a.nama) + '</div><div class="t2">NIK ' + esc(nikFmt(a.nik)) + ' · ' + esc(W.jenis) + ' · ' + W.sel.length + ' alat</div></div></div>' +
+      '<div class="stack" id="calcArea">' + wizCalc() + '</div><div class="alert info">' + ic('info') + '<div>Barcode berlaku satu bulan sejak terbit. Perpanjangan memakai suket kebutuhan yang ditandatangani PPL. Perkiraan berlaku sampai 30 hari setelah tanggal diajukan.</div></div>' + fld('Tanggal diajukan', '<input class="inp" type="date" data-m="W.tgl" value="' + esc(W.tgl || todayISO()) + '">', 'Ubah kalau barcode ini sudah terbit sebelum aplikasi dipakai.') + fld('Perpanjangan ke- (opsional)', '<input class="inp" inputmode="numeric" data-m="W.keIn" placeholder="Kosongkan kalau pengajuan pertama" value="' + esc(W.ke || '') + '">', 'Isi manual kalau sudah pernah diperpanjang sebelumnya.') +
       '<div class="abar"><div class="row"><button class="btn grow" data-a="wizPrev">Kembali</button><button class="btn pri grow" data-a="wizSubmit">Ajukan barcode</button></div></div>';
   }
   return h;
@@ -883,13 +883,14 @@ function vPj() {
   const p = DB.pengajuan.find((x) => x.id === S.id); if (!p) return empty('qr', 'Data tidak ditemukan');
   const pe = petById(p.petaniId), st = pjStatus(p), d = diffDays(p.until, todayISO());
   let h = '<div class="card stack"><div class="sp"><div class="row" style="flex-wrap:nowrap">' + jicon(p.jenis) + '<div><div class="h2" style="margin:0">' + esc(pe ? pe.nama : '-') + '</div><div class="t2">' + esc(p.jenis) + pjKeTxt(p) + '</div></div></div>' + badge(st) + '</div>' +
-    '<dl class="kv"><dt>NIK</dt><dd class="mono">' + esc(nikFmt(pe ? pe.nik : '') || '-') + '</dd><dt>Diajukan</dt><dd>' + tglId(p.tgl) + '</dd><dt>' + (p.status === 'Berlaku' ? 'Berlaku s.d.' : 'Perkiraan s.d.') + '</dt><dd>' + tglId(p.until) + '</dd><dt>Jatah solar</dt><dd>' + (p.jatah != null ? fJ(p.jatah) + ' L/bulan' : '<span class="mut">Belum diisi</span>') + '</dd></dl></div>';
+    '<dl class="kv"><dt>NIK</dt><dd class="mono">' + esc(nikFmt(pe ? pe.nik : '') || '-') + '</dd><dt>Diajukan</dt><dd>' + tglId(p.tgl) + '</dd><dt>Perpanjangan</dt><dd>' + (Number(p.ke) > 0 ? 'Ke-' + Number(p.ke) : '<span class="mut">Pengajuan pertama</span>') + '</dd><dt>' + (p.status === 'Berlaku' ? 'Berlaku s.d.' : 'Perkiraan s.d.') + '</dt><dd>' + tglId(p.until) + '</dd><dt>Jatah solar</dt><dd>' + (p.jatah != null ? fJ(p.jatah) + ' L/bulan' : '<span class="mut">Belum diisi</span>') + '</dd></dl></div>';
   h += pjTimeline(p, st, d);
   if (st === 'Berlaku' && d <= 7 && d >= 0) h += alertBox('warn', 'Barcode berakhir ' + (d === 0 ? 'hari ini' : d + ' hari lagi') + '. Minta suket kebutuhan perpanjangan ke PPL.');
   h += '<div class="h3">Alat dalam pengajuan</div>' +
     p.unitIds.map((id) => { const u = unitById(id), it = p.items.find((x) => x.uid === id) || {}; return u ? '<div class="card tap sp" data-a="openAlat" data-id="' + u.id + '"><div><div class="t1">' + esc(u.merk || u.jenis) + '</div><div class="t2">' + esc(u.jenis) + ' · ' + fmt(num(u.hp)) + ' HP</div><div class="mono t2">' + esc(u.mesin) + '</div>' + '<div class="t2">' + pemLine(u) + '</div>' + (pjActive(p) ? warnApp(u.id).replace(/^<div class="t2" style="color:var\(--red\);font-weight:700">Sudah diajukan atas nama[^<]*<\/div>$/, '') : '') + '</div></div>' : ''; }).join('');
   h += '<div class="stack">';
   if (st === 'Diusulkan') h += '<button class="btn pri full" data-a="pjTerbit" data-id="' + p.id + '">' + ic('ok') + 'Barcode sudah terbit</button><button class="btn full" data-a="pjTolak" data-id="' + p.id + '">Pengajuan ditolak</button>';
+  h += '<button class="btn full" data-a="pjEdit" data-id="' + p.id + '">' + ic('edit') + 'Ubah tanggal dan perpanjangan</button>';
   if (st === 'Berlaku') h += '<button class="btn full" data-a="pjTerbit" data-id="' + p.id + '">Ubah masa berlaku dan jatah</button>';
   if (st === 'Berakhir' || st === 'Ditolak') h += '<button class="btn sun full" data-a="pjUlang" data-id="' + p.id + '">' + ic('qr') + (st === 'Berakhir' ? 'Ajukan perpanjangan' : 'Ajukan ulang') + '</button>';
   const sl = DB.surat.find((x) => x.pengajuanId === p.id);
@@ -1142,12 +1143,15 @@ const A = {
   },
   wizSubmit: async () => {
     const W = S.W; if (activeForNik(W.petaniId)) return toast('NIK ini sudah punya pengajuan aktif.'); if (!W.sel.length) return;
-    const items = W.sel.map((id) => ({ uid: id })), liter = 0, t = todayISO();
+    const items = W.sel.map((id) => ({ uid: id })), liter = 0, t = /^\d{4}-\d{2}-\d{2}$/.test(W.tgl || '') ? W.tgl : todayISO(); { const k = parseInt(String(W.keIn != null ? W.keIn : (W.ke || '')).replace(/\D/g, ''), 10); W.ke = k > 0 ? k : 0; }
     const ext = DB.pengajuan.some((p) => p.petaniId === W.petaniId && p.jenis === W.jenis && p.status !== 'Ditolak');
     W.sel.forEach((uid) => { const u = unitById(uid); if (u && u.ownerId !== W.petaniId && !u.pengelolaId && !u.pengelolaNama) u.pengelolaId = W.petaniId; });
     const id = nid(); DB.pengajuan.push({ id, petaniId: W.petaniId, jenis: W.jenis, unitIds: W.sel.slice(), items, tgl: t, until: addDays(t, 30), status: 'Diusulkan', liter, ext, ke: W.ke || 0, catatan: '' });
     await saveNow(); S.W = null; S.stack = []; S.view = 'pj'; S.id = id; render(true); toast('Pengajuan tercatat. Status: Diusulkan.');
   },
+  pjEdit: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SH = { kind: 'pjedit', id: p.id, tgl: p.tgl, until: p.until, until0: p.until, ke: Number(p.ke) > 0 ? String(p.ke) : '' };
+    sheet('<div class="h2">Ubah tanggal dan perpanjangan</div><div class="t2">Untuk barcode yang terbit sebelum aplikasi ini dipakai. Isi sesuai yang tertera di barcode.</div>' + fld('Tanggal diajukan', '<input class="inp" type="date" data-m="SH.tgl" value="' + S.SH.tgl + '">') + fld(p.status === 'Berlaku' ? 'Berlaku sampai' : 'Perkiraan berlaku sampai', '<input class="inp" type="date" data-m="SH.until" value="' + S.SH.until + '">', p.status === 'Berlaku' ? '' : 'Kalau tanggal diajukan diubah dan kolom ini tidak diubah, otomatis 30 hari sesudahnya.') + fld('Perpanjangan ke- (opsional)', '<input class="inp" inputmode="numeric" data-m="SH.ke" placeholder="Kosongkan kalau pengajuan pertama" value="' + esc(S.SH.ke) + '">', 'Isi manual, misalnya 5 kalau ini perpanjangan yang kelima.') + '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="pjEditOk">Simpan</button></div>'); },
+  pjEditOk: () => { const s = S.SH, p = DB.pengajuan.find((x) => x.id === s.id), rx = /^\d{4}-\d{2}-\d{2}$/; if (!rx.test(s.tgl || '')) return toast('Isi tanggal diajukan.'); let u = s.until; if (p.status !== 'Berlaku' && u === s.until0 && s.tgl !== p.tgl) u = addDays(s.tgl, 30); if (!rx.test(u || '')) return toast('Isi tanggal berlaku.'); if (u < s.tgl) return toast('Tanggal berlaku tidak boleh sebelum tanggal diajukan.'); const k = parseInt(String(s.ke || '').replace(/\D/g, ''), 10); p.tgl = s.tgl; p.until = u; p.ke = k > 0 ? k : 0; save(); closeSheet(); rerender(); toast('Tersimpan.'); },
   pjTerbit: (d) => { const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SH = { id: p.id, until: p.status === 'Berlaku' ? p.until : addDays(todayISO(), 30), jatah: p.jatah != null ? String(p.jatah) : '', ke: Number(p.ke) > 0 ? String(p.ke) : '' }; sheet('<div class="h2">' + (p.status === 'Berlaku' ? 'Ubah masa berlaku dan jatah' : 'Barcode terbit') + '</div><div class="t2">Isi tanggal terakhir barcode berlaku dan jatah solar yang diberikan dinas, sesuai yang tertera.</div>' + fld('Berlaku sampai', '<input class="inp" type="date" data-m="SH.until" value="' + S.SH.until + '">') + fld('Perpanjangan ke- (opsional)', '<input class="inp" inputmode="numeric" data-m="SH.ke" placeholder="Kosongkan kalau pengajuan pertama" value="' + esc(S.SH.ke) + '">', 'Isi manual, misalnya 5 kalau ini perpanjangan yang kelima.') + fld('Jatah solar dari dinas (liter per bulan)', '<input class="inp" inputmode="decimal" data-m="SH.jatah" placeholder="Contoh: 150" value="' + esc(S.SH.jatah) + '">', 'Boleh dikosongkan dan diisi nanti. Ini hanya untuk pencatatan.') + '<div class="row"><button class="btn grow" data-a="closeSheet">Batal</button><button class="btn pri grow" data-a="pjTerbitOk">Simpan</button></div>'); },
   pjTerbitOk: () => { const p = DB.pengajuan.find((x) => x.id === S.SH.id); if (!S.SH.until || S.SH.until < todayISO()) return toast('Tanggal harus hari ini atau sesudahnya.'); p.status = 'Berlaku'; p.until = S.SH.until; { const k = parseInt(String(S.SH.ke || '').replace(/\D/g, ''), 10); p.ke = k > 0 ? k : 0; } { const j = String(S.SH.jatah == null ? '' : S.SH.jatah).replace(',', '.').trim(); p.jatah = j !== '' && isFinite(Number(j)) ? Number(j) : null; } save(); closeSheet(); rerender(); toast('Status: Berlaku.'); },
   pjTolak: async (d) => { if (!(await ask('Pengajuan ditolak?', 'NIK dan alatnya bisa diajukan lagi.', 'Ya, ditolak', true))) return; DB.pengajuan.find((x) => x.id === Number(d.id)).status = 'Ditolak'; save(); rerender(); },
