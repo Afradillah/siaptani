@@ -268,7 +268,7 @@ a[data-a=exportJson]{display:inline-block;padding:12px 0}
 </div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const APP_VER = 'v2.2 · 29 Des 14.00';
+const APP_VER = 'v2.3 · 29 Des 14.20';
 'use strict';
 /* ===== util ===== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1428,6 +1428,7 @@ const kodeOf = (desa) => String((DB.set.kode || {})[desa] || String(desa || 'XXX
 const pad3 = (n) => String(n).padStart(3, '0');
 const nomorOf = (L) => pad3(L.urut) + '/SK-BBM/' + L.kode + '/' + (DB.set.kodeBpp || 'BPP-GIL') + '/' + L.tahun;
 const nextUrut = (kode, tahun, ex) => Math.max(0, ...DB.surat.filter((x) => x.kode === kode && x.tahun === tahun && x.id !== ex).map((x) => Number(x.urut) || 0)) + 1;
+const composeLok = (F) => { const by = {}; (F.lokSel || []).map(grpById).filter(Boolean).forEach((g) => { (by[g.desa] = by[g.desa] || []).push(g.nama); }); const parts = Object.keys(by).map((d) => joinDan(by[d]) + ' - Desa ' + d); const x = String(F.lokExtra || '').trim(); if (x) parts.push(x); return parts.join(', '); };
 const joinDan = (a) => (a.length <= 1 ? a[0] || '' : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]);
 
 function shrinkImg(file, max) { return loadImg(file).then((im) => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c; }); }
@@ -1446,7 +1447,7 @@ function unitsInfo(us) {
 function setDesaSF(F, desa) { F.desa = desa; F.kode = kodeOf(desa); F.jabatan = 'PPL Desa ' + desa; F.urut = nextUrut(F.kode, F.tgl.slice(0, 4), F.id); }
 function fillSF(F, pe, us, liter) {
   const inf = unitsInfo(us), j = us.length ? jInfo(us[0].jenis) : JENIS[0];
-  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = namaCap(pe.nama.replace(/\s*\(contoh\)\s*/i, '')); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; const pk = pe.poktanId ? grpById(Number(pe.poktanId)) : null, ids = []; us.forEach((u) => (u.kel || []).forEach((id) => { if (!ids.includes(id)) ids.push(id); })); if (!ids.length && pk) ids.push(pk.id); F.lokSel = ids; F.kelompok = pk ? pk.nama : (inf.names[0] || ''); F.lokasi = joinDan(ids.map(grpById).filter(Boolean).map((g) => g.nama));
+  F.petaniId = pe.id; F.unitIds = us.map((u) => u.id); F.nama = namaCap(pe.nama.replace(/\s*\(contoh\)\s*/i, '')); F.nik = pe.nik; F.alamat = 'Desa ' + pe.desa; const pk = pe.poktanId ? grpById(Number(pe.poktanId)) : null, ids = []; us.forEach((u) => (u.kel || []).forEach((id) => { if (!ids.includes(id)) ids.push(id); })); if (!ids.length && pk) ids.push(pk.id); F.lokSel = ids; F.kelompok = pk ? pk.nama : (inf.names[0] || ''); F.lokExtra = ''; F.lokasi = composeLok(F);
   F.luas = inf.luas ? String(Math.round(inf.luas * 100) / 100).replace('.', ',') : ''; F.jenis = JLABEL[j.v] || F.jenis; F.jumlah = String(us.length || 1); F.liter = String(liter != null ? liter : inf.liter); F.kegiatan = KEG[j.k];
   setDesaSF(F, pe.desa);
 }
@@ -1485,7 +1486,7 @@ function vSuratForm() {
     '<div class="fld"><label class="lbl">Nomor surat</label><div class="mono" id="sfNomor" style="font-weight:800">' + esc(nomorOf(Object.assign({}, F, { tahun: F.tgl.slice(0, 4) }))) + '</div></div>' +
     fld('Tanggal surat', '<input class="inp" type="date" data-m="SF.tgl" data-l="sfLive" value="' + F.tgl + '">') + '</div>' +
     '<div class="sec"><div class="h3"><i>2</i>Data pemohon</div>' + fld('Isi otomatis dari petani', selectM('SF.petaniId', [{ v: 0, l: 'Pilih petani...' }].concat(pets.map((p) => ({ v: p.id, l: p.nama + ' · ' + p.desa }))), { n: 1 }).replace('data-m="SF.petaniId"', 'data-m="SF.petaniId" data-l="sfPetani"')) +
-    f('nama', 'Nama pemohon') + f('nik', 'NIK', { im: 'numeric', mono: 1 }) + fld('Nama kelompok tani', selectM('SF.kelompok', [{ v: '', l: 'Pilih kelompok...' }].concat(grpList.map((g) => ({ v: g.nama, l: g.nama }))).concat(F.kelompok && !grpList.some((g) => g.nama === F.kelompok) ? [{ v: F.kelompok, l: F.kelompok }] : []))) + f('alamat', 'Alamat pemohon') + '<div class="fld"><label class="lbl">Lokasi lahan pertanian</label>' + (grpList.length ? '<div class="wrapc">' + grpList.map((g) => '<button type="button" class="chip s ' + ((F.lokSel || []).includes(g.id) ? 'on' : '') + '" data-a="sfLok" data-id="' + g.id + '">' + esc(g.nama) + '</button>').join('') + '</div>' : '<div class="t2">Belum ada kelompok tani untuk desa ini. Tambah di tab Data, bagian Poktan.</div>') + '<div style="margin-top:8px">' + inp('SF.lokasi', { l: 'sfLive', ph: 'Terisi dari pilihan di atas' }) + '</div></div>' + f('luas', 'Luas lahan (ha)', { im: 'decimal' }) + '</div>' +
+    f('nama', 'Nama pemohon') + f('nik', 'NIK', { im: 'numeric', mono: 1 }) + fld('Nama kelompok tani', selectM('SF.kelompok', [{ v: '', l: 'Pilih kelompok...' }].concat(grpList.map((g) => ({ v: g.nama, l: g.nama }))).concat(F.kelompok && !grpList.some((g) => g.nama === F.kelompok) ? [{ v: F.kelompok, l: F.kelompok }] : []))) + f('alamat', 'Alamat pemohon') + '<div class="fld"><label class="lbl">Lokasi lahan pertanian</label>' + (DB.groups.length ? [F.desa].concat(desaList().filter((d) => d !== F.desa)).filter((d) => DB.groups.some((g) => g.desa === d)).map((d) => '<div class="mut" style="margin:6px 0">Desa ' + esc(d) + '</div><div class="wrapc">' + DB.groups.filter((g) => g.desa === d).sort((a, b) => a.nama.localeCompare(b.nama, 'id', { numeric: true })).map((g) => '<button type="button" class="chip s ' + ((F.lokSel || []).includes(g.id) ? 'on' : '') + '" data-a="sfLok" data-id="' + g.id + '">' + esc(g.nama) + '</button>').join('') + '</div>').join('') : '<div class="t2">Belum ada kelompok tani. Tambah di tab Data, bagian Poktan.</div>') + '<div class="lbl" style="margin-top:10px">Lokasi lain di luar daftar (isi manual)</div>' + inp('SF.lokExtra', { l: 'sfLokX', ph: 'Contoh: Bulu Cenrana - Desa Laliseng' }) + '<div class="lbl" style="margin-top:10px">Tulisan di surat</div>' + inp('SF.lokasi', { l: 'sfLive', ph: 'Terisi dari pilihan di atas' }) + '</div>' + f('luas', 'Luas lahan (ha)', { im: 'decimal' }) + '</div>' +
     '<div class="sec"><div class="h3"><i>3</i>Alsintan dan kebutuhan BBM</div><div class="fld"><label class="lbl">Jenis alsintan</label><div class="wrapc">' + JENIS.map((j) => '<button type="button" class="chip s ' + (F.jenis === JLABEL[j.v] ? 'on' : '') + '" data-a="sfJenis" data-v="' + j.v + '">' + JLABEL[j.v] + '</button>').join('') + '</div></div>' +
     f('jumlah', 'Jumlah unit', { im: 'numeric' }) + f('jam', 'Jam kerja alat per hari', { im: 'decimal', l: 'sfJam' }) + f('hari', 'Hari kerja per bulan', { im: 'decimal', l: 'sfJam' }) + f('liter', 'Estimasi kebutuhan BBM (liter per bulan)', { im: 'decimal' }) + '<div id="sfCalc">' + sfCalcBox() + '</div>' + fld('Kegiatan', selectM('SF.kegiatan', [...new Set(['Pengairan (Pompanisasi)', 'Pengolahan Lahan', 'Panen', F.kegiatan].filter(Boolean))].map((v) => ({ v, l: v })))) + '</div>' +
     '<div class="sec"><div class="h3"><i>4</i>Penandatangan</div><div class="t2">' + (DB.set.ttdNama ? esc(DB.set.ttdNama) + ' · NIP ' + esc(DB.set.ttdNip) : 'Nama dan NIP belum diisi. Isi di menu <b>Pengaturan</b> bagian Surat keterangan.') + '</div>' + f('jabatan', 'Jabatan') +
@@ -1495,6 +1496,7 @@ function vSuratForm() {
 }
 Object.assign(LIVE, {
   sfJam: () => sfRecalc(),
+  sfLokX: () => { const F = S.SF; if (!F) return; F.lokasi = composeLok(F); const e = document.querySelector('input[data-m="SF.lokasi"]'); if (e) e.value = F.lokasi; },
   sfLive: () => { const F = S.SF, e = $('#sfNomor'); if (e && F) e.textContent = nomorOf(Object.assign({}, F, { tahun: String(F.tgl || '').slice(0, 4) })); },
   sfPetani: (v) => { if (v) sfFromPetani(v); }
 });
@@ -1568,7 +1570,7 @@ Object.assign(A, {
   sfFromPj: (d) => { closeSheet(); const p = DB.pengajuan.find((x) => x.id === Number(d.id)); S.SF = newSF({ pj: p }); S.stack = S.stack.filter((x) => x.view !== 'suratForm'); go('suratForm'); },
   sfManual: () => { closeSheet(); S.SF = newSF(); go('suratForm'); },
   sfDesa: (d) => { setDesaSF(S.SF, d.v); rerender(); },
-  sfLok: (d, t) => { const F = S.SF, id = Number(d.id); F.lokSel = F.lokSel || []; const i = F.lokSel.indexOf(id); if (i >= 0) F.lokSel.splice(i, 1); else F.lokSel.push(id); F.lokasi = joinDan(F.lokSel.map(grpById).filter(Boolean).map((g) => g.nama)); if (t && t.classList) t.classList.toggle('on', F.lokSel.includes(id)); const e = document.querySelector('input[data-m="SF.lokasi"]'); if (e) e.value = F.lokasi; },
+  sfLok: (d, t) => { const F = S.SF, id = Number(d.id); F.lokSel = F.lokSel || []; const i = F.lokSel.indexOf(id); if (i >= 0) F.lokSel.splice(i, 1); else F.lokSel.push(id); F.lokasi = composeLok(F); if (t && t.classList) t.classList.toggle('on', F.lokSel.includes(id)); const e = document.querySelector('input[data-m="SF.lokasi"]'); if (e) e.value = F.lokasi; },
   sfJenis: (d) => { const j = jInfo(d.v); S.SF.jenis = JLABEL[d.v]; S.SF.kegiatan = KEG[j.k]; rerender(); },
   sfPreview, sfSaveClose: () => { closeSheet(); sfSave(); }, sfSave, openSurat: (d) => go('suratView', { id: Number(d.id) }),
   sfEdit: (d) => { S.SF = JSON.parse(JSON.stringify(DB.surat.find((x) => x.id === Number(d.id)))); go('suratForm'); },
